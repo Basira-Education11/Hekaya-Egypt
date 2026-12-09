@@ -10,7 +10,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
 
-:root {
+:root{
   --gold:#b68a42;
   --dark:#342719;
   --cream:#f7f0e2;
@@ -19,6 +19,8 @@
 }
 
 *{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
 
 body{
   margin:0;
@@ -39,11 +41,32 @@ header{
   box-shadow:0 2px 12px #0000000c;
 }
 
-.logo{font-size:27px;font-weight:800;color:var(--gold)}
-.logo span{font-size:12px;display:block;color:var(--green)}
+.logo{
+  font-size:27px;
+  font-weight:800;
+  color:var(--gold);
+}
 
-nav{display:flex;gap:20px;align-items:center}
-nav a{color:var(--dark);text-decoration:none;font-size:13px}
+.logo span{
+  font-size:12px;
+  display:block;
+  color:var(--green);
+}
+
+nav{
+  display:flex;
+  gap:17px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+nav a{
+  color:var(--dark);
+  text-decoration:none;
+  font-size:13px;
+}
+
+nav a:hover{color:var(--gold)}
 
 .hero{
   min-height:490px;
@@ -60,10 +83,11 @@ nav a{color:var(--dark);text-decoration:none;font-size:13px}
 .hero h1{font-size:52px;margin:0 0 10px}
 .hero p{font-size:18px;line-height:2}
 
-.hero button,.btn{
+.btn,.main-btn{
+  display:inline-block;
   border:0;
   border-radius:9px;
-  padding:13px 25px;
+  padding:12px 23px;
   background:var(--gold);
   color:white;
   font-family:inherit;
@@ -74,8 +98,16 @@ nav a{color:var(--dark);text-decoration:none;font-size:13px}
 
 section{padding:55px 7%}
 
-.section-title{text-align:center;margin-bottom:30px}
-.section-title h2{font-size:29px;margin-bottom:5px}
+.section-title{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.section-title h2{
+  font-size:29px;
+  margin-bottom:5px;
+}
+
 .section-title p{color:#81745e}
 
 .cards{
@@ -91,16 +123,83 @@ section{padding:55px 7%}
   box-shadow:0 5px 20px #0000000b;
 }
 
-.card img{width:100%;height:190px;object-fit:cover}
+.card img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+
 .card-content{padding:17px}
 .card h3{margin:0 0 8px}
-.card p{font-size:13px;color:#766d5e;line-height:1.9}
+.card p{
+  font-size:13px;
+  color:#766d5e;
+  line-height:1.9;
+}
+
+.rulers{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+
+.ruler{
+  background:var(--white);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 5px 20px #0000000b;
+}
+
+.ruler-main{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.ruler-content{padding:20px}
+
+.period{
+  color:var(--green);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.ruler-content h3{
+  font-size:23px;
+  margin:7px 0;
+}
+
+.ruler-content p{
+  font-size:14px;
+  line-height:2;
+  color:#766d5e;
+}
+
+.work-images{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin:15px 0;
+}
+
+.work-images img{
+  width:100%;
+  height:115px;
+  object-fit:cover;
+  border-radius:9px;
+}
+
+.work-caption{
+  font-size:11px;
+  color:#81745e;
+  text-align:center;
+}
 
 .story{
   background:var(--white);
   border-radius:18px;
   padding:25px;
-  max-width:850px;
+  max-width:900px;
   margin:auto;
   line-height:2.1;
 }
@@ -112,16 +211,30 @@ section{padding:55px 7%}
   margin-top:20px;
 }
 
-.story button{
+.story button,.ruler button{
   padding:10px 18px;
   border:0;
   border-radius:8px;
   cursor:pointer;
   font-family:inherit;
+  font-weight:bold;
 }
 
-.listen{background:var(--green);color:white}
-.stop{background:#eee4d3;color:var(--dark)}
+.listen{
+  background:var(--green);
+  color:white;
+}
+
+.stop{
+  background:#eee4d3;
+  color:var(--dark);
+}
+
+.voice-status{
+  color:var(--green);
+  font-size:13px;
+  min-height:25px;
+}
 
 .video{
   background:#342719;
@@ -133,7 +246,10 @@ section{padding:55px 7%}
   margin:auto;
 }
 
-.video p{color:#e8d9bb;line-height:1.9}
+.video p{
+  color:#e8d9bb;
+  line-height:1.9;
+}
 
 .video-player{
   width:100%;
@@ -156,13 +272,36 @@ footer{
   text-align:center;
 }
 
-footer p{color:#d8c7a6;font-size:13px}
+footer p{
+  color:#d8c7a6;
+  font-size:13px;
+}
+
+.credit{
+  display:block;
+  font-size:10px;
+  color:#887b68;
+  margin-top:10px;
+  line-height:1.7;
+}
+
+.credit a{color:var(--green)}
 
 @media(max-width:650px){
-  header{padding:12px 4%;flex-wrap:wrap;gap:10px}
-  nav{gap:10px;flex-wrap:wrap}
+  header{
+    padding:12px 4%;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  nav{gap:10px}
   nav a{font-size:10px}
-  .hero{min-height:390px;padding:35px 7%}
+
+  .hero{
+    min-height:390px;
+    padding:35px 7%;
+  }
+
   .hero h1{font-size:37px}
   .hero p{font-size:15px}
   section{padding:40px 5%}
@@ -181,6 +320,7 @@ footer p{color:#d8c7a6;font-size:13px}
   <nav>
     <a href="#home">الرئيسية</a>
     <a href="#stories">الحكايات</a>
+    <a href="#rulers">حكام مصر</a>
     <a href="#heritage">التراث</a>
     <a href="#films">الأفلام</a>
   </nav>
@@ -193,11 +333,14 @@ footer p{color:#d8c7a6;font-size:13px}
     <h1>كل حكاية وراها تاريخ</h1>
     <p>
       اكتشف جمال التراث المصري، وتعرّف على
-      الحكايات والحرف والعادات التي صنعت هويتنا.
+      الحكام والحضارات والمعابد والحكايات
+      التي صنعت تاريخ مصر.
     </p>
-    <a class="btn" href="#stories">اكتشف الحكايات</a>
+    <a class="btn" href="#rulers">اكتشف حكام مصر</a>
   </div>
 </div>
+
+<!-- التراث -->
 
 <section id="heritage">
   <div class="section-title">
@@ -234,37 +377,228 @@ footer p{color:#d8c7a6;font-size:13px}
   </div>
 </section>
 
+<!-- حكام مصر -->
+
+<section id="rulers">
+
+  <div class="section-title">
+    <h2>حكام مصر عبر العصور 👑</h2>
+    <p>نتعرف على الحكام وأعمالهم والآثار التي تركوها</p>
+  </div>
+
+  <div class="rulers">
+
+    <!-- خوفو -->
+
+    <article class="ruler" data-story>
+
+      <img class="ruler-main"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Pyramid_of_Giza_-_1.jpg?width=900"
+        alt="الهرم الأكبر بالجيزة">
+
+      <div class="ruler-content">
+
+        <span class="period">الأسرة الرابعة - الدولة القديمة</span>
+
+        <h3>الملك خوفو</h3>
+
+        <p class="story-text">
+          يُعد الملك خوفو من أشهر ملوك مصر القديمة،
+          وهو صاحب الهرم الأكبر في هضبة الجيزة.
+          بُني الهرم ليكون مقبرته الملكية،
+          وأصبح واحدًا من أعظم الإنجازات المعمارية
+          في تاريخ الإنسانية.
+          ويبلغ ارتفاعه الأصلي نحو 146.5 مترًا.
+        </p>
+
+        <div class="work-images">
+          <div>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Pyramid_of_Giza_-_1.jpg?width=500"
+              alt="الهرم الأكبر">
+            <div class="work-caption">الهرم الأكبر</div>
+          </div>
+
+          <div>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_pyramids_of_Giza.jpg?width=500"
+              alt="أهرامات الجيزة">
+            <div class="work-caption">أهرامات الجيزة</div>
+          </div>
+        </div>
+
+        <button class="listen" onclick="readStory(this)">
+          🔊 استمع إلى الحكاية
+        </button>
+
+        <button class="stop" onclick="stopStory()">
+          ⏹ إيقاف الصوت
+        </button>
+
+        <span class="credit">
+          الصور:
+          <a href="https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_1.jpg" target="_blank">Wikimedia Commons</a>
+        </span>
+
+      </div>
+    </article>
+
+    <!-- حتشبسوت -->
+
+    <article class="ruler" data-story>
+
+      <img class="ruler-main"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Hatshepsut_Temple.jpg?width=900"
+        alt="معبد حتشبسوت">
+
+      <div class="ruler-content">
+
+        <span class="period">الأسرة الثامنة عشرة - الدولة الحديثة</span>
+
+        <h3>الملكة حتشبسوت</h3>
+
+        <p class="story-text">
+          حتشبسوت من أشهر حكام مصر القديمة،
+          وقد شهد عصرها نشاطًا معماريًا وتجاريًا.
+          ومن أبرز آثار عصرها معبدها الجنائزي
+          بالدير البحري في الأقصر.
+          كما ارتبط اسمها برحلة تجارية شهيرة
+          إلى بلاد بونت، وصُورت أحداث الرحلة
+          على جدران معبدها.
+        </p>
+
+        <div class="work-images">
+          <div>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hatshepsut_Temple.jpg?width=500"
+              alt="معبد حتشبسوت">
+            <div class="work-caption">معبد الدير البحري</div>
+          </div>
+
+          <div>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Deir_el-bahri_temples.jpg?width=500"
+              alt="معابد الدير البحري">
+            <div class="work-caption">مجموعة معابد الدير البحري</div>
+          </div>
+        </div>
+
+        <button class="listen" onclick="readStory(this)">
+          🔊 استمع إلى الحكاية
+        </button>
+
+        <button class="stop" onclick="stopStory()">
+          ⏹ إيقاف الصوت
+        </button>
+
+        <span class="credit">
+          الصور:
+          <a href="https://commons.wikimedia.org/wiki/File:Hatshepsut_Temple.jpg" target="_blank">Wikimedia Commons</a>
+        </span>
+
+      </div>
+    </article>
+
+    <!-- رمسيس الثاني -->
+
+    <article class="ruler" data-story>
+
+      <img class="ruler-main"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Temple_of_Ramses_II_and_the_Temple_of_Nefertari_at_Abu_Simbel,_Egypt.jpg?width=900"
+        alt="معبد أبو سمبل">
+
+      <div class="ruler-content">
+
+        <span class="period">الأسرة التاسعة عشرة - الدولة الحديثة</span>
+
+        <h3>الملك رمسيس الثاني</h3>
+
+        <p class="story-text">
+          يُعد رمسيس الثاني من أشهر ملوك الدولة الحديثة.
+          ارتبط عهده بمشروعات معمارية ضخمة،
+          ومن أشهرها معبدا أبو سمبل في جنوب مصر
+          والرامسيوم في الأقصر.
+          كما خاض معركة قادش مع الحيثيين،
+          وانتهت المواجهة بمعاهدة سلام تُعد
+          من أشهر المعاهدات المعروفة في التاريخ القديم.
+        </p>
+
+        <div class="work-images">
+          <div>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Temple_of_Ramses_II_and_the_Temple_of_Nefertari_at_Abu_Simbel,_Egypt.jpg?width=500"
+              alt="معبد أبو سمبل">
+            <div class="work-caption">معبدا أبو سمبل</div>
+          </div>
+
+          <div>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Abu_Simbel,_Ramesses_Temple,_angle,_Egypt,_Oct_2004.jpg?width=500"
+              alt="تماثيل رمسيس الثاني">
+            <div class="work-caption">تماثيل رمسيس الثاني</div>
+          </div>
+        </div>
+
+        <button class="listen" onclick="readStory(this)">
+          🔊 استمع إلى الحكاية
+        </button>
+
+        <button class="stop" onclick="stopStory()">
+          ⏹ إيقاف الصوت
+        </button>
+
+        <span class="credit">
+          الصور:
+          <a href="https://commons.wikimedia.org/wiki/File:The_Great_Temple_of_Ramses_II_and_the_Temple_of_Nefertari_at_Abu_Simbel,_Egypt.jpg" target="_blank">Wikimedia Commons</a>
+        </span>
+
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- الحكايات -->
+
 <section id="stories">
+
   <div class="section-title">
     <h2>من مكتبة الحكايات</h2>
     <p>حكايات مكتوبة لتقرأها وتستمع إليها</p>
   </div>
 
-  <article class="story">
+  <article class="story" data-story>
+
     <h2>حكاية الفخار المصري</h2>
 
-    <p>
+    <p class="story-text">
       الفخار من الحرف اليدوية التي ارتبطت بحياة الإنسان
-      في مصر عبر عصور طويلة. ويعتمد صناعته على تشكيل
-      الطين وتحويله إلى أوانٍ وأشكال متنوعة.
+      في مصر عبر عصور طويلة.
+      ويعتمد صنعه على تشكيل الطين وتحويله إلى أوانٍ
+      وأشكال متنوعة.
       وتختلف طرق الزخرفة والتشكيل من مكان إلى آخر،
       لتصبح كل قطعة تعبيرًا عن مهارة صانعها وبيئته.
     </p>
 
     <div class="story-actions">
-      <button class="listen" onclick="readStory()">🔊 استمع للحكاية</button>
-      <button class="stop" onclick="stopStory()">⏹ إيقاف الصوت</button>
+
+      <button class="listen" onclick="readStory(this)">
+        🔊 استمع للحكاية
+      </button>
+
+      <button class="stop" onclick="stopStory()">
+        ⏹ إيقاف الصوت
+      </button>
+
     </div>
 
-    <p id="voiceStatus" aria-live="polite"></p>
+    <p class="voice-status" aria-live="polite"></p>
 
     <small>
       نص تعريفي أولي، يحتاج إلى استكمال التوثيق بمراجع متخصصة قبل اعتماده.
     </small>
+
   </article>
 </section>
 
+<!-- الأفلام -->
+
 <section id="films">
+
   <div class="section-title">
     <h2>أفلام حكاية 🎬</h2>
     <p>حكايات التراث المصري في تجربة سينمائية</p>
@@ -311,38 +645,61 @@ footer p{color:#d8c7a6;font-size:13px}
 <script>
 let currentVoice = null;
 
-function readStory(){
+function readStory(button){
+
   if(!('speechSynthesis' in window)){
-    document.getElementById('voiceStatus').textContent =
-    'المتصفح لا يدعم القراءة الصوتية.';
+    alert('المتصفح لا يدعم القراءة الصوتية.');
     return;
   }
 
   stopStory();
 
-  const text = document.querySelector('.story').innerText;
+  const container = button.closest('[data-story]');
+  const textElement = container.querySelector('.story-text');
+
+  if(!textElement){
+    return;
+  }
+
+  const text = textElement.innerText;
   const utterance = new SpeechSynthesisUtterance(text);
 
   utterance.lang = 'ar-EG';
   utterance.rate = 0.9;
+  utterance.pitch = 1;
 
-  utterance.onend = () => {
-    document.getElementById('voiceStatus').textContent =
-    'انتهت قراءة الحكاية.';
+  const status = container.querySelector('.voice-status');
+
+  if(status){
+    status.textContent = 'جاري قراءة الحكاية...';
+  }
+
+  utterance.onend = function(){
+    if(status){
+      status.textContent = 'انتهت قراءة الحكاية.';
+    }
+  };
+
+  utterance.onerror = function(){
+    if(status){
+      status.textContent = 'تعذر تشغيل الصوت. حاولي مرة أخرى.';
+    }
   };
 
   currentVoice = utterance;
   speechSynthesis.speak(utterance);
-
-  document.getElementById('voiceStatus').textContent =
-  'جاري قراءة الحكاية...';
 }
 
 function stopStory(){
-  if('speechSynthesis' in window) speechSynthesis.cancel();
 
-  document.getElementById('voiceStatus').textContent =
-  'تم إيقاف القراءة.';
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+  }
+
+  document.querySelectorAll('.voice-status').forEach(function(status){
+    status.textContent = 'تم إيقاف القراءة.';
+  });
+
 }
 </script>
 
