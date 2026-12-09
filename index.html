@@ -4,246 +4,391 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5eddd">
-<title>حكاية | تراث مصر</title>
+<meta name="theme-color" content="#3d3022">
+<title>حكاية | متحف مصر المفتوح</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
-:root{--cream:#f7f0df;--gold:#b58a42;--brown:#49321f;--green:#526b4c;--white:#fffdf7}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--cream:#f5eddd;--paper:#fffaf0;--gold:#c39a50;--brown:#493522;--green:#526b4c;--muted:#806e57}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--brown);font-family:Cairo,sans-serif}
-header{background:#49321f;color:white;padding:16px 5%;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #0002}
-header h1{margin:0;color:#e8c77d;font-size:27px}
-header p{margin:0;font-size:12px}
-nav{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:3px}
-nav button{background:#6b5138;color:white;border:0;border-radius:20px;padding:8px 14px;white-space:nowrap;font-family:inherit;cursor:pointer}
-nav button:hover,nav button.active{background:var(--gold)}
-.hero{min-height:370px;padding:55px 7%;display:flex;align-items:center;background:linear-gradient(90deg,#25190dcc,#25190d66),url('https://commons.wikimedia.org/wiki/Special:FilePath/Great_Pyramid_of_Giza.jpg') center/cover;color:white}
-.hero div{max-width:650px}
-.hero h2{font-size:clamp(30px,6vw,55px);margin:0;color:#f4d58d}
-.hero p{font-size:18px;line-height:2}
-main{max-width:1150px;margin:auto;padding:25px 16px}
-section{display:none;animation:fade .3s}
+header{background:#3d3022;color:white;padding:14px 5%;position:sticky;top:0;z-index:20;box-shadow:0 3px 15px #0003}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{font-size:35px;color:#e4c47e}
+.brand h1{margin:0;color:#f0d18c;font-size:27px}
+.brand p{margin:0;font-size:11px;color:#eee0c5}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0 2px}
+nav button{border:0;border-radius:22px;padding:8px 14px;background:#65513a;color:white;white-space:nowrap;font-family:inherit;cursor:pointer}
+nav button.active,nav button:hover{background:var(--gold);color:#241b12}
+#home{display:none}
+#home.show{display:block}
+.hero{min-height:430px;display:flex;align-items:center;padding:55px 8%;color:white;background:linear-gradient(90deg,#1e180edc,#1e180e66),url('https://commons.wikimedia.org/wiki/Special:FilePath/All_Gizah_Pyramids.jpg') center/cover}
+.hero-content{max-width:650px}
+.hero small{color:#f0d18c;font-weight:bold}
+.hero h2{font-size:clamp(34px,6vw,60px);line-height:1.4;margin:12px 0;color:#f3d58f}
+.hero p{font-size:17px;line-height:2}
+.btn{border:0;background:var(--green);color:white;border-radius:9px;padding:10px 18px;font-family:inherit;cursor:pointer}
+.btn:hover{background:var(--gold);color:#241b12}
+main{max-width:1200px;margin:auto;padding:22px 16px}
+section{display:none;min-height:65vh}
 section.show{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.heading{text-align:center;margin:25px 0}
+.heading{text-align:center;padding:25px 8px;margin:15px 0 28px;border-bottom:2px solid #d8c294}
 .heading h2{font-size:30px;color:var(--green);margin:0}
-.heading p{color:#806b51}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #49321f18;border:1px solid #e8dcc5}
-.card img{width:100%;height:190px;object-fit:cover;background:#e5dac5}
-.card .inside{padding:16px}
-.card h3{color:var(--green);margin:0 0 8px}
-.card p{line-height:1.9;margin:7px 0}
-.tag{display:inline-block;background:#eee2c7;color:#6b4b21;padding:4px 10px;border-radius:20px;font-size:12px}
-.btn{background:var(--green);color:white;border:0;padding:10px 18px;border-radius:9px;font-family:inherit;cursor:pointer;margin-top:8px}
-.btn:hover{background:var(--gold)}
-.story{background:#fffdf7;padding:22px;border-radius:15px;line-height:2.1;margin:15px 0}
-.story img{max-width:100%;width:100%;max-height:380px;object-fit:cover;border-radius:12px;margin:10px 0}
-.detail{display:none;background:#fffdf7;border:2px solid #d6bb80;border-radius:15px;padding:20px;margin:18px 0;line-height:2}
+.heading p{color:var(--muted);margin:7px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;align-items:stretch}
+.card{background:var(--paper);border:1px solid #e7d9bd;border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #49352212;display:flex;flex-direction:column;min-width:0}
+.photo{height:205px;background:#ded0b4;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .fallback{display:none;height:100%;padding:20px;text-align:center;align-items:center;justify-content:center;flex-direction:column;color:#6e5737;background:linear-gradient(135deg,#e9d9b7,#cbb58c)}
+.photo.failed .fallback{display:flex}
+.photo.failed img{display:none}
+.fallback strong{font-size:24px}
+.inside{padding:17px;display:flex;flex-direction:column;flex:1}
+.inside h3{color:var(--green);margin:0 0 8px;font-size:19px}
+.inside p{line-height:1.9;margin:5px 0 12px;font-size:14px}
+.inside .btn{margin-top:auto;align-self:flex-start}
+.source{font-size:11px;color:#806b4d;margin-top:10px}
+.source a{color:#80602b}
+.detail{display:none;background:var(--paper);border:2px solid #d6bd8c;border-radius:16px;padding:20px;margin:25px 0;line-height:2}
 .detail.show{display:block}
-.detail img{max-width:100%;max-height:350px;object-fit:contain;border-radius:10px}
-.quizbox{background:#fffdf7;padding:20px;border-radius:15px;margin:15px 0}
-.answer{display:block;width:100%;text-align:right;padding:12px;margin:8px 0;border:1px solid #d7c7a9;border-radius:9px;background:#f8f1e4;font-family:inherit;cursor:pointer}
-.answer:hover{background:#e9d7ae}
-footer{text-align:center;background:#49321f;color:#f4d58d;padding:25px;margin-top:40px}
-a{color:#80602b}
-@media(max-width:600px){.hero{min-height:300px;padding:35px 6%}.hero p{font-size:15px}.heading h2{font-size:25px}}
+.detail h2{color:var(--green)}
+.detail img{width:100%;max-height:400px;object-fit:cover;border-radius:12px;margin:10px 0}
+.detail .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:15px 0}
+.detail .gallery .photo{height:160px;border-radius:10px}
+.note{background:#eee4cf;padding:14px;border-right:4px solid var(--gold);border-radius:8px;margin:15px 0}
+.category-intro{line-height:2;background:#fffaf0;padding:18px;border-radius:12px;margin-bottom:22px}
+.gallery-links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.gallery-links a{background:#e9ddc5;color:#604a2d;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:13px}
+.answer{display:block;width:100%;text-align:right;padding:12px;margin:9px 0;border:1px solid #d6c5a4;border-radius:9px;background:#f7efdf;font-family:inherit;cursor:pointer}
+.answer:hover{background:#ead9b6}
+.quizbox{background:var(--paper);padding:22px;border-radius:15px;max-width:750px;margin:auto}
+footer{text-align:center;background:#3d3022;color:#f0d18c;padding:30px 15px;margin-top:35px}
+footer p{color:#eee0c5}
+a{overflow-wrap:anywhere}
+@media(max-width:600px){.hero{min-height:350px;padding:35px 7%}.hero p{font-size:15px}.grid{grid-template-columns:1fr 1fr;gap:12px}.photo{height:145px}.inside{padding:12px}.inside h3{font-size:16px}.inside p{font-size:12px}.heading h2{font-size:24px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
 <header>
-<h1>𓂀 حكاية | HEKAYA</h1>
-<p>تراثنا حكاية.. ومستقبلنا رواية</p>
-<nav>
+<div class="brand">
+<div class="brand-mark">𓂀</div>
+<div><h1>حكاية | HEKAYA</h1><p>متحف مصر المفتوح — تراثنا حكاية ومستقبلنا رواية</p></div>
+</div>
+<nav id="nav">
 <button class="active" onclick="show('home',this)">الرئيسية</button>
 <button onclick="show('stories',this)">حكايات مصر</button>
-<button onclick="show('kings',this)">ملوك عظماء</button>
-<button onclick="show('temples',this)">المعابد والآثار</button>
+<button onclick="show('kings',this)">الملوك والملكات</button>
+<button onclick="show('temples',this)">المعابد</button>
+<button onclick="show('places',this)">المواقع الأثرية</button>
 <button onclick="show('beheira',this)">البحيرة ورشيد</button>
-<button onclick="show('heritage',this)">كنوز الحضارة</button>
-<button onclick="show('quiz',this)">اختبر معلوماتك</button>
+<button onclick="show('treasures',this)">كنوز الحضارة</button>
+<button onclick="show('gallery',this)">معرض الصور</button>
+<button onclick="show('quiz',this)">اختبر نفسك</button>
 <button onclick="show('films',this)">أفلام حكاية</button>
 </nav>
 </header>
 
 <div id="home" class="show">
 <div class="hero">
-<div>
-<span class="tag">رحلة عبر آلاف السنين</span>
+<div class="hero-content">
+<small>رحلة بين آلاف السنين</small>
 <h2>مصر... حكاية حضارة لا تنتهي</h2>
-<p>هنا أرض صنعت التاريخ، وشيدت المعابد، وكتبت على جدرانها قصص الملوك والرحلات والانتصارات. تعالوا نكتشف عظمة حضارتنا ونتعلم كيف نحافظ عليها.</p>
-<button class="btn" onclick="show('stories')">ابدأ الرحلة</button>
+<p>من الأهرامات الشامخة إلى المعابد العظيمة، ومن رحلات الملوك إلى حكايات الناس العاديين... هنا نكتشف وطنًا صنع التاريخ، ونفهم لماذا يجب أن نحافظ على آثاره وتراثه.</p>
+<button class="btn" onclick="show('stories')">ابدأ الرحلة الآن</button>
 </div>
 </div>
 <main>
-<div class="heading"><h2>أبواب من تاريخ مصر</h2><p>كل أثر وراءه حكاية تستحق أن تُروى</p></div>
-<div class="grid">
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Giza_pyramid_complex.jpg"><div class="inside"><h3>الأهرامات</h3><p>شاهد على عبقرية المصري القديم.</p><button class="btn" onclick="show('heritage')">اكتشف</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Hatshepsut.jpg"><div class="inside"><h3>المعابد</h3><p>حجارة تحكي تاريخ آلاف السنين.</p><button class="btn" onclick="show('temples')">اكتشف</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rosetta_Stone.jpg"><div class="inside"><h3>حجر رشيد</h3><p>المفتاح الذي ساعد العالم على قراءة الهيروغليفية.</p><button class="btn" onclick="show('heritage')">اكتشف</button></div></div>
-</div>
+<div class="heading"><h2>أهلاً بك في متحف حكاية</h2><p>اختار بابًا واكتشف كنزًا جديدًا من تاريخ مصر</p></div>
+<div class="grid" id="homeCards"></div>
+<div class="note">رسالتنا: أن نعرّف الأجيال بتاريخ مصر، ونشجعهم على احترام الآثار وعدم الكتابة عليها أو لمس القطع الأثرية أو العبث بها.</div>
 </main>
 </div>
 
 <main>
 <section id="stories">
-<div class="heading"><h2>حكايات من قلب الحضارة</h2><p>قصص تحكي عن العلم والشجاعة والإبداع</p></div>
-<div class="grid">
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Reliefs_at_Deir_el-Bahri_(XXVI)_(8030675854).jpg"><div class="inside"><h3>رحلة حتشبسوت إلى بلاد بونت</h3><p>رحلة بحرية وتجارية سجلها المصريون على جدران معبد الملكة.</p><button class="btn" onclick="detail('punt')">اقرأ الحكاية</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_Egyptian_pottery.jpg"><div class="inside"><h3>الفخار والحياة اليومية</h3><p>كيف صنع المصري القديم أدواته واستخدم الطين في حياته؟</p><button class="btn" onclick="detail('pottery')">اقرأ الحكاية</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Sphinx_of_Giza.jpg"><div class="inside"><h3>سر بناء الأهرامات</h3><p>مشروع حضاري ضخم يكشف التنظيم والهندسة في مصر القديمة.</p><button class="btn" onclick="detail('pyramids')">اقرأ الحكاية</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Egyptian_hieroglyphs.jpg"><div class="inside"><h3>لغة المصريين القدماء</h3><p>الرموز التي حفظت لنا أسماء الملوك وأحداث التاريخ.</p><button class="btn" onclick="detail('writing')">اقرأ الحكاية</button></div></div>
-</div>
-<div id="storyDetail" class="detail"></div>
+<div class="heading"><h2>حكايات من قلب الحضارة</h2><p>قصص الرحلات والإنجازات والحياة اليومية</p></div>
+<div class="category-intro">التاريخ ليس تواريخ وأسماء فقط؛ إنه حكايات البشر، وأفكارهم، وأحلامهم، والأشياء التي تركوها لنا.</div>
+<div class="grid" id="storiesGrid"></div>
+<div id="storiesDetail" class="detail"></div>
 </section>
 
 <section id="kings">
-<div class="heading"><h2>ملوك وملكات صنعوا التاريخ</h2><p>نتعرف على إنجازاتهم وتأثيرهم في مصر</p></div>
-<div class="grid">
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Khufu_CEM.jpg"><div class="inside"><h3>الملك خوفو</h3><p>صاحب الهرم الأكبر بالجيزة، أحد أشهر آثار العالم القديم.</p><button class="btn" onclick="detail('khufu')">اعرف المزيد</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hatshepsut.jpg"><div class="inside"><h3>الملكة حتشبسوت</h3><p>اهتمت بالتجارة والعمارة والبعثات إلى بلاد بونت.</p><button class="btn" onclick="detail('hatshepsut')">اعرف المزيد</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ramesses_II_Colossal_Statue.jpg"><div class="inside"><h3>رمسيس الثاني</h3><p>ملك ارتبط اسمه بالعمارة والمعارك والمعاهدة مع الحيثيين.</p><button class="btn" onclick="detail('ramesses')">اعرف المزيد</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nefertiti_bust.jpg"><div class="inside"><h3>الملكة نفرتيتي</h3><p>شخصية بارزة من عصر إخناتون، واشتهرت تمثالها النصفي.</p><button class="btn" onclick="detail('nefertiti')">اعرف المزيد</button></div></div>
-</div>
-<div id="kingDetail" class="detail"></div>
+<div class="heading"><h2>ملوك وملكات صنعوا التاريخ</h2><p>نتعرف على إنجازاتهم وعصورهم وآثارهم</p></div>
+<div class="category-intro">تعاقب على حكم مصر ملوك وملكات تركوا آثارًا ونقوشًا ومشروعات معمارية. لكل عصر ظروفه وإنجازاته، وندرس التاريخ من مصادر متعددة حتى نفهمه بدقة.</div>
+<div class="grid" id="kingsGrid"></div>
+<div id="kingsDetail" class="detail"></div>
 </section>
 
 <section id="temples">
-<div class="heading"><h2>معابد مصر... كتب من الحجر</h2><p>تعرف على مكان كل معبد وتاريخه وأهميته</p></div>
-<div class="grid">
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Karnak_Temple_Complex.jpg"><div class="inside"><h3>مجمع معابد الكرنك</h3><p>الأقصر – من أكبر المجمعات الدينية في مصر القديمة.</p><button class="btn" onclick="detail('karnak')">اكتشف المعبد</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Luxor_Temple_2.jpg"><div class="inside"><h3>معبد الأقصر</h3><p>على الضفة الشرقية للنيل بمدينة الأقصر.</p><button class="btn" onclick="detail('luxor')">اكتشف المعبد</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Hatshepsut.jpg"><div class="inside"><h3>معبد حتشبسوت</h3><p>الدير البحري – معبد جنائزي مميز بتصميمه المدرج.</p><button class="btn" onclick="detail('deir')">اكتشف المعبد</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Abu_Simbel_Temple.jpg"><div class="inside"><h3>معبدا أبو سمبل</h3><p>جنوب أسوان – من أشهر آثار رمسيس الثاني.</p><button class="btn" onclick="detail('abusimbel')">اكتشف المعبد</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Edfu.jpg"><div class="inside"><h3>معبد إدفو</h3><p>معبد مخصص للإله حورس في محافظة أسوان.</p><button class="btn" onclick="detail('edfu')">اكتشف المعبد</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Philae_Temple.jpg"><div class="inside"><h3>معبد فيلة</h3><p>جزيرة أجيليكا بأسوان – ارتبط بعبادة الإلهة إيزيس.</p><button class="btn" onclick="detail('philae')">اكتشف المعبد</button></div></div>
-</div>
-<div id="templeDetail" class="detail"></div>
+<div class="heading"><h2>معابد مصر العظيمة</h2><p>عمارة وفنون ونقوش تحكي آلاف السنين</p></div>
+<div class="category-intro">لم تكن المعابد مجرد مبانٍ ضخمة؛ بل كانت مراكز دينية واقتصادية وفنية، وزُينت جدرانها بالنقوش التي تسجل الطقوس وأسماء الملوك ومشاهد الحياة.</div>
+<div class="grid" id="templesGrid"></div>
+<div id="templesDetail" class="detail"></div>
+</section>
+
+<section id="places">
+<div class="heading"><h2>مواقع أثرية لا تُنسى</h2><p>من الشمال إلى الجنوب... مصر متحف مفتوح</p></div>
+<div class="grid" id="placesGrid"></div>
+<div id="placesDetail" class="detail"></div>
 </section>
 
 <section id="beheira">
-<div class="heading"><h2>البحيرة... كنز من تراث مصر</h2><p>من رشيد إلى وادي النطرون، حكايات تستحق الاكتشاف</p></div>
-<div class="grid">
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rosetta_Egypt.jpg"><div class="inside"><h3>مدينة رشيد</h3><p>مدينة تاريخية على فرع رشيد، اشتهرت ببيوتها الأثرية ذات الطابع المعماري المميز.</p><button class="btn" onclick="detail('rashid')">اكتشف رشيد</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Qaitbay_Citadel_Rosetta.jpg"><div class="inside"><h3>قلعة قايتباي برشيد</h3><p>منشأة دفاعية تاريخية ارتبطت بحماية ساحل مصر.</p><button class="btn" onclick="detail('qaitbay')">اكتشف القلعة</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wadi_El_Natrun.jpg"><div class="inside"><h3>وادي النطرون</h3><p>من أهم المناطق التاريخية للرهبنة والأديرة القبطية.</p><button class="btn" onclick="detail('wadi')">اكتشف الوادي</button></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rashid_Abu_Shahen_Mill.jpg"><div class="inside"><h3>طاحونة أبو شاهين</h3><p>نموذج مميز للعمارة والمنشآت التاريخية في رشيد.</p><button class="btn" onclick="detail('mill')">اكتشف الطاحونة</button></div></div>
-</div>
+<div class="heading"><h2>البحيرة ورشيد... حكاية من أرض مصر</h2><p>تراث محلي عظيم يستحق أن يعرفه الجميع</p></div>
+<div class="category-intro">محافظة البحيرة غنية بالتراث العمراني والتاريخي. وتتميز مدينة رشيد ببيوتها الأثرية ومنشآتها التاريخية، كما يضم وادي النطرون أديرة ذات قيمة دينية وتاريخية كبيرة.</div>
+<div class="grid" id="beheiraGrid"></div>
 <div id="beheiraDetail" class="detail"></div>
 </section>
 
-<section id="heritage">
-<div class="heading"><h2>كنوز لا تقدر بثمن</h2><p>آثار ومخطوطات وفنون تركت لنا ذاكرة أمة</p></div>
-<div class="grid">
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rosetta_Stone.jpg"><div class="inside"><h3>حجر رشيد</h3><p>نقش بثلاثة أنظمة كتابة، ساعد على فك رموز اللغة المصرية القديمة.</p></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Egypt.Papyrus.01.jpg"><div class="inside"><h3>البرديات</h3><p>سجل المصريون عليها نصوصًا دينية وإدارية وأدبية.</p></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Egyptian_hieroglyphs.jpg"><div class="inside"><h3>الهيروغليفية</h3><p>نظام كتابة استخدم الصور والرموز للتعبير عن اللغة.</p></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Valley_of_the_Kings.jpg"><div class="inside"><h3>وادي الملوك</h3><p>مقابر ملكية مزينة بالنقوش والمناظر الدينية في الأقصر.</p></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Egyptian_museum_Cairo.jpg"><div class="inside"><h3>المتاحف المصرية</h3><p>تحفظ الآثار وتتيح للأجيال التعرف على تاريخهم.</p></div></div>
-<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_Egyptian_jewelry.jpg"><div class="inside"><h3>الحلي والفنون</h3><p>تكشف عن مهارة الصاغة والفنانين المصريين القدماء.</p></div></div>
+<section id="treasures">
+<div class="heading"><h2>كنوز الحضارة المصرية</h2><p>الكتابة والعلوم والفنون والحياة اليومية</p></div>
+<div class="grid" id="treasuresGrid"></div>
+<div id="treasuresDetail" class="detail"></div>
+</section>
+
+<section id="gallery">
+<div class="heading"><h2>معرض الصور</h2><p>صور من الآثار والنقوش والعمارة المصرية</p></div>
+<div class="category-intro">الصور المعروضة مرتبطة بمصادر ويكيميديا كومنز. اضغطي على مصدر الصورة لمعرفة ملفها وترخيص استخدامها.</div>
+<div class="grid" id="galleryGrid"></div>
+<div class="gallery-links">
+<a href="https://commons.wikimedia.org/wiki/Category:Featured_pictures_of_ancient_Egypt" target="_blank">صور مميزة عن مصر القديمة</a>
+<a href="https://commons.wikimedia.org/wiki/Category:Historical_images_of_Edfu" target="_blank">صور إدفو</a>
+<a href="https://commons.wikimedia.org/wiki/Category:Historical_images_of_Philae" target="_blank">صور فيلة</a>
+<a href="https://commons.wikimedia.org/wiki/Category:Historical_images_of_Abu_Simbel" target="_blank">صور أبو سمبل</a>
+<a href="https://commons.wikimedia.org/wiki/Category:Historical_images_of_Giza" target="_blank">صور الجيزة</a>
+<a href="https://commons.wikimedia.org/wiki/Category:Historical_images_of_Luxor" target="_blank">صور الأقصر</a>
 </div>
 </section>
 
 <section id="quiz">
-<div class="heading"><h2>اختبر معلوماتك</h2><p>هل أنت مستعد لتكون حارسًا للتراث؟</p></div>
+<div class="heading"><h2>اختبر معلوماتك</h2><p>هل أصبحت مستكشفًا صغيرًا لتاريخ مصر؟</p></div>
 <div class="quizbox">
 <div id="question"></div>
 <div id="answers"></div>
 <p id="feedback"></p>
 <p id="score"></p>
-<button class="btn" onclick="nextQuestion()">السؤال التالي</button>
+<button class="btn" id="nextBtn" onclick="nextQuestion()">السؤال التالي</button>
 </div>
 </section>
 
 <section id="films">
-<div class="heading"><h2>أفلام حكاية</h2><p>شاهد واستمتع برحلة بصرية في تاريخ مصر</p></div>
-<div class="story">
+<div class="heading"><h2>أفلام حكاية</h2><p>رحلات بصرية في تاريخ مصر وتراثها</p></div>
+<div class="card">
+<div class="inside">
 <h3>مصر... حكاية حضارة لا تنتهي</h3>
-<video controls playsinline style="width:100%;border-radius:12px">
+<video controls playsinline style="width:100%;border-radius:12px;background:#211a12">
 <source src="https://raw.githubusercontent.com/Basira-Education11/Hekaya-Egypt/main/untitled-file.mp4" type="video/mp4">
 متصفحك لا يدعم تشغيل الفيديو.
 </video>
-<p>رحلة قصيرة نتذكر فيها أن التراث مسؤولية، وأن حماية الآثار تبدأ بالوعي والاحترام.</p>
+<p>فيلمنا الأول عن عظمة الحضارة المصرية ومسؤوليتنا في الحفاظ على تراثها.</p>
+</div>
 </div>
 </section>
 </main>
 
 <footer>
-<h2>حكاية | تراثنا حكاية.. ومستقبلنا رواية</h2>
-<p>آثارنا أمانة في أعناقنا، وحمايتها مسؤولية كل جيل.</p>
-<p>صُنع بحب لمصر وتاريخها العظيم 🇪🇬</p>
+<h2>𓂀 حكاية | تراثنا حكاية ومستقبلنا رواية</h2>
+<p>كل حجر له حكاية، وكل أثر أمانة.</p>
+<p>فلنحافظ على تاريخ مصر للأجيال القادمة 🇪🇬</p>
 </footer>
 
 <script>
+// روابط صور بأسماء ملفات محددة من ويكيميديا كومنز
+const commons = name => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(name);
+
+const images = {
+pyramids:'All Gizah Pyramids.jpg',
+karnak:'Templo de Karnak, Luxor, Egipto, 2022-04-03, DD 144.jpg',
+abu:'Templo de Ramsés II, Abu Simbel, Egipto, 2022-04-02, DD 03.jpg',
+nefertari:'Templo de Nefertari, Abu Simbel, Egipto, 2022-04-02, DD 128-130 HDR.jpg',
+hatshepsut:'Templo funerario de Hatshepsut, Luxor, Egipto, 2022-04-03, DD 13.jpg',
+papyrus:'Egypt.Papyrus.01.jpg',
+punt:'Reliefs at Deir el-Bahri (XXVI) (8030675854).jpg',
+punt2:'Totentempel Hatschepsut Pfeilergang Punt 012.jpg',
+rosetta:'Rosetta Stone at the British Museum.jpg',
+philae:'Agilkia Trajankiosk 02.JPG',
+memnon:'Colosos de Memnón, Luxor, Egipto, 2022-04-03, DD 132.jpg',
+abydos:'Abydos Tempel Ramses II. 30.JPG',
+aswan:'Aswan Elephantine Island R03.jpg',
+tomb:'Tumba de Ramsés V y de Ramsés VI, Valle de las Reyes, Luxor, Egipto, 2022-04-03, DD 48.jpg'
+};
+
+function photo(file,alt){
+return `<div class="photo"><img loading="lazy" src="${commons(file)}" alt="${alt}" onerror="this.parentElement.classList.add('failed')"><div class="fallback"><strong>𓂀</strong><span>الصورة غير متاحة حاليًا</span><small>افتحي مصدر الصور بالأسفل</small></div></div>`;
+}
+function sourceLink(file){
+return `<div class="source">مصدر الصورة: <a href="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}" target="_blank">ويكيميديا كومنز</a></div>`;
+}
+function card(item){
+return `<article class="card">${photo(item.img,item.title)}<div class="inside"><h3>${item.title}</h3><p>${item.short}</p><button class="btn" onclick="openDetail('${item.group}','${item.id}')">اكتشف الحكاية</button>${sourceLink(item.img)}</div></article>`;
+}
+function draw(id,arr){
+document.getElementById(id).innerHTML=arr.map(card).join('');
+}
+
 function show(id,btn){
+document.getElementById('home').classList.remove('show');
 document.querySelectorAll('main section').forEach(s=>s.classList.remove('show'));
-document.getElementById(id).classList.add('show');
+if(id==='home')document.getElementById('home').classList.add('show');
+else document.getElementById(id).classList.add('show');
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 if(btn)btn.classList.add('active');
 window.scrollTo({top:0,behavior:'smooth'});
 }
-const data={
-punt:['رحلة حتشبسوت إلى بلاد بونت','في عهد الملكة حتشبسوت أُرسلت بعثة تجارية بحرية إلى بلاد بونت، وسجلت مشاهد الرحلة على جدران معبدها بالدير البحري. تظهر النقوش السفن والبحارة والأشجار والمنتجات التي جُلبت إلى مصر، ومنها البخور والمر والسلع النفيسة. لا يزال الموقع الدقيق لبلاد بونت موضع نقاش بين الباحثين. تكشف الرحلة عن اهتمام مصر القديمة بالتجارة والعلاقات مع المناطق البعيدة.','https://commons.wikimedia.org/wiki/Special:FilePath/Reliefs_at_Deir_el-Bahri_(XXVI)_(8030675854).jpg'],
-pottery:['الفخار والحياة اليومية','استخدم المصريون القدماء الطين لصناعة الأواني والجرار وأدوات التخزين والطهي. وتطورت طرق التشكيل والحرق والزخرفة عبر العصور. تساعدنا القطع الفخارية التي عُثر عليها في المواقع الأثرية على فهم الطعام والتجارة والحياة اليومية.'],
-pyramids:['سر بناء الأهرامات','بُنيت الأهرامات كمقابر ملكية ضمن منظومة جنائزية متكاملة. ويُعد هرم خوفو الأكبر في الجيزة أشهرها. تكشف هذه المنشآت عن معرفة بالهندسة والقياس والتنظيم وإدارة العمال والموارد. وما زالت طرق تنفيذ بعض تفاصيل البناء موضع دراسة علمية.'],
-writing:['الكتابة المصرية القديمة','استخدم المصريون القدماء الهيروغليفية في النقوش والنصوص الدينية والملكية، إلى جانب أنظمة كتابة أخرى مثل الهيراطيقية والديموطيقية. ساعد حجر رشيد على فك رموز الكتابة المصرية القديمة بعد أن قارن العلماء بين نصوصه.'],
-khufu:['الملك خوفو','حكم خوفو خلال الأسرة الرابعة في الدولة القديمة. ارتبط اسمه ببناء الهرم الأكبر بالجيزة، وهو إنجاز هندسي وتنظيمي ضخم. يمثل الهرم جزءًا من مجمع جنائزي يضم منشآت ومقابر مرتبطة بالملك.'],
-hatshepsut:['الملكة حتشبسوت','حكمت حتشبسوت في الأسرة الثامنة عشرة. اهتمت بالمشروعات المعمارية والبعثات التجارية، ومن أشهر آثارها معبدها بالدير البحري. وتوثق نقوش المعبد رحلة بعثتها إلى بلاد بونت.'],
-ramesses:['رمسيس الثاني','كان من أبرز ملوك الأسرة التاسعة عشرة، وترك آثارًا ضخمة مثل معابد أبو سمبل. خاض معركة قادش ضد الحيثيين، وصورت النقوش الملكية المعركة بوصفها انتصارًا. لكن تقييم نتيجتها التاريخي أكثر تعقيدًا، وأعقبها اتفاق سلام بين الطرفين.'],
-nefertiti:['الملكة نفرتيتي','كانت زوجة الملك إخناتون وشخصية بارزة في عصر العمارنة. ارتبط اسمها بالفن الملكي في تلك الفترة، ويُعد تمثالها النصفي الشهير من أشهر الأعمال الفنية المصرية القديمة.'],
-karnak:['مجمع الكرنك – الأقصر','ليس مبنى واحدًا شيده ملك واحد؛ بل مجمع ديني ضخم أضاف إليه ملوك كثيرون عبر قرون. يضم صروحًا وقاعات وأعمدة ومسلات وبحيرات مقدسة. ارتبط بصورة خاصة بعبادة الإله آمون.'],
-luxor:['معبد الأقصر – الأقصر','شُيدت أجزاء رئيسية منه في عهد أمنحتب الثالث، ثم أضاف إليه ملوك لاحقون، ومنهم رمسيس الثاني. ارتبط المعبد بعيد الأوبت وبالطقوس الملكية والدينية.'],
-deir:['معبد حتشبسوت – الدير البحري','يقع على الضفة الغربية للأقصر. صممه المهندس سننموت، ويتكون من مستويات وشرفات متدرجة. تسجل جدرانه مشاهد من رحلة بونت ومشروعات الملكة الدينية والملكية.'],
-abusimbel:['أبو سمبل – جنوب أسوان','يضم معبدين نُحتا في الصخر في عهد رمسيس الثاني. أُقيم المعبد الكبير لتخليد الملك، والصغير ارتبط بالملكة نفرتاري. نُقلت المعابد إلى موقع أعلى ضمن حملة إنقاذ دولية اكتملت عام 1968 لحمايتها من مياه بحيرة ناصر.'],
-edfu:['معبد إدفو – أسوان','معبد مخصص للإله حورس، ويرجع بناؤه في صورته الحالية إلى العصر البطلمي. من أفضل المعابد المصرية حفظًا، وتوضح نقوشه الطقوس والأساطير الدينية.'],
-philae:['معبد فيلة – أسوان','ارتبط المعبد بعبادة الإلهة إيزيس. نُقلت منشآته من جزيرة فيلة إلى جزيرة أجيليكا ضمن مشروع إنقاذ آثار النوبة بعد بناء السد العالي.'],
-rashid:['رشيد – محافظة البحيرة','مدينة تاريخية عند فرع رشيد من النيل. تشتهر بمنازلها الأثرية ذات المشربيات والطوب المميز، وبموقعها المهم في تاريخ التجارة والدفاع عن الساحل.'],
-qaitbay:['قلعة قايتباي برشيد','منشأة دفاعية تاريخية ارتبطت بفترة السلطان الأشرف قايتباي. تمثل جزءًا من تاريخ التحصينات الساحلية في مصر.'],
-wadi:['وادي النطرون – البحيرة','منطقة ذات أهمية دينية وتاريخية كبيرة، وتضم أديرة قبطية قديمة ارتبطت بتاريخ الرهبنة المصرية وانتشارها.'],
-mill:['طاحونة أبو شاهين – رشيد','من المنشآت التاريخية التي تعكس جانبًا من الحياة الاقتصادية والعمرانية في رشيد، وتوضح كيف استُخدمت المنشآت التقليدية لخدمة المجتمع.']
-};
-function detail(key){
-let d=data[key];let el=document.getElementById('storyDetail');
-if(['khufu','hatshepsut','ramesses','nefertiti'].includes(key))el=document.getElementById('kingDetail');
-if(['karnak','luxor','deir','abusimbel','edfu','philae'].includes(key))el=document.getElementById('templeDetail');
-if(['rashid','qaitbay','wadi','mill'].includes(key))el=document.getElementById('beheiraDetail');
-el.innerHTML='<h2>'+d[0]+'</h2>'+(d[2]?'<img src="'+d[2]+'" alt="'+d[0]+'">':'')+'<p>'+d[1]+'</p><button class="btn" onclick="this.parentElement.classList.remove(\'show\')">إغلاق</button>';
-el.classList.add('show');el.scrollIntoView({behavior:'smooth',block:'center'});
+
+const stories=[
+{id:'punt',group:'stories',title:'رحلة حتشبسوت إلى بلاد بونت',img:images.punt,short:'بعثة تجارية بحرية سجلت تفاصيلها على جدران معبد الملكة.',text:'في عهد الملكة حتشبسوت أُرسلت بعثة إلى بلاد بونت، وهي منطقة لم يُحسم موقعها الدقيق حتى اليوم. سجل الفنانون على جدران معبد حتشبسوت مشاهد السفن والبحارة والمساكن والأشجار والمنتجات التي جلبتها البعثة. وتظهر النقوش منتجات مثل البخور والمر والأخشاب والسلع النفيسة. هذه المشاهد مصدر مهم لدراسة التجارة والعلاقات الخارجية في مصر القديمة.',extra:images.punt2},
+{id:'pyramids',group:'stories',title:'كيف بُنيت الأهرامات؟',img:images.pyramids,short:'مشروع هندسي وتنظيمي ضخم من عصر الدولة القديمة.',text:'الأهرامات مقابر ملكية ارتبطت بعقائد المصريين القدماء عن الحياة الأخرى. هرم خوفو هو الأكبر في الجيزة، وقد تطلب بناؤه تخطيطًا دقيقًا وإدارة للموارد والعمال والنقل. ويواصل علماء الآثار دراسة تفاصيل تقنيات البناء والتنظيم التي ساعدت على إنجاز هذه المنشآت.'},
+{id:'daily',group:'stories',title:'الحياة اليومية في مصر القديمة',img:images.papyrus,short:'كيف عاش الناس وعملوا وتعلموا وصنعوا أدواتهم؟',text:'لم يكن المصري القديم ملكًا أو كاهنًا فقط؛ فقد عاش المزارعون والحرفيون والكتبة والعمال والتجار. اعتمدت الحياة على نهر النيل والزراعة، وظهرت صناعات الفخار والنسيج وصناعة الحلي والأثاث. وتساعدنا المقابر والبرديات والقطع الأثرية على فهم تفاصيل حياتهم.'},
+{id:'writing',group:'stories',title:'حكاية الكتابة الهيروغليفية',img:images.rosetta,short:'كيف حفظ المصريون أسماءهم وأحداثهم على جدران المعابد؟',text:'استخدم المصريون القدماء أنظمة كتابة متعددة، أشهرها الهيروغليفية التي ظهرت على جدران المعابد والمقابر والآثار. كما استخدموا الهيراطيقية والديموطيقية في سياقات أخرى. ساعد حجر رشيد العلماء على فهم الكتابة المصرية القديمة لأنه يحمل نصًا بثلاثة أنظمة كتابة.'},
+{id:'trade',group:'stories',title:'التجارة والنيل',img:images.aswan,short:'النيل طريق للحياة والنقل والتبادل التجاري.',text:'كان نهر النيل طريقًا مهمًا للتنقل ونقل البضائع بين مدن مصر. استخدم المصريون السفن لنقل الحبوب والأحجار والمنتجات، كما ارتبطت مصر بعلاقات تجارية مع مناطق مجاورة وبعيدة. ساعدت التجارة على انتقال السلع والأفكار والخبرات.'},
+{id:'craft',group:'stories',title:'الفن وصناعة الحلي',img:images.nefertari,short:'دقة الفنان المصري في الزخارف والألوان والمواد.',text:'أبدع الحرفيون المصريون في صناعة الحلي والتمائم والأواني والأثاث. استخدموا الذهب والأحجار الملونة والزجاج والفاينس، واهتموا بالتوازن والزخرفة والرموز. القطع التي وصلت إلينا تكشف عن مهارة فنية وتقنية كبيرة.'},
+{id:'tombs',group:'stories',title:'أسرار المقابر الملكية',img:images.tomb,short:'نقوش وألوان ونصوص تصحبنا إلى عالم المصري القديم.',text:'زُينت بعض المقابر الملكية بمناظر ونصوص دينية وألوان زاهية. لم تكن هذه الرسوم مجرد زينة؛ بل حملت معاني ومعتقدات مرتبطة بالبعث والعالم الآخر. وتعد مقابر وادي الملوك من أهم مصادر دراسة الفن والديانة المصرية القديمة.'}
+];
+
+const kings=[
+{id:'khufu',group:'kings',title:'الملك خوفو',img:images.pyramids,short:'صاحب الهرم الأكبر بالجيزة من الأسرة الرابعة.',text:'حكم خوفو خلال الأسرة الرابعة في عصر الدولة القديمة. ارتبط اسمه ببناء الهرم الأكبر بالجيزة، وهو واحد من أبرز الإنجازات المعمارية في التاريخ. ويكشف مجمع الهرم عن تخطيط هندسي وتنظيم إداري كبير.'},
+{id:'snefru',group:'kings',title:'الملك سنفرو',img:images.pyramids,short:'ملك من الأسرة الرابعة ارتبط بتطور بناء الأهرامات.',text:'يُعد سنفرو من أهم ملوك الأسرة الرابعة. ارتبط عهده بمشروعات هرمية مهمة، منها الهرم المنحني والهرم الأحمر بدهشور. وتوضح مشروعاته مراحل تطور الخبرة الهندسية التي سبقت بناء هرم خوفو.'},
+{id:'hatshepsut',group:'kings',title:'الملكة حتشبسوت',img:images.hatshepsut,short:'اهتمت بالعمارة والبعثات التجارية ومن أشهر آثارها معبد الدير البحري.',text:'حكمت حتشبسوت في الأسرة الثامنة عشرة. شهد عهدها مشروعات معمارية مهمة، ومن أشهرها معبدها الجنائزي بالدير البحري. كما أرسلت بعثة إلى بلاد بونت، وسجلت مشاهد الرحلة على جدران المعبد.'},
+{id:'thutmose',group:'kings',title:'تحتمس الثالث',img:images.karnak,short:'ملك من الأسرة الثامنة عشرة ارتبط بحملات عسكرية ومشروعات بناء.',text:'كان تحتمس الثالث من أبرز ملوك الأسرة الثامنة عشرة. قاد حملات عسكرية في بلاد الشام، وسجلت نقوشه أخبار حملاته. كما ارتبط اسمه بإضافات معمارية في الكرنك، وهو مجمع شهد أعمال ملوك كثيرين.'},
+{id:'amenhotep',group:'kings',title:'أمنحتب الثالث',img:images.karnak,short:'عصر ازدهار معماري وفني في الدولة الحديثة.',text:'شهد عهد أمنحتب الثالث نشاطًا معماريًا وفنيًا كبيرًا. ارتبط اسمه بمعبد الأقصر وتماثيل ممنون ومشروعات أخرى. وتعكس آثاره قوة الدولة وازدهار الفن الملكي في ذلك العصر.'},
+{id:'akhenaten',group:'kings',title:'إخناتون',img:images.papyrus,short:'ملك ارتبط بتغيرات دينية وفنية في عصر العمارنة.',text:'أحدث إخناتون تغيرات دينية كبيرة خلال حكمه، وأنشأ عاصمة جديدة في تل العمارنة. تميز فن عصره بأسلوب فني مختلف عن الأساليب الملكية السابقة. وبعد وفاته عادت التقاليد الدينية القديمة تدريجيًا.'},
+{id:'nefertiti',group:'kings',title:'الملكة نفرتيتي',img:images.nefertari,short:'شخصية بارزة من عصر العمارنة واشتهرت بتمثالها النصفي.',text:'كانت نفرتيتي زوجة إخناتون وشخصية ملكية بارزة في عصر العمارنة. تظهر في بعض المناظر الملكية بصورة ذات مكانة مهمة. ويعد التمثال النصفي المنسوب إليها من أشهر الأعمال الفنية المصرية القديمة.'},
+{id:'tut',group:'kings',title:'الملك توت عنخ آمون',img:images.tomb,short:'اشتهر بمقبرته التي اكتُشفت وبداخلها كنوز كثيرة.',text:'حكم توت عنخ آمون في الأسرة الثامنة عشرة. اكتسب شهرة عالمية بعد اكتشاف مقبرته بوادي الملوك عام 1922 على يد هوارد كارتر. ساعدت محتويات المقبرة على فهم جوانب من الفن والحياة الملكية في عصره.'},
+{id:'ramesses',group:'kings',title:'رمسيس الثاني',img:images.abu,short:'ملك من الأسرة التاسعة عشرة ترك معابد ونقوشًا ضخمة.',text:'كان رمسيس الثاني من أشهر ملوك الأسرة التاسعة عشرة. ارتبط اسمه بمعبدي أبو سمبل ومنشآت أخرى. خاض معركة قادش ضد الحيثيين، وصورت النقوش الملكية المعركة باعتبارها إنجازًا للملك، بينما يصف المؤرخون نتيجتها بأنها معقدة. وأعقب الصراع اتفاق سلام بين الطرفين.'},
+{id:'ramesses3',group:'kings',title:'رمسيس الثالث',img:images.abydos,short:'من ملوك الأسرة العشرين وارتبط بمعبد مدينة هابو.',text:'حكم رمسيس الثالث في الأسرة العشرين. ترك معبدًا جنائزيًا ضخمًا بمدينة هابو في الأقصر، وتوثق نقوشه أحداثًا عسكرية وطقوسًا دينية ومشاهد من الحياة الملكية.'},
+{id:'cleopatra',group:'kings',title:'كليوباترا السابعة',img:images.rosetta,short:'آخر حكام الأسرة البطلمية في مصر.',text:'حكمت كليوباترا السابعة في العصر البطلمي. كانت ذات ثقافة سياسية ولغوية، وسعت للحفاظ على استقلال مصر وسط صراعات البحر المتوسط. انتهى حكمها عام 30 قبل الميلاد، ثم أصبحت مصر ولاية رومانية.'}
+];
+
+const temples=[
+{id:'karnak',group:'temples',title:'مجمع معابد الكرنك',img:images.karnak,short:'الأقصر – مجمع ديني ضخم شارك ملوك كثيرون في بنائه.',text:'يقع الكرنك شمال مدينة الأقصر، وهو مجمع واسع يضم معابد وصروحًا وقاعات أعمدة ومسلات. لم يبنه ملك واحد؛ فقد أضاف إليه ملوك من عصور مختلفة، ومن أشهر أجزائه قاعة الأعمدة الكبرى المرتبطة بعهد سيتي الأول ورمسيس الثاني. ارتبط المجمع بعبادة آمون ومعبودات أخرى.'},
+{id:'luxor',group:'temples',title:'معبد الأقصر',img:images.memnon,short:'الأقصر – معبد ارتبط بعيد الأوبت والطقوس الملكية.',text:'يقع معبد الأقصر على الضفة الشرقية للنيل. شيد أمنحتب الثالث أجزاء رئيسية منه، وأضاف رمسيس الثاني أجزاء مهمة، ثم شهد تعديلات وإضافات في عصور لاحقة. ارتبط المعبد بعيد الأوبت الذي كان يجمع بين معبدي الأقصر والكرنك في احتفال ديني.'},
+{id:'deir',group:'temples',title:'معبد حتشبسوت بالدير البحري',img:images.hatshepsut,short:'البر الغربي بالأقصر – تصميم مدرج مميز.',text:'يقع المعبد في الدير البحري على الضفة الغربية للأقصر. صممه المهندس سننموت، ويتميز بمستوياته وشرفاته المتدرجة. تسجل جدرانه مشاهد بعثة بلاد بونت ومشروعات الملكة الدينية والملكية.'},
+{id:'abu',group:'temples',title:'معبد رمسيس الثاني بأبو سمبل',img:images.abu,short:'جنوب أسوان – واجهة صخرية ضخمة وتماثيل ملكية.',text:'نُحت المعبد الكبير في عهد رمسيس الثاني في الصخر، وتزين واجهته تماثيل ضخمة للملك. يضم داخله قاعات ونقوشًا تسجل طقوسًا ومشاهد ملكية. نُقل المعبد إلى موقع أعلى ضمن حملة إنقاذ دولية لحمايته من ارتفاع مياه بحيرة ناصر.'},
+{id:'nefertariTemple',group:'temples',title:'معبد نفرتاري بأبو سمبل',img:images.nefertari,short:'معبد صغير مخصص للإلهة حتحور والملكة نفرتاري.',text:'يقع بجوار المعبد الكبير بأبو سمبل. خصص لحتحور وللملكة نفرتاري، وتتميز واجهته بتماثيل الملك والملكة. وهو من الشواهد المهمة على مكانة نفرتاري في الفن الملكي.'},
+{id:'philae',group:'temples',title:'معبد إيزيس بفيلة',img:images.philae,short:'أسوان – معبد ارتبط بعبادة الإلهة إيزيس.',text:'كان معبد إيزيس في جزيرة فيلة من أهم مراكز عبادتها. نُقلت منشآته إلى جزيرة أجيليكا ضمن حملة إنقاذ آثار النوبة بعد بناء السد العالي، وأصبحت المنطقة جزءًا من موقع التراث العالمي للآثار النوبية.'},
+{id:'edfu',group:'temples',title:'معبد إدفو',img:images.abydos,short:'معبد مخصص للإله حورس ومن أفضل المعابد حفظًا.',text:'يقع معبد إدفو بمحافظة أسوان، وخصص للإله حورس. شُيد في العصر البطلمي، وتوضح نقوشه الطقوس الدينية والأساطير والمناظر الملكية. ويعد من أفضل المعابد المصرية القديمة حفظًا.'},
+{id:'komombo',group:'temples',title:'معبد كوم أمبو',img:images.aswan,short:'معبد مزدوج مميز على ضفاف النيل.',text:'يقع معبد كوم أمبو شمال أسوان. يتميز بتصميم مزدوج ارتبط بعبادة حورس الكبير وسوبك. وتظهر على جدرانه نقوش وأدوات طبية ومشاهد طقسية مهمة.'},
+{id:'dendera',group:'temples',title:'معبد دندرة',img:images.karnak,short:'قنا – من أشهر معابد حتحور وزخارفه الفلكية.',text:'يقع معبد دندرة بمحافظة قنا، وارتبط بعبادة الإلهة حتحور. يتميز بسقوفه المزخرفة ونقوشه الفلكية وألوانه التي بقيت في أجزاء منه. ويعد من أهم نماذج العمارة الدينية في العصرين البطلمي والروماني.'},
+{id:'abydos',group:'temples',title:'معبد سيتي الأول بأبيدوس',img:images.abydos,short:'سوهاج – معبد مهم بنقوشه وقائمة الملوك.',text:'يقع أبيدوس في محافظة سوهاج، وهو موقع ديني بالغ الأهمية في مصر القديمة. شيد سيتي الأول معبده الشهير، وأكمله رمسيس الثاني. يشتهر المعبد بنقوشه وقائمة أسماء عدد من ملوك مصر.'}
+];
+
+const places=[
+{id:'giza',group:'places',title:'أهرامات الجيزة وأبو الهول',img:images.pyramids,short:'من أشهر مواقع التراث الإنساني في العالم.',text:'تضم هضبة الجيزة أهرامات خوفو وخفرع ومنقرع وأبو الهول ومقابر ومنشآت جنائزية أخرى. تعود الأهرامات الكبرى إلى عصر الأسرة الرابعة، وهي شاهد على قدرات المصريين في الهندسة والتنظيم.'},
+{id:'saqqara',group:'places',title:'سقارة وهرم زوسر',img:images.pyramids,short:'موقع أثري يضم الهرم المدرج ومقابر عديدة.',text:'تقع سقارة جنوب القاهرة، وتضم الهرم المدرج للملك زوسر الذي ارتبط بالمهندس إيمحتب. يمثل الهرم مرحلة مهمة في تطور بناء المقابر الملكية من المصاطب إلى الأهرامات.'},
+{id:'valley',group:'places',title:'وادي الملوك',img:images.tomb,short:'الأقصر – مقابر ملوك الدولة الحديثة.',text:'يقع وادي الملوك بالبر الغربي للأقصر، واحتوى على مقابر لملوك من الدولة الحديثة. زُينت المقابر بمناظر ونصوص دينية وألوان تساعد الباحثين على فهم المعتقدات والفنون.'},
+{id:'memnon',group:'places',title:'تمثالا ممنون',img:images.memnon,short:'تمثالان ضخمان في البر الغربي للأقصر.',text:'يقف التمثالان في منطقة طيبة الغربية، وكانا جزءًا من مدخل معبد جنائزي للملك أمنحتب الثالث. تعرضا لعوامل الزمن، لكنهما ما زالا من أشهر معالم الأقصر.'},
+{id:'nubia',group:'places',title:'آثار النوبة',img:images.abu,short:'مجموعة مواقع أثرية جنوب مصر أنقذتها حملة دولية.',text:'تضم منطقة النوبة آثارًا مهمة من أبو سمبل إلى فيلة. هدد ارتفاع المياه بعض المعالم بعد إنشاء السد العالي، فأطلقت اليونسكو حملة دولية لإنقاذها ونقل عدد من المعابد إلى مواقع أكثر أمانًا.'},
+{id:'elephantine',group:'places',title:'جزيرة الفنتين',img:images.aswan,short:'أسوان – موقع أثري مهم على نهر النيل.',text:'تقع جزيرة الفنتين أمام مدينة أسوان، وكانت مركزًا مهمًا للتجارة والإدارة والعبادة. تضم بقايا أثرية تعود إلى عصور مختلفة، وتساعد على دراسة تاريخ جنوب مصر.'}
+];
+
+const beheira=[
+{id:'rashid',group:'beheira',title:'مدينة رشيد التاريخية',img:images.rosetta,short:'مدينة على فرع رشيد تتميز ببيوتها الأثرية وتراثها المعماري.',text:'تقع رشيد بمحافظة البحيرة عند فرع النيل المعروف باسم فرع رشيد. اشتهرت بمنازلها التاريخية ذات المشربيات والطوب، وبموقعها التجاري والدفاعي. وتضم المدينة مجموعة من الآثار الإسلامية والمنشآت التاريخية.'},
+{id:'rosettaStone',group:'beheira',title:'حجر رشيد',img:images.rosetta,short:'النقش الذي ساعد العلماء على فك رموز الهيروغليفية.',text:'عُثر على حجر رشيد عام 1799 قرب مدينة رشيد أثناء أعمال مرتبطة بالتحصينات. يحمل مرسومًا مكتوبًا بثلاثة أنظمة كتابة: الهيروغليفية والديموطيقية واليونانية القديمة. ساعدت المقارنة بين النصوص على فك رموز الكتابة المصرية القديمة. يوجد الحجر اليوم في المتحف البريطاني.'},
+{id:'qaitbay',group:'beheira',title:'قلعة قايتباي برشيد',img:images.aswan,short:'منشأة دفاعية تاريخية مرتبطة بحماية ساحل مصر.',text:'ترتبط القلعة بتاريخ التحصينات الساحلية في مصر، وتذكر المصادر التاريخية دورها في الدفاع عن المنطقة. وتعد من أهم معالم رشيد التاريخية.'},
+{id:'wadi',group:'beheira',title:'أديرة وادي النطرون',img:images.papyrus,short:'منطقة ذات أهمية كبيرة في تاريخ الرهبنة المصرية.',text:'يضم وادي النطرون أديرة قبطية تاريخية ارتبطت بنشأة الرهبنة وانتشارها. ويعد المكان جزءًا مهمًا من التراث الديني والإنساني في مصر.'},
+{id:'mill',group:'beheira',title:'طاحونة أبو شاهين',img:images.karnak,short:'من المنشآت التاريخية التي تعكس الحياة الاقتصادية في رشيد.',text:'تعد طاحونة أبو شاهين من المنشآت التاريخية البارزة في رشيد. وتوضح أهمية المنشآت الخدمية في الحياة اليومية والاقتصادية للمدينة القديمة.'},
+{id:'houses',group:'beheira',title:'بيوت رشيد الأثرية',img:images.rosetta,short:'مشربيات وزخارف وطوب مميز يحكي تاريخ المدينة.',text:'تتميز بيوت رشيد التاريخية بتصميمات معمارية تجمع بين الخصوصية والتهوية والزخارف الخشبية. وهي سجل مهم للحياة الاجتماعية والاقتصادية في المدينة.'}
+];
+
+const treasures=[
+{id:'papyrus',group:'treasures',title:'البردي',img:images.papyrus,short:'مادة كتب عليها المصريون نصوصًا دينية وإدارية وأدبية.',text:'صنع المصريون ورق البردي من سيقان نبات البردي الذي نما في بيئة النيل. استُخدم لتسجيل النصوص والرسائل والحسابات والوثائق، ووصلت إلينا برديات مهمة تكشف جوانب من العلم والأدب والدين.'},
+{id:'rosetta',group:'treasures',title:'حجر رشيد',img:images.rosetta,short:'مفتاح مهم لفهم الكتابة المصرية القديمة.',text:'يحمل حجر رشيد نصًا واحدًا بثلاثة أنظمة كتابة، وهو ما أتاح للباحثين مقارنة النصوص. كان عمل العلماء، ومن بينهم جان فرانسوا شامبليون، خطوة حاسمة في قراءة الهيروغليفية.'},
+{id:'reliefs',group:'treasures',title:'النقوش والرسوم الجدارية',img:images.punt2,short:'مشاهد على جدران المعابد والمقابر تحفظ ذاكرة الماضي.',text:'سجل المصريون على الجدران أسماء الملوك والطقوس والرحلات والمعارك ومشاهد الزراعة والصناعة. وتساعد النقوش الباحثين على فهم التاريخ والمعتقدات واللغة والفنون.'},
+{id:'color',group:'treasures',title:'الألوان والفنون',img:images.nefertari,short:'ألوان ورموز وزخارف ذات معانٍ ثقافية ودينية.',text:'استخدم الفنان المصري القديم ألوانًا مستخرجة من مواد طبيعية، واهتم بتوزيعها وفق قواعد فنية ورمزية. وتظهر هذه الألوان في المعابد والمقابر والتماثيل.'},
+{id:'science',group:'treasures',title:'الطب والعلوم',img:images.papyrus,short:'برديات طبية ومعارف في الحساب والهندسة والفلك.',text:'وصلت إلينا برديات طبية ورياضية توضح جانبًا من المعرفة المصرية القديمة. اهتم المصريون بالحساب والقياس ومراقبة النجوم، وظهرت خبراتهم في العمارة وتنظيم الزراعة والري.'},
+{id:'ships',group:'treasures',title:'السفن والملاحة',img:images.punt,short:'السفن وسيلة للنقل والتجارة والرحلات البعيدة.',text:'اعتمد المصريون على النيل في التنقل ونقل الأحجار والمنتجات. كما توثق مشاهد المعابد رحلات بحرية وتجارية، وتكشف عن خبرة في صناعة السفن والملاحة.'}
+];
+
+const all=[...stories,...kings,...temples,...places,...beheira,...treasures];
+function openDetail(group,id){
+const item=all.find(x=>x.group===group&&x.id===id);
+if(!item)return;
+const el=document.getElementById(group+'Detail');
+if(!el)return;
+let gallery='';
+if(item.extra){
+gallery=`<h3>مشهد آخر من الحكاية</h3><div class="gallery">${photo(item.extra,item.title+' نقوش إضافية')}</div>`;
 }
+el.innerHTML=`<h2>${item.title}</h2>${photo(item.img,item.title)}<p>${item.text}</p>${gallery}<div class="note">تذكر: الأثر ليس مجرد حجر قديم، بل مصدر للمعرفة وشاهد على تاريخ الإنسان.</div>${sourceLink(item.img)}<button class="btn" onclick="this.parentElement.classList.remove('show')">إغلاق الحكاية</button>`;
+el.classList.add('show');
+el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+draw('storiesGrid',stories);
+draw('kingsGrid',kings);
+draw('templesGrid',temples);
+draw('placesGrid',places);
+draw('beheiraGrid',beheira);
+draw('treasuresGrid',treasures);
+
+const homeItems=[
+{title:'حكايات مصر',short:'رحلات وقصص من حياة المصريين القدماء.',img:images.punt,group:'stories',id:'punt'},
+{title:'الملوك والملكات',short:'شخصيات تركت بصمتها في تاريخ مصر.',img:images.hatshepsut,group:'kings',id:'hatshepsut'},
+{title:'المعابد العظيمة',short:'اكتشف العمارة والنقوش المصرية.',img:images.karnak,group:'temples',id:'karnak'},
+{title:'كنوز الحضارة',short:'البرديات والكتابة والفنون والعلوم.',img:images.papyrus,group:'treasures',id:'papyrus'}
+];
+document.getElementById('homeCards').innerHTML=homeItems.map(x=>`<article class="card">${photo(x.img,x.title)}<div class="inside"><h3>${x.title}</h3><p>${x.short}</p><button class="btn" onclick="show('${x.group}')">اكتشف</button></div></article>`).join('');
+
+const galleryItems=[
+['أهرامات الجيزة',images.pyramids],
+['الكرنك',images.karnak],
+['أبو سمبل',images.abu],
+['معبد نفرتاري',images.nefertari],
+['معبد حتشبسوت',images.hatshepsut],
+['رحلة بلاد بونت',images.punt],
+['نقوش بلاد بونت',images.punt2],
+['بردية مصرية',images.papyrus],
+['حجر رشيد',images.rosetta],
+['تمثالا ممنون',images.memnon],
+['آثار أبيدوس',images.abydos],
+['آثار أسوان',images.aswan],
+['مقابر وادي الملوك',images.tomb],
+['معبد فيلة',images.philae]
+];
+document.getElementById('galleryGrid').innerHTML=galleryItems.map(([title,img])=>`<article class="card">${photo(img,title)}<div class="inside"><h3>${title}</h3>${sourceLink(img)}</div></article>`).join('');
+
+// اختبار المعلومات
 const questions=[
-['في أي محافظة تقع أهرامات الجيزة؟',['الجيزة','الإسكندرية','أسوان'],0],
-['من الملكة التي أرسلت بعثة إلى بلاد بونت؟',['نفرتيتي','حتشبسوت','كليوباترا'],1],
-['أين يوجد معبد أبو سمبل؟',['أسوان','القاهرة','رشيد'],0],
-['ما الحجر الذي ساعد في فك رموز الهيروغليفية؟',['حجر رشيد','حجر الجرانيت','حجر الأهرامات'],0],
-['بماذا اشتهرت مدينة رشيد؟',['بيوتها الأثرية','الأهرامات','وادي الملوك'],0],
+['من الملكة التي أرسلت بعثة إلى بلاد بونت؟',['حتشبسوت','نفرتيتي','كليوباترا'],0],
+['في أي محافظة تقع أهرامات الجيزة؟',['الجيزة','أسوان','البحيرة'],0],
+['ما الحجر الذي ساعد على فك رموز الهيروغليفية؟',['حجر رشيد','حجر الجرانيت','حجر الأهرامات'],0],
 ['لمن خُصص معبد إدفو؟',['حورس','آمون','إيزيس'],0],
-['ما المادة التي صنعت منها البرديات؟',['نبات البردي','الحديد','الزجاج'],0],
-['كيف نحافظ على الآثار؟',['نكتب على جدرانها','لا نلمسها ولا نعبث بها','نأخذ أجزاء منها'],1]
+['أين يوجد معبد أبو سمبل؟',['جنوب أسوان','الإسكندرية','رشيد'],0],
+['من الملك المرتبط ببناء الهرم الأكبر؟',['خوفو','رمسيس الثاني','توت عنخ آمون'],0],
+['ما المادة التي صُنعت منها البرديات؟',['نبات البردي','الحديد','الزجاج'],0],
+['أين يقع معبد حتشبسوت؟',['الدير البحري بالأقصر','رشيد','الجيزة'],0],
+['بأي مدينة يوجد وادي الملوك؟',['الأقصر','القاهرة','دمياط'],0],
+['كيف نحافظ على الآثار؟',['نحترمها ولا نعبث بها','نكتب على جدرانها','نأخذ أجزاء منها'],0],
+['ما اسم الجزيرة التي يوجد عليها معبد فيلة بعد نقله؟',['أجيليكا','إلفنتين','جزيرة الزمالك'],0],
+['ما النهر الذي كان طريقًا مهمًا للنقل في مصر القديمة؟',['النيل','الأمازون','الدانوب'],0]
 ];
 let qi=0,score=0,answered=false;
 function renderQuestion(){
 answered=false;
 document.getElementById('feedback').textContent='';
-document.getElementById('question').innerHTML='<h3>السؤال '+(qi+1)+' من '+questions.length+'</h3><h3>'+questions[qi][0]+'</h3>';
-document.getElementById('answers').innerHTML=questions[qi][1].map((a,i)=>'<button class="answer" onclick="answer('+i+')">'+a+'</button>').join('');
-document.getElementById('score').textContent='درجتك: '+score;
+document.getElementById('question').innerHTML=`<h3>السؤال ${qi+1} من ${questions.length}</h3><h3>${questions[qi][0]}</h3>`;
+document.getElementById('answers').innerHTML=questions[qi][1].map((a,i)=>`<button class="answer" onclick="answer(${i})">${a}</button>`).join('');
+document.getElementById('score').textContent='درجتك الحالية: '+score;
+document.getElementById('nextBtn').textContent='السؤال التالي';
 }
 function answer(i){
-if(answered)return;answered=true;
-let correct=questions[qi][2];
+if(answered)return;
+answered=true;
+const correct=questions[qi][2];
 if(i===correct){score++;document.getElementById('feedback').textContent='أحسنت! إجابة صحيحة 🌟';}
-else document.getElementById('feedback').textContent='حاول مرة أخرى في السؤال القادم. الإجابة الصحيحة: '+questions[qi][1][correct];
+else document.getElementById('feedback').textContent='الإجابة الصحيحة: '+questions[qi][1][correct];
 document.getElementById('score').textContent='درجتك: '+score;
 }
 function nextQuestion(){
-if(!answered){document.getElementById('feedback').textContent='اختار إجابة الأول!';return;}
+if(!answered){document.getElementById('feedback').textContent='اختاري إجابة أولًا.';return;}
 qi++;
 if(qi>=questions.length){
-document.getElementById('question').innerHTML='<h2>انتهى الاختبار!</h2><h3>نتيجتك '+score+' من '+questions.length+'</h3><p>شكرًا لمشاركتك في حماية تراث مصر.</p>';
+document.getElementById('question').innerHTML=`<h2>انتهى الاختبار!</h2><h3>نتيجتك ${score} من ${questions.length}</h3><p>شكرًا لرحلتك في حكاية. استمر في اكتشاف تاريخ مصر!</p>`;
 document.getElementById('answers').innerHTML='';
-document.getElementById('feedback').textContent='المعرفة أول خطوة للحفاظ على آثارنا.';
-document.querySelector('#quiz .btn').textContent='إعادة الاختبار';
-document.querySelector('#quiz .btn').onclick=()=>{qi=0;score=0;renderQuestion()};
+document.getElementById('feedback').textContent='المعرفة أول خطوة للحفاظ على التراث.';
+document.getElementById('nextBtn').textContent='إعادة الاختبار';
+document.getElementById('nextBtn').onclick=()=>{qi=0;score=0;document.getElementById('nextBtn').onclick=nextQuestion;renderQuestion();};
 return;
 }
 renderQuestion();
