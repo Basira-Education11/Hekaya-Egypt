@@ -208,6 +208,7 @@ from{opacity:0;transform:translateY(30px)}
 to{opacity:1;transform:translateY(0)}
 }
 
+nav{flex-wrap:wrap;justify-content:flex-end;max-width:82%}
 .music-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;background:#242e28;border:1px solid #b58b4e55;padding:clamp(18px,4vw,36px);color:#f5eddd}
 .music-panel h3{color:var(--gold);font-size:25px}
 .music-panel p{line-height:2;color:#d8cebd}
@@ -515,6 +516,10 @@ section{padding:60px 0}
 <p><a href="https://commons.wikimedia.org/wiki/Category:Egyptian_hieroglyphs_in_Egypt" target="_blank" rel="noopener">ويكيميديا كومنز – نقوش هيروغليفية في مصر</a></p>
 <p><a href="https://commons.wikimedia.org/wiki/Category:Presidents_of_Egypt" target="_blank" rel="noopener">ويكيميديا كومنز – صور رؤساء مصر</a></p>
 <p><a href="https://commons.wikimedia.org/wiki/Category:Music_of_Egypt" target="_blank" rel="noopener">ويكيميديا كومنز – موسيقى مصرية</a></p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Egyptian_Musical_Artifacts.jpg" target="_blank" rel="noopener">صورة المقتنيات الموسيقية المصرية – تصوير RubaMorsi، CC BY-SA</a></p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Egyptian_Hieroglyphs.jpg" target="_blank" rel="noopener">النقوش الهيروغليفية – تصوير Sandy Gamal، CC BY-SA 4.0</a></p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Hall_Grand_Egyptian_museum.jpg" target="_blank" rel="noopener">قاعة المتحف المصري الكبير – تصوير Mohamed abdelzaher، CC BY-SA 4.0</a></p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Entrance_Grand_Egyptian_museum.jpg" target="_blank" rel="noopener">مدخل المتحف المصري الكبير – تصوير Mohamed abdelzaher، CC BY-SA 4.0</a></p>
 </div>
 </section>
 
@@ -550,7 +555,7 @@ const civilization=[
 ];
 
 const journeys=[
-{title:'رحلة بلاد بونت',img:image('Hatshepsut temple Deir el-Bahari.jpg'),text:'رحلة تجارية بحرية شهيرة في عهد حتشبسوت، سجلتها النقوش على جدران معبد الدير البحري.',date:'الأسرة الثامنة عشرة',who:'الملكة حتشبسوت',impact:'توثيق العلاقات التجارية والاتصال بين مصر وبلاد بونت.'},
+{title:'رحلة بلاد بونت',img:image('Queen Hatshepsut obelisk in Karnak temple at Luxor.jpg'),text:'رحلة تجارية بحرية شهيرة في عهد حتشبسوت، سجلتها النقوش على جدران معبد الدير البحري.',date:'الأسرة الثامنة عشرة',who:'الملكة حتشبسوت',impact:'توثيق العلاقات التجارية والاتصال بين مصر وبلاد بونت.'},
 {title:'التجارة عبر نهر النيل',img:image('Nile River Egypt.jpg'),text:'كان النيل طريقًا مهمًا لنقل المنتجات والأفراد بين مناطق مصر المختلفة، وربط القرى والمدن.',date:'عصور مصر القديمة',who:'التجار والبحارة المصريون',impact:'دعم التجارة والاتصال وتبادل المنتجات.'},
 {title:'رحلات التعدين والمحاجر',img:image('Ancient Egyptian quarry.jpg'),text:'خرجت بعثات إلى مناطق المحاجر والتعدين للحصول على الأحجار والمعادن المستخدمة في البناء وصناعة الأدوات.',date:'عصور مختلفة',who:'البعثات الملكية والعمال',impact:'وفرت المواد اللازمة للعمارة والصناعة.'}
 ];
@@ -558,8 +563,8 @@ const journeys=[
 const achievements=[
 {title:'بنك المعرفة المصري',cat:'education',img:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000',date:'2016',who:'مبادرة وطنية أُطلقت برعاية الدولة المصرية',text:'منصة رقمية توفر مصادر علمية وتعليمية للطلاب والمعلمين والباحثين، تشمل كتبًا ومراجع ومحتوى تعليميًا.',impact:'توسيع الوصول إلى مصادر المعرفة ودعم التعلم والبحث.'},
 {title:'مشروع حياة كريمة',cat:'community',img:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000',date:'2021 لبدء المرحلة الأولى',who:'مبادرة وطنية بمشاركة مؤسسات الدولة والمجتمع',text:'مشروع تنموي يستهدف تحسين جودة الحياة في القرى المصرية من خلال تطوير الخدمات الأساسية والبنية التحتية.',impact:'تحسين خدمات المياه والصرف الصحي والتعليم والصحة والطرق في المناطق المستهدفة.'},
-{title:'مجمع بنبان للطاقة الشمسية',cat:'energy',img:image('Benban Solar Park.jpg'),date:'بدأ التشغيل على مراحل منذ 2018',who:'وزارة الكهرباء وشركات ومؤسسات مشاركة',text:'مجمع كبير لمحطات الطاقة الشمسية في محافظة أسوان، يساهم في تنويع مصادر إنتاج الكهرباء.',impact:'دعم الطاقة المتجددة وخفض الاعتماد على مصادر الطاقة التقليدية.'},
-{title:'المتحف المصري الكبير',cat:'culture',img:image('Grand Egyptian Museum.jpg'),date:'افتتاحه الرسمي في 2025',who:'وزارة السياحة والآثار والفرق المصرية والدولية المشاركة',text:'مؤسسة ثقافية كبرى مخصصة لعرض وحفظ التراث المصري القديم وتقديمه بصورة معاصرة.',impact:'دعم السياحة والثقافة والبحث والحفاظ على الآثار.'},
+{title:'مجمع بنبان للطاقة الشمسية',cat:'energy',img:image('Benban Solar Park.jpg'),date:'بدأ العمل بالمشروع عام 2015، وبدأ التشغيل على مراحل منذ 2018',who:'وزارة الكهرباء وشركات ومؤسسات مشاركة',source:'https://sis.gov.eg/en/presidency/internal-affairs/national-projects/benban-the-largest-solar-power-plant-in-aswan/',text:'مجمع كبير لمحطات الطاقة الشمسية في محافظة أسوان، يساهم في تنويع مصادر إنتاج الكهرباء.',impact:'دعم الطاقة المتجددة وخفض الاعتماد على مصادر الطاقة التقليدية.'},
+{title:'المتحف المصري الكبير',cat:'culture',img:image('Grand Egyptian Museum.jpg'),date:'الافتتاح الرسمي: 1 نوفمبر 2025',who:'وزارة السياحة والآثار والفرق المصرية والدولية المشاركة؛ وافتتحه الرئيس عبد الفتاح السيسي في 1 نوفمبر 2025',source:'https://gem.eg/en/about/museum-story',text:'مؤسسة ثقافية كبرى مخصصة لعرض وحفظ التراث المصري القديم وتقديمه بصورة معاصرة.',impact:'دعم السياحة والثقافة والبحث والحفاظ على الآثار.'},
 {title:'التأمين الصحي الشامل',cat:'health',img:'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000',date:'انطلاق المرحلة الأولى عام 2018',who:'الدولة المصرية والهيئات المعنية بالمنظومة',text:'منظومة تهدف إلى توسيع التغطية الصحية وتقديم الخدمات الطبية للمواطنين على مراحل.',impact:'تحسين الوصول إلى الرعاية الصحية وتنظيم تقديم الخدمات.'},
 {title:'تطوير شبكة مترو الأنفاق',cat:'transport',img:'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1000',date:'مراحل تطوير متتابعة',who:'وزارة النقل والهيئة القومية للأنفاق',text:'توسعات وتطوير في خطوط المترو ووسائل النقل الجماعي لتسهيل الحركة داخل القاهرة الكبرى.',impact:'دعم التنقل وتقليل زمن الرحلات والضغط على الطرق.'},
 {title:'قناة السويس الجديدة',cat:'transport',img:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1000',date:'2015',who:'هيئة قناة السويس والجهات المنفذة',text:'مشروع تضمن إنشاء تفريعة جديدة وتطوير أجزاء من المجرى الملاحي للقناة.',impact:'زيادة القدرة الاستيعابية وتحسين حركة الملاحة في أجزاء من القناة.'},
@@ -595,17 +600,17 @@ const films=[
 const rulers=[
 {title:'الملكة حتشبسوت',img:image('Hatshepsut temple Deir el-Bahari.jpg'),date:'الأسرة الثامنة عشرة؛ نحو 1473–1458 ق.م',text:'حكمت مصر في عصر الدولة الحديثة، وارتبط عهدها بمشروعات معمارية كبرى وبعثة بلاد بونت التي سجلت مشاهدها على جدران معبدها بالدير البحري.',where:'الدير البحري – الأقصر',impact:'تقدم نقوش معبدها سجلًا مهمًا للعمارة والطقوس والاتصال التجاري.',source:'https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/'},
 {title:'رمسيس الثاني',img:image('Statues in Karnak Temple , Luxor.JPG'),date:'الأسرة التاسعة عشرة؛ نحو 1279–1213 ق.م',text:'من أشهر ملوك الدولة الحديثة، ارتبط اسمه بمشروعات بناء واسعة ومعابد ونقوش ملكية، ومن أبرزها معبدا أبو سمبل.',where:'أبو سمبل – أسوان، ومواقع أخرى',impact:'تُعد آثاره ونقوشه مصادر مهمة لدراسة الفن والسياسة والعمارة في عصره.',source:'https://egymonuments.gov.eg/'},
-{title:'توت عنخ آمون',img:image('Tutankhamun golden mask.jpg'),date:'الأسرة الثامنة عشرة؛ نحو 1332–1323 ق.م',text:'ملك من ملوك الدولة الحديثة، اشتهرت مقبرته التي اكتُشفت عام 1922 بما احتوته من أثاث جنائزي ومقتنيات محفوظة بدرجة استثنائية.',where:'وادي الملوك – الأقصر',impact:'ساعدت مقتنيات المقبرة على توسيع معرفة العالم بالحياة الملكية والفنون الجنائزية.',source:'https://egymonuments.gov.eg/'},
+{title:'توت عنخ آمون',img:image('The golden mask of Pharaoh Tutankhamun.jpg'),date:'الأسرة الثامنة عشرة؛ نحو 1332–1323 ق.م',text:'ملك من ملوك الدولة الحديثة، اشتهرت مقبرته التي اكتُشفت عام 1922 بما احتوته من أثاث جنائزي ومقتنيات محفوظة بدرجة استثنائية.',where:'وادي الملوك – الأقصر',impact:'ساعدت مقتنيات المقبرة على توسيع معرفة العالم بالحياة الملكية والفنون الجنائزية.',source:'https://egymonuments.gov.eg/'},
 {title:'جمال عبد الناصر',img:image('Official Portrait - Gamal Abdel Nasser.jpg'),date:'رئيس مصر 1956–1970',text:'رئيس جمهورية مصر العربية في مرحلة مهمة من تاريخها الحديث، شهدت تحولات سياسية واجتماعية واقتصادية كبرى.',where:'مصر',impact:'تُدرس فترة حكمه ضمن تاريخ مصر الحديث مع عرض الأحداث ووجهات النظر التاريخية بمصادر موثوقة.',source:'https://commons.wikimedia.org/wiki/File:Official_Portrait_-_Gamal_Abdel_Nasser.jpg'},
 {title:'محمد أنور السادات',img:image('Anwar El Sadat.jpg'),date:'رئيس مصر 1970–1981',text:'تولى رئاسة الجمهورية بعد جمال عبد الناصر، وشهدت فترة حكمه حرب أكتوبر 1973 وتحولات سياسية واقتصادية واتفاقية السلام مع إسرائيل.',where:'مصر',impact:'مرحلة مؤثرة في التاريخ السياسي الحديث لمصر والمنطقة.',source:'https://commons.wikimedia.org/wiki/File:Anwar_El_Sadat.jpg'},
 {title:'عبد الفتاح السيسي',img:image('AbdelFattah Elsisi.jpg'),date:'رئيس مصر منذ 2014',text:'رئيس جمهورية مصر العربية منذ عام 2014. تُعرض المشروعات الوطنية في الموقع مع ذكر الجهة المنفذة وتاريخ البدء والافتتاح ومصدر كل معلومة، دون نسبة إشراف أو إنجاز لشخص إلا بدليل رسمي.',where:'مصر',impact:'يمكن الرجوع إلى المصادر الحكومية لكل مشروع لمعرفة نطاقه وبياناته الموثقة.',source:'https://commons.wikimedia.org/wiki/File:AbdelFattah_Elsisi.jpg'}
 ];
 const safetyStories=[
-{title:'احمِ بياناتك الشخصية',img:image('Internet privacy.jpg'),text:'لا تنشر عنوان المنزل أو رقم الهاتف أو كلمات المرور أو صور المستندات. استخدم كلمة مرور قوية ومختلفة، ولا تشارك رمز التحقق مع أي شخص.',date:'خصوصيتك أولًا'},
+{title:'احمِ بياناتك الشخصية',img:image('Internet privacy Index.jpg'),text:'لا تنشر عنوان المنزل أو رقم الهاتف أو كلمات المرور أو صور المستندات. استخدم كلمة مرور قوية ومختلفة، ولا تشارك رمز التحقق مع أي شخص.',date:'خصوصيتك أولًا'},
 {title:'فكّر قبل الضغط على رابط',img:image('Phishing.jpg'),text:'قد تستخدم الرسائل المزيفة اسم جهة معروفة لتطلب بياناتك. لا تفتح الروابط المشبوهة، وادخل إلى الموقع الرسمي بنفسك، واستشر شخصًا بالغًا موثوقًا عند الشك.',date:'التصيد الإلكتروني'},
-{title:'التعامل مع التنمر الإلكتروني',img:image('Cyberbullying.jpg'),text:'لا ترد بالإساءة ولا تعِد نشر المحتوى المؤذي. احتفظ بما يلزم لإبلاغ المنصة، واحظر الحساب، وتحدث مع ولي أمر أو معلم تثق به.',date:'احترام الآخرين'},
-{title:'تحقق من الأخبار والصور',img:image('Fact checking.jpg'),text:'ابحث عن المصدر الأصلي والتاريخ، وقارن الخبر بمصدر موثوق آخر. قد تكون الصور قديمة أو خارج سياقها، فلا تنشر قبل التحقق.',date:'مواجهة الشائعات'},
-{title:'لو تعرضت لتهديد أو ابتزاز',img:image('Online safety.jpg'),text:'لا ترسل أموالًا أو معلومات أو صورًا إضافية، ولا تواجه الموقف وحدك. توقف عن التواصل، واطلب مساعدة ولي أمر أو شخص بالغ موثوق فورًا، واستخدم أدوات الإبلاغ الرسمية.',date:'اطلب المساعدة'}
+{title:'التعامل مع التنمر الإلكتروني',img:image('Cyber bullying.jpg'),text:'لا ترد بالإساءة ولا تعِد نشر المحتوى المؤذي. احتفظ بما يلزم لإبلاغ المنصة، واحظر الحساب، وتحدث مع ولي أمر أو معلم تثق به.',date:'احترام الآخرين'},
+{title:'تحقق من الأخبار والصور',img:image('Person factchecking with magnifying glass - RWiC.png'),text:'ابحث عن المصدر الأصلي والتاريخ، وقارن الخبر بمصدر موثوق آخر. قد تكون الصور قديمة أو خارج سياقها، فلا تنشر قبل التحقق.',date:'مواجهة الشائعات'},
+{title:'لو تعرضت لتهديد أو ابتزاز',img:image('Cyberbullied.jpg'),text:'لا ترسل أموالًا أو معلومات أو صورًا إضافية، ولا تواجه الموقف وحدك. توقف عن التواصل، واطلب مساعدة ولي أمر أو شخص بالغ موثوق فورًا، واستخدم أدوات الإبلاغ الرسمية.',date:'اطلب المساعدة'}
 ];
 
 const allStories=[...civilization,...journeys,...achievements,...heritage,...beheira,...rulers,...safetyStories];
