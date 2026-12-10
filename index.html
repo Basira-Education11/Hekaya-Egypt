@@ -4,948 +4,405 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#382516">
-<meta name="description" content="حكاية - متحف مصر المفتوح: رحلة من بدايات الإنسان إلى الحضارة المصرية وإنجازات المستقبل.">
+<meta name="theme-color" content="#392719">
+<meta name="description" content="حكاية - متحف مصر المفتوح: تاريخ مصر وحضارتها وإنجازاتها وتراثها.">
 <title>حكاية | متحف مصر المفتوح</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 <style>
 :root{
- --bg:#f5eddd;
- --paper:#fffaf0;
- --ink:#392719;
- --muted:#796957;
- --gold:#c18c3d;
- --gold2:#e5bd72;
- --green:#52684b;
- --line:#e6d5b7;
- --dark:#382516;
+--bg:#f5eddd;--paper:#fffaf0;--ink:#38291c;
+--gold:#bd8a3d;--gold2:#e8c27b;--green:#405d45;
+--brown:#55371f;--muted:#806e5a;--line:#e7d6b8;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--bg);color:var(--ink);
- font-family:Cairo,sans-serif
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,sans-serif}
 button{font-family:inherit;cursor:pointer}
-header{
- position:sticky;top:0;z-index:20;
- background:linear-gradient(110deg,#2c1c10,#52371e);
- color:white;box-shadow:0 4px 18px #0003
-}
-.nav{
- max-width:1250px;margin:auto;padding:10px 15px;
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;flex-wrap:wrap
-}
-.logo{font-size:25px;font-weight:900;color:#edc77e}
+header{position:sticky;top:0;z-index:30;background:#352416;color:white;box-shadow:0 5px 20px #0003}
+.nav{max-width:1250px;margin:auto;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:27px;font-weight:900;color:#efc477;line-height:1.2}
 .logo small{display:block;font-size:10px;color:#fff}
-.menu{
- display:none;background:transparent;color:white;
- border:1px solid #ffffff66;padding:8px 13px;border-radius:9px
-}
-nav{display:flex;gap:5px;flex-wrap:wrap}
-nav button{
- background:transparent;color:white;border:0;
- padding:9px 11px;border-radius:9px;font-size:13px
-}
-nav button:hover,nav button.active{
- background:#ffffff20;color:#f5ce83
-}
-main{max-width:1250px;margin:auto;padding:18px 15px 50px}
-.page{display:none;animation:appear .3s}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:transparent;color:white;padding:9px 10px;border-radius:9px;font-size:12px}
+nav button:hover,nav button.active{background:#ffffff20;color:#f1c879}
+.menu{display:none;background:transparent;color:white;border:1px solid #ffffff55;padding:8px 12px;border-radius:9px}
+main{max-width:1250px;margin:auto;padding:20px 15px 60px}
+.page{display:none;animation:fade .3s}
 .page.active{display:block}
-@keyframes appear{
- from{opacity:0;transform:translateY(8px)}
- to{opacity:1;transform:none}
-}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .hero{
- min-height:420px;border-radius:22px;overflow:hidden;
- display:flex;align-items:center;padding:35px;
- color:white;
- background:
- linear-gradient(90deg,#211409e8,#3c281b66),
- url("https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Pyramid_of_Giza.jpg")
- center/cover
+min-height:480px;border-radius:22px;overflow:hidden;display:flex;align-items:center;
+padding:clamp(22px,5vw,60px);color:white;
+background:linear-gradient(90deg,#1d1309ed,#26190a55),
+url('https://commons.wikimedia.org/wiki/Special:FilePath/Giza_pyramid_complex.jpg') center/cover;
 }
 .hero-content{max-width:680px}
-.eyebrow{color:#f1cb80;font-weight:900}
-.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.35;margin:8px 0}
+.eyebrow{color:#f3cb7c;font-weight:900}
+.hero h1{font-size:clamp(35px,7vw,68px);line-height:1.35;margin:10px 0}
 .hero p{font-size:17px;line-height:2}
-.btn{
- border:0;border-radius:11px;padding:11px 18px;
- background:linear-gradient(120deg,#b47b2c,#e1b35d);
- color:white;font-weight:900;font-size:14px
-}
-.btn:hover{filter:brightness(1.08)}
+.btn{border:0;background:var(--gold);color:white;padding:11px 19px;border-radius:11px;font-weight:900}
 .btn.green{background:var(--green)}
-.btn.dark{background:var(--dark)}
-.heading{margin:28px 0 17px}
-.heading span{color:var(--gold);font-weight:900;font-size:13px}
-.heading h2{font-size:clamp(24px,4vw,34px);margin:3px 0}
+.btn.dark{background:var(--ink)}
+.section{margin-top:40px}
+.heading{margin-bottom:18px}
+.heading span{font-size:13px;color:var(--gold);font-weight:900}
+.heading h2{font-size:clamp(23px,4vw,34px);margin:3px 0}
 .heading p{color:var(--muted);margin:0;line-height:1.9}
-.grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:17px
-}
-.card{
- background:var(--paper);border:1px solid var(--line);
- border-radius:17px;overflow:hidden;
- box-shadow:0 7px 24px #4b321610
-}
-.card img{
- width:100%;height:205px;object-fit:cover;
- display:block;background:#e4d4b8
-}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 7px 22px #4a321410}
+.card img{width:100%;height:205px;object-fit:cover;display:block;background:#dfcfb4;cursor:zoom-in}
 .card-body{padding:16px}
-.card h3{font-size:18px;margin:6px 0}
-.card p{font-size:14px;line-height:1.9;color:var(--muted)}
-.card .btn{width:100%;margin-top:5px}
-.tag{
- display:inline-block;background:#f0e2c6;color:#76572e;
- padding:4px 11px;border-radius:30px;
- font-size:11px;font-weight:900
-}
-.feature-grid{
- display:grid;grid-template-columns:repeat(4,1fr);gap:12px
-}
-.feature{
- text-align:center;background:var(--paper);
- border:1px solid var(--line);border-radius:15px;padding:17px
-}
-.feature b{font-size:30px}
-.feature h3{font-size:15px;margin:5px}
-.feature p{font-size:12px;color:var(--muted);margin:0}
-.banner{
- background:linear-gradient(120deg,#392719,#65724d);
- color:white;padding:25px;border-radius:19px
-}
-.banner p{line-height:2;color:#f6ead8}
-.notice{
- background:#f3e6ca;border-right:4px solid var(--gold);
- padding:14px;border-radius:10px;line-height:2
-}
-.gallery{
- display:grid;grid-template-columns:repeat(4,1fr);gap:12px
-}
-.gallery figure{
- margin:0;background:var(--paper);padding:8px;
- border:1px solid var(--line);border-radius:13px
-}
-.gallery img{
- width:100%;height:175px;object-fit:cover;
- border-radius:8px;cursor:zoom-in
-}
-.gallery figcaption{font-size:12px;color:var(--muted);padding:6px}
-.article{
- background:var(--paper);border:1px solid var(--line);
- border-radius:20px;padding:clamp(17px,4vw,38px)
-}
-.article h1{font-size:clamp(27px,5vw,40px);line-height:1.5}
-.article h2{color:#76532d;margin-top:27px}
-.article p,.article li{font-size:16px;line-height:2.2;color:#514333}
-.article figure{margin:20px 0}
-.article figure img{
- width:100%;max-height:440px;object-fit:cover;
- border-radius:14px;cursor:zoom-in
-}
-.article figcaption{font-size:12px;color:var(--muted);margin-top:6px}
-.tools{
- display:flex;gap:8px;flex-wrap:wrap;
- background:#f0e5d0;padding:12px;border-radius:12px;margin:17px 0
-}
-.tools button{
- border:1px solid var(--line);background:white;
- color:var(--ink);padding:9px 12px;border-radius:9px
-}
-.progress{font-size:12px;color:var(--muted)}
-.video-box{background:#21180f;padding:7px;border-radius:13px}
-.video-box video{
- width:100%;display:block;border-radius:9px;max-height:400px
-}
-.quiz{
- background:var(--paper);padding:22px;
- border:1px solid var(--line);border-radius:16px
-}
-.answer{
- display:block;width:100%;text-align:right;
- padding:13px;margin:9px 0;border:1px solid var(--line);
- background:white;border-radius:10px;color:var(--ink)
-}
-.answer.correct{background:#e2f0df;border-color:#69945f}
-.answer.wrong{background:#f7e1dc;border-color:#c77b69}
-.answer:disabled{cursor:default}
-#lightbox{
- display:none;position:fixed;inset:0;background:#100b09ed;
- z-index:100;align-items:center;justify-content:center;padding:15px
-}
-#lightbox img{max-width:95%;max-height:85vh;object-fit:contain;border-radius:10px}
-#lightbox button{
- position:absolute;top:15px;left:15px;
- background:white;border:0;border-radius:9px;padding:10px
-}
-footer{
- background:#382516;color:#f4e7d0;text-align:center;
- padding:30px;line-height:2
-}
-footer strong{color:#e7c27c}
-footer .footer-mark{font-size:25px;color:#e7c27c}
+.card h3{margin:0 0 7px;font-size:18px}
+.card p{color:var(--muted);line-height:1.9;margin:0 0 12px;font-size:14px}
+.tag{display:inline-block;background:#efe1c7;color:#765329;padding:4px 9px;border-radius:30px;font-size:11px;font-weight:800;margin-bottom:8px}
+.story-btn{border:1px solid var(--gold);background:transparent;color:var(--brown);padding:8px 13px;border-radius:9px;font-weight:800}
+.story-btn:hover{background:var(--gold);color:white}
+.banner{margin-top:20px;padding:25px;border-radius:17px;background:var(--green);color:white;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.banner h3{margin:0 0 5px}
+.banner p{margin:0;line-height:1.8;color:#f3eadb}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filters button{border:1px solid var(--line);background:var(--paper);padding:8px 13px;border-radius:30px;color:var(--ink)}
+.filters button.active{background:var(--green);color:white}
+.article{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(17px,4vw,35px);line-height:2.1}
+.article h2{font-size:27px;color:var(--brown)}
+.article h3{color:var(--green)}
+.article img{width:100%;max-height:380px;object-fit:cover;border-radius:14px;cursor:zoom-in}
+.article p{color:#5e4b38}
+.article-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.note{background:#f2e6cf;padding:14px;border-right:4px solid var(--gold);border-radius:9px}
+footer{text-align:center;padding:28px;background:#352416;color:#f4dfb9;line-height:2}
+footer small{color:#d3c2a6}
+.quizbox{background:var(--paper);border:1px solid var(--line);padding:22px;border-radius:17px}
+.answer{display:block;width:100%;text-align:right;margin:9px 0;padding:12px;border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--ink)}
+.answer:hover{border-color:var(--gold);background:#f8edda}
+.answer.correct{background:#e0f0df;border-color:#4d8953}
+.answer.wrong{background:#f7dfdc;border-color:#b65a4f}
+#lightbox{display:none;position:fixed;inset:0;background:#110b08ed;z-index:100;align-items:center;justify-content:center;padding:15px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:95vw;max-height:85vh;object-fit:contain;border-radius:10px}
+#lightbox button{position:absolute;top:15px;left:15px;background:white;border:0;border-radius:50%;width:42px;height:42px;font-size:24px}
+.image-fallback{height:205px;background:linear-gradient(135deg,#d8c4a1,#806444);display:flex;align-items:center;justify-content:center;color:white;text-align:center;padding:15px;font-weight:800}
+.search{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;background:white;margin:10px 0}
+.small{font-size:12px;color:var(--muted)}
 @media(max-width:850px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .feature-grid{grid-template-columns:repeat(2,1fr)}
- .gallery{grid-template-columns:repeat(3,1fr)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+nav{display:none;position:absolute;top:65px;right:10px;left:10px;background:#352416;padding:12px;border-radius:12px;box-shadow:0 8px 25px #0004}
+nav.open{display:flex}
+nav button{flex:1 1 30%}
+.menu{display:block}
 }
-@media(max-width:600px){
- .nav{justify-content:space-between}
- .menu{display:block}
- nav{display:none;width:100%}
- nav.open{display:flex}
- nav button{flex:1 1 28%;background:#ffffff12}
- main{padding:12px 10px 35px}
- .hero{min-height:390px;padding:22px}
- .hero p{font-size:15px}
- .grid{grid-template-columns:1fr}
- .gallery{grid-template-columns:repeat(2,1fr)}
- .gallery img{height:145px}
+@media(max-width:560px){
+main{padding:12px 10px 40px}
+.grid,.grid.two{grid-template-columns:1fr}
+.hero{min-height:410px;border-radius:15px}
+.hero p{font-size:15px}
+.card img{height:220px}
+.logo{font-size:23px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="nav">
-  <div class="logo">𓂀 حكاية <small>متحف مصر المفتوح</small></div>
-  <button class="menu" onclick="toggleMenu()">☰ القائمة</button>
-  <nav id="nav">
-   <button class="active" onclick="showPage('home',this)">الرئيسية</button>
-   <button onclick="showPage('journey',this)">رحلة الإنسان</button>
-   <button onclick="showPage('history',this)">الحضارة</button>
-   <button onclick="showPage('achievements',this)">إنجازات مصر</button>
-   <button onclick="showPage('beheira',this)">البحيرة ورشيد</button>
-   <button onclick="showPage('digital',this)">الأمان الرقمي</button>
-   <button onclick="showPage('films',this)">الأفلام</button>
-   <button onclick="showPage('gallery',this)">الصور</button>
-   <button onclick="showPage('quiz',this)">اختبر نفسك</button>
-  </nav>
- </div>
+<div class="nav">
+<div class="logo">𓂀 حكاية <small>متحف مصر المفتوح</small></div>
+<button class="menu" onclick="toggleMenu()">☰ القائمة</button>
+<nav id="nav">
+<button class="active" onclick="showPage('home',this)">الرئيسية</button>
+<button onclick="showPage('history',this)">حضارة مصر</button>
+<button onclick="showPage('beginnings',this)">رحلة الإنسان</button>
+<button onclick="showPage('achievements',this)">نعم نستطيع</button>
+<button onclick="showPage('beheira',this)">البحيرة ورشيد</button>
+<button onclick="showPage('digital',this)">الأمان الرقمي</button>
+<button onclick="showPage('films',this)">الأفلام</button>
+<button onclick="showPage('gallery',this)">الصور</button>
+<button onclick="showPage('quiz',this)">اختبر نفسك</button>
+</nav>
+</div>
 </header>
 
 <main>
 
-<section class="page active" id="home">
- <div class="hero">
-  <div class="hero-content">
-   <div class="eyebrow">تراثنا حكاية... ومستقبلنا رواية</div>
-   <h1>مصر... حكاية لا تنتهي</h1>
-   <p>من بدايات الإنسان الأولى، إلى أسرار الحضارة المصرية، ومن إنجازات الماضي إلى أحلام المستقبل. رحلة معرفة واكتشاف وفخر بوطننا.</p>
-   <button class="btn" onclick="showPage('journey')">ابدأ الرحلة ←</button>
-  </div>
- </div>
+<!-- الرئيسية -->
+<section id="home" class="page active">
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">تراثنا حكاية... ومستقبلنا رواية</div>
+<h1>مصر... حكاية لا تنتهي</h1>
+<p>من بدايات الإنسان الأولى، إلى أسرار الحضارة المصرية، ومن إنجازات الماضي إلى أحلام المستقبل.</p>
+<button class="btn" onclick="showPage('history')">ابدأ الرحلة ←</button>
+</div>
+</div>
 
- <div class="section">
-  <div class="heading">
-   <span>أبواب متحفنا</span>
-   <h2>اكتشف حكاية</h2>
-   <p>كل باب يفتح لك عالمًا جديدًا من المعرفة.</p>
-  </div>
-  <div class="feature-grid">
-   <div class="feature"><b>🔥</b><h3>بدايات الإنسان</h3><p>النار والزراعة والاختراعات.</p></div>
-   <div class="feature"><b>🏺</b><h3>حضارة مصر</h3><p>ملوك وملكات ومعابد وآثار.</p></div>
-   <div class="feature"><b>🏆</b><h3>إنجازات مصر</h3><p>مشروعات وعلم ومستقبل.</p></div>
-   <div class="feature"><b>🎬</b><h3>أفلام حكاية</h3><p>شاهد وتعلم واكتشف.</p></div>
-  </div>
- </div>
-
- <div class="section banner">
-  <h2>لماذا حكاية؟</h2>
-  <p>لأن التاريخ ليس مجرد أحداث قديمة، بل ذاكرة وطن. ولأن المستقبل لا يُبنى إلا بالعلم والوعي والعمل. نريد أن يعرف كل طفل وشاب قيمة مصر، وأن يشعر بمسؤوليته في حماية تراثها والمشاركة في تقدمها.</p>
- </div>
-
- <div class="section">
-  <div class="heading"><span>بداية الحكايات</span><h2>موضوعات مميزة</h2></div>
-  <div class="grid" id="homeCards"></div>
- </div>
+<div class="section">
+<div class="heading"><span>اكتشف حكاية</span><h2>كل باب يفتح عالمًا جديدًا</h2><p>رحلة بين التاريخ والإنجاز والمعرفة.</p></div>
+<div class="grid">
+<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Sphinx_of_Giza_May_2015.JPG" alt="أبو الهول" onclick="zoom(this)" onerror="imgError(this)"><div class="card-body"><h3>حضارة مصر</h3><p>ملوك وملكات ومعابد وكنوز ونقوش.</p><button class="story-btn" onclick="showPage('history')">اكتشف الحكايات</button></div></div>
+<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Benban_Solar_Park.jpg" alt="الطاقة الشمسية في بنبان" onclick="zoom(this)" onerror="imgError(this)"><div class="card-body"><h3>إنجازات مصر</h3><p>مشروعات وعلم وتعليم ومستقبل.</p><button class="story-btn" onclick="showPage('achievements')">شاهد الإنجازات</button></div></div>
+<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_Egyptian_pottery.jpg" alt="الفخار المصري القديم" onclick="zoom(this)" onerror="imgError(this)"><div class="card-body"><h3>بدايات الإنسان</h3><p>النار والزراعة والأدوات والاختراعات.</p><button class="story-btn" onclick="showPage('beginnings')">ابدأ الاكتشاف</button></div></div>
+<div class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rosetta_Stone.JPG" alt="حجر رشيد" onclick="zoom(this)" onerror="imgError(this)"><div class="card-body"><h3>البحيرة ورشيد</h3><p>محافظتنا جزء من حكاية الوطن.</p><button class="story-btn" onclick="showPage('beheira')">اكتشف البحيرة</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900" alt="التعلم الرقمي" onclick="zoom(this)" onerror="imgError(this)"><div class="card-body"><h3>الأمان الرقمي</h3><p>كن ذكيًا... كن آمنًا على الإنترنت.</p><button class="story-btn" onclick="showPage('digital')">تعلم الحماية</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900" alt="الأفلام" onclick="zoom(this)" onerror="imgError(this)"><div class="card-body"><h3>أفلام حكاية</h3><p>شاهد وتعلم واكتشف.</p><button class="story-btn" onclick="showPage('films')">شاهد الأفلام</button></div></div>
+</div>
+</div>
+<div class="banner"><div><h3>مصر صنعت حضارة... وتواصل البناء</h3><p>تعرف على إنجازات وطنك وكن جزءًا من مستقبله.</p></div><button class="btn" onclick="showPage('achievements')">نعم نستطيع</button></div>
 </section>
 
-<section class="page" id="journey">
- <div class="heading">
-  <span>منذ فجر الإنسانية</span>
-  <h2>رحلة الإنسان... من الشرارة إلى الحضارة</h2>
-  <p>كيف تعلم الإنسان؟ وكيف تحولت الملاحظة والتجربة إلى اختراعات غيرت العالم؟</p>
- </div>
- <div class="notice">هذه الرحلة تعرض أحداثًا امتدت عبر آلاف وملايين السنين، ولا تعني أن جميع الاختراعات ظهرت في مكان واحد أو في وقت واحد.</div>
- <div class="grid" id="journeyCards" style="margin-top:18px"></div>
+<!-- الحضارة -->
+<section id="history" class="page">
+<div class="heading"><span>الفصل الأول</span><h2>الحضارة المصرية... قصة آلاف السنين</h2><p>حكايات من أرض النيل، من الأهرامات إلى المعابد والكتابة والفنون.</p></div>
+<div class="grid" id="historyGrid"></div>
 </section>
 
-<section class="page" id="history">
- <div class="heading">
-  <span>الفصل الثاني</span>
-  <h2>مصر... حكاية حضارة</h2>
-  <p>آلاف السنين من الإبداع والمعرفة والهندسة والفنون.</p>
- </div>
- <div class="grid" id="historyCards"></div>
+<!-- بدايات الإنسان -->
+<section id="beginnings" class="page">
+<div class="heading"><span>الفصل الثاني</span><h2>رحلة الإنسان: من النار إلى الحضارة</h2><p>كيف تعلم الإنسان، وابتكر، وغير العالم من حوله؟</p></div>
+<div class="grid" id="beginGrid"></div>
 </section>
 
-<section class="page" id="achievements">
- <div class="heading">
-  <span>نعم نستطيع</span>
-  <h2>مصر تبني وتتعلم وتبتكر</h2>
-  <p>نتعرف على مجالات التنمية والمشروعات المصرية.</p>
- </div>
- <div class="notice">نفرق بين المشروعات المكتملة والجارية، ونتجنب نشر أرقام غير مؤكدة. التفاصيل والأرقام قد تتغير بمرور الوقت.</div>
- <div class="grid" id="achievementCards" style="margin-top:18px"></div>
+<!-- الإنجازات -->
+<section id="achievements" class="page">
+<div class="heading"><span>مسابقة نعم نستطيع 🇪🇬</span><h2>مصر تبني المستقبل</h2><p>إنجازات في التعليم والصحة والطاقة والبنية الأساسية والثقافة. لكل إنجاز حكاية وصورة.</p></div>
+<div class="note">هذه الصفحة للتعريف بعدد من المشروعات والجهود الوطنية. الأرقام مرتبطة بتاريخ التقارير المذكور، وقد تتغير مع استمرار التنفيذ.</div>
+<div class="filters" id="achievementFilters">
+<button class="active" onclick="filterAchievements('all',this)">كل الإنجازات</button>
+<button onclick="filterAchievements('education',this)">التعليم</button>
+<button onclick="filterAchievements('community',this)">حياة كريمة</button>
+<button onclick="filterAchievements('energy',this)">الطاقة</button>
+<button onclick="filterAchievements('health',this)">الصحة</button>
+<button onclick="filterAchievements('cities',this)">المدن والنقل</button>
+<button onclick="filterAchievements('culture',this)">الثقافة</button>
+</div>
+<input class="search" id="achievementSearch" placeholder="ابحث عن إنجاز..." oninput="renderAchievements()">
+<div class="grid" id="achievementGrid"></div>
 </section>
 
-<section class="page" id="beheira">
- <div class="heading">
-  <span>من قلب الدلتا</span>
-  <h2>البحيرة ورشيد</h2>
-  <p>محافظتنا جزء من حكاية الوطن وتاريخه وطبيعته.</p>
- </div>
- <div class="grid" id="beheiraCards"></div>
+<!-- البحيرة -->
+<section id="beheira" class="page">
+<div class="heading"><span>من أرض مصر</span><h2>البحيرة... حكاية وطن</h2><p>تراث عريق وطبيعة خلابة ومواقع تاريخية صنعت جزءًا من تاريخ مصر.</p></div>
+<div class="grid" id="beheiraGrid"></div>
 </section>
 
-<section class="page" id="digital">
- <div class="heading">
-  <span>وعي يحميك</span>
-  <h2>الأمان الرقمي</h2>
-  <p>كن ذكيًا... كن آمنًا... قبل ما تضغط فكّر!</p>
- </div>
- <div class="banner">
-  <h2>حافظ على نفسك على الإنترنت</h2>
-  <p>لا تشارك كلمة المرور أو رمز التحقق مع أي شخص. لا تفتح رابطًا مجهولًا. وإذا واجهت موقفًا مزعجًا، تحدث مع شخص بالغ تثق به واطلب المساعدة.</p>
- </div>
- <div class="grid" id="digitalCards" style="margin-top:18px"></div>
+<!-- التوعية -->
+<section id="digital" class="page">
+<div class="heading"><span>مسابقة التوعية ضد المخاطر الرقمية</span><h2>كن ذكيًا... كن آمنًا</h2><p>الإنترنت فرصة للتعلم والتواصل، لكن علينا استخدامه بوعي.</p></div>
+<div class="grid" id="digitalGrid"></div>
+<div class="banner"><div><h3>تذكر دائمًا</h3><p>لا تشارك كلمة المرور أو بياناتك الشخصية، واستعن بشخص بالغ تثق به عند التعرض لمشكلة.</p></div></div>
 </section>
 
-<section class="page" id="films">
- <div class="heading">
-  <span>السينما والمعرفة</span>
-  <h2>أفلام حكاية</h2>
-  <p>أفلام تعليمية وثقافية داخل متحفنا.</p>
- </div>
- <div class="grid">
-  <div class="card">
-   <div class="card-body"><span class="tag">الحضارة والتراث</span><h3>مصر... حكاية حضارة</h3></div>
-   <div class="video-box">
-    <video controls playsinline preload="metadata">
-     <source src="https://raw.githubusercontent.com/Basira-Education11/Hekaya-Egypt/main/untitled-file.mp4" type="video/mp4">
-     متصفحك لا يدعم تشغيل الفيديو.
-    </video>
-   </div>
-   <div class="card-body"><p>رحلة في عظمة الحضارة المصرية وأهمية الحفاظ على آثارنا.</p></div>
-  </div>
-
-  <div class="card">
-   <div class="card-body"><span class="tag">نعم نستطيع</span><h3>مصر تتعلم بالمستقبل</h3></div>
-   <div class="video-box">
-    <video controls playsinline preload="metadata">
-     <source src="https://raw.githubusercontent.com/Basira-Education11/Hekaya-Egypt/52900f08874697a32340a405f9f4e124e30ed352/egypt-education.mp4" type="video/mp4">
-     متصفحك لا يدعم تشغيل الفيديو.
-    </video>
-   </div>
-   <div class="card-body"><p>عن التعليم الرقمي والتكنولوجيا ودور المعرفة في بناء المستقبل.</p></div>
-  </div>
-
-  <div class="card">
-   <div class="card-body"><span class="tag">التوعية الرقمية</span><h3>قبل ما تضغط... فكّر!</h3></div>
-   <div class="video-box">
-    <video controls playsinline preload="metadata">
-     <source src="https://raw.githubusercontent.com/Basira-Education11/Hekaya-Egypt/4d9bdfb1b7185b364b97340361787b364a12d396/video.mp4" type="video/mp4">
-     متصفحك لا يدعم تشغيل الفيديو.
-    </video>
-   </div>
-   <div class="card-body"><p>تعلم كيف تتعامل بذكاء مع الروابط والرسائل المشبوهة.</p></div>
-  </div>
- </div>
+<!-- الأفلام -->
+<section id="films" class="page">
+<div class="heading"><span>شاهد وتعلم</span><h2>أفلام حكاية</h2><p>أفلام توعوية وتعليمية عن مصر والإنجازات والاستخدام الآمن للتكنولوجيا.</p></div>
+<div class="grid" id="filmsGrid"></div>
 </section>
 
-<section class="page" id="gallery">
- <div class="heading">
-  <span>ذاكرة مصر</span>
-  <h2>معرض الصور</h2>
-  <p>اضغط على الصورة لمشاهدتها مكبرة داخل حكاية.</p>
- </div>
- <div class="gallery" id="galleryGrid"></div>
+<!-- معرض الصور -->
+<section id="gallery" class="page">
+<div class="heading"><span>نافذة على مصر</span><h2>معرض الصور</h2><p>صور من الحضارة والإنجازات والتراث. اضغط على أي صورة لتكبيرها.</p></div>
+<div class="filters" id="galleryFilters">
+<button class="active" onclick="filterGallery('all',this)">الكل</button>
+<button onclick="filterGallery('ancient',this)">الآثار</button>
+<button onclick="filterGallery('modern',this)">الإنجازات</button>
+<button onclick="filterGallery('craft',this)">الحرف والتراث</button>
+<button onclick="filterGallery('nature',this)">الطبيعة</button>
+</div>
+<div class="grid" id="galleryGrid"></div>
 </section>
 
-<section class="page" id="quiz">
- <div class="heading">
-  <span>تعلم واختبر نفسك</span>
-  <h2>مسابقة حكاية الثقافية</h2>
-  <p>أسئلة عن رحلة الإنسان ومصر وحضارتها والأمان الرقمي.</p>
- </div>
- <div class="quiz"><div id="quizContent"></div></div>
+<!-- الاختبار -->
+<section id="quiz" class="page">
+<div class="heading"><span>اختبر معلوماتك</span><h2>مسابقة حكاية الثقافية</h2><p>أسئلة متنوعة عن مصر والحضارة والإنجازات.</p></div>
+<div class="quizbox">
+<div id="quizProgress" class="small">السؤال 1</div>
+<h3 id="question">اضغط ابدأ المسابقة</h3>
+<div id="answers"></div>
+<div id="feedback" aria-live="polite"></div>
+<button class="btn" id="nextQuestion" onclick="nextQuiz()">ابدأ المسابقة</button>
+</div>
 </section>
 
-<section class="page" id="story">
- <button class="btn dark" onclick="showPage(previousPage || 'home')">← العودة</button>
- <div class="article" id="articleContent" style="margin-top:15px"></div>
+<!-- تفاصيل الحكاية -->
+<section id="story" class="page">
+<div class="article">
+<button class="story-btn" onclick="showPage('history')">← العودة للحكايات</button>
+<div id="storyContent"></div>
+<div class="article-actions">
+<button class="btn green" onclick="speakStory()">🔊 استمع للحكاية</button>
+<button class="btn dark" onclick="stopSpeech()">إيقاف الصوت</button>
+</div>
+</div>
 </section>
 
 </main>
 
-<div id="lightbox" onclick="closeImage()">
- <button onclick="closeImage()">✕ إغلاق</button>
- <img id="largeImage" alt="صورة مكبرة">
-</div>
-
 <footer>
- <div class="footer-mark">𓂀 حكاية</div>
- <strong>متحف مصر المفتوح</strong><br>
- تراثنا حكاية... ومستقبلنا رواية.<br>
- مشروع ثقافي وتعليمي للتعريف بمصر وحضارتها وإنجازاتها.<br>
- <small>المعرفة مسؤولية... وحماية التراث واجب.</small>
+<strong>حكاية | متحف مصر المفتوح</strong><br>
+من جذور الحضارة... نصنع حكاية المستقبل 🇪🇬
+<br><small>محتوى تعليمي وثقافي يهدف إلى المعرفة والاعتزاز بالتراث والحفاظ عليه.</small>
 </footer>
 
+<div id="lightbox" onclick="closeZoom()">
+<button aria-label="إغلاق">×</button>
+<img id="lightboxImage" alt="صورة مكبرة">
+</div>
+
 <script>
-const img = name =>
- "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(name);
-
-const fireImage = "images/fire-discovery-ai.png";
-
-const journey = [
-{
-id:"fire",category:"بداية الحضارة الإنسانية",
-title:"كيف اكتشف الإنسان النار؟",
-image:fireImage,
-caption:"مشهد تخيلي واقعي تعليمي لحياة الإنسان القديم مع النار.",
-intro:"كانت النار واحدة من أهم التحولات في تاريخ الإنسان. فقد ساعدته على التدفئة والطهي والإضاءة والحماية.",
-body:[
-["هل اكتشفها إنسان واحد؟","لا نعرف شخصًا بعينه اكتشف النار. فقد تطور استخدام الإنسان لها تدريجيًا؛ من الاستفادة من الحرائق الطبيعية إلى تعلم الحفاظ على الجمر، ثم إشعال النار عمدًا."],
-["كيف عرف الإنسان النار؟","ربما شاهد الإنسان النار الناتجة عن الصواعق وحرائق الغابات، ولاحظ أثرها في البيئة والطعام. ومع مرور الزمن تعلم كيف يستفيد منها ويحافظ عليها."],
-["ماذا غيرت النار؟","ساعدت على التدفئة والطهي والإضاءة، ووفرت وسيلة للحماية، كما أصبحت لاحقًا مهمة في صناعة الفخار وصهر المعادن."],
-["ماذا تقول الاكتشافات؟","تختلف الأدلة الأثرية في قوتها وتفسيرها. ومن الأدلة المهمة على إشعال النار عمدًا اكتشافات في موقع بارنهام بإنجلترا تعود إلى نحو 400 ألف سنة."],
-["رسالة الحكاية","الملاحظة والتجربة والصبر يمكن أن تقود إلى اكتشافات تغير حياة البشر."]
-]
-},
-{
-id:"agriculture",category:"بداية الاستقرار",
-title:"كيف عرف الإنسان الزراعة؟",
-image:img("Ancient_Egyptian_farming.jpg"),
-caption:"مشهد زراعي من التراث المصري.",
-intro:"غيّرت الزراعة حياة البشر؛ فبعد الاعتماد على الصيد وجمع النباتات بدأت جماعات بشرية تستقر وتزرع الأرض.",
-body:[
-["من الجمع إلى الزراعة","لاحظ الإنسان أن البذور قد تنمو من جديد، ومع تراكم الخبرة بدأ يزرع النباتات ويعتني بها."],
-["بداية القرى","ساعدت الزراعة على توفير الغذاء والاستقرار، وظهرت تجمعات سكانية أكثر ثباتًا."],
-["الزراعة في مصر","ساعد نهر النيل على قيام الزراعة في مصر القديمة، واعتمد المصريون على مياهه وتربته الخصبة في زراعة محاصيل متنوعة."],
-["رسالة الحكاية","الأرض والمياه ثروتان مهمتان، والحفاظ عليهما مسؤولية كل جيل."]
-]
-},
-{
-id:"writing",category:"اختراعات غيّرت العالم",
-title:"كيف بدأت الكتابة؟",
-image:img("Egyptian_hieroglyphs.jpg"),
-caption:"نقوش هيروغليفية مصرية قديمة.",
-intro:"ساعدت الكتابة الإنسان على تسجيل الأحداث والمعاملات والأفكار ونقل المعرفة من جيل إلى جيل.",
-body:[
-["قبل الكتابة","اعتمد الإنسان على الذاكرة والرسوم والعلامات للتعبير عن بعض الأفكار وتسجيل المعلومات."],
-["الكتابة في مصر القديمة","طور المصريون القدماء نظام الكتابة الهيروغليفية، واستخدموا الرموز للتعبير عن الكلمات والأصوات والمعاني."],
-["أين كتب المصريون؟","كتبوا على جدران المعابد والمقابر، واستخدموا البردي في تسجيل النصوص والرسائل والوثائق."],
-["أهمية الكتابة","حفظت الكتابة جانبًا كبيرًا من تاريخ الشعوب، وأصبحت وسيلة أساسية للعلم والتعليم والإدارة."]
-]
-},
-{
-id:"pottery",category:"الحرف القديمة",
-title:"حكاية الفخار... من الطين إلى الإبداع",
-image:img("Ancient Egyptian pottery.jpg"),
-caption:"أوانٍ فخارية مصرية قديمة.",
-intro:"استخدم الإنسان الطين لصناعة أوانٍ وأدوات نافعة، ثم تطورت صناعة الفخار إلى حرفة تجمع بين المهارة والجمال.",
-body:[
-["كيف صُنع الفخار؟","كان الحرفي يشكل الطين بيديه أو بأدوات مساعدة، ثم يتركه ليجف ويعرضه للحرارة حتى يصبح أكثر صلابة."],
-["الفخار في مصر القديمة","استخدم المصريون الأواني الفخارية في تخزين الطعام والمياه والحبوب، وصنعوا أشكالًا مختلفة لأغراض الحياة اليومية."],
-["حرفة مستمرة","تطورت أدوات وأساليب صناعة الفخار، وما زالت الحرفة موجودة في مناطق مصرية عديدة."],
-["رسالتنا","الحرف التراثية جزء من الهوية، ومن المهم دعم أصحابها وتوثيق مهاراتهم."]
-]
-},
-{
-id:"medicine",category:"العلم عند المصريين القدماء",
-title:"الطب في مصر القديمة",
-image:img("Edwin_Smith_Papyrus.jpg"),
-caption:"بردية طبية مصرية قديمة.",
-intro:"ترك المصريون القدماء نصوصًا طبية مهمة تكشف عن معرفتهم ببعض الأمراض والإصابات وطرق العلاج في عصرهم.",
-body:[
-["البرديات الطبية","تحتوي بعض البرديات المصرية القديمة على وصف للحالات المرضية وملاحظات عن الفحص والعلاج."],
-["بردية إدوين سميث","من أشهر النصوص الطبية القديمة، وتتناول حالات إصابات وفحوصًا وملاحظات طبية منظمة."],
-["المعرفة والتجربة","توضح النصوص أن المصريين القدماء راقبوا جسم الإنسان وسجلوا خبراتهم، مع اختلاف الطب القديم عن الطب العلمي الحديث."],
-["ماذا نتعلم؟","تراكم المعرفة والتوثيق والبحث العلمي أساس تقدم الطب."]
-]
-},
-{
-id:"calendar",category:"الفلك والحساب",
-title:"كيف نظم المصري القديم السنة؟",
-image:img("Dendera zodiac.jpg"),
-caption:"مناظر فلكية من التراث المصري القديم.",
-intro:"احتاج المصري القديم إلى تنظيم الوقت ومتابعة الفصول ومواعيد الزراعة، فاهتم بملاحظة الشمس والنجوم.",
-body:[
-["مراقبة السماء","ساعدت ملاحظة الأجرام السماوية على تنظيم الوقت والتعرف على دورات السنة."],
-["السنة المصرية القديمة","ارتبط التقويم المصري القديم بالسنة الشمسية، وقسمت السنة إلى اثني عشر شهرًا، في كل شهر ثلاثون يومًا، ثم أضيفت خمسة أيام."],
-["الزراعة والنيل","ساعد تنظيم الفصول ومواعيد السنة على متابعة الأنشطة الزراعية ومواسم الفيضان."],
-["رسالة الحكاية","الملاحظة الدقيقة والحساب يمكن أن يحولا الطبيعة إلى معرفة نافعة."]
-]
-}
+const img=(name)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(name);
+const stories=[
+{title:'الأهرامات: رسالة من زمن بعيد',cat:'آثار',img:img('Giza pyramid complex.jpg'),text:`تقف أهرامات الجيزة شاهدًا على عبقرية المصري القديم وقدرته على التنظيم والتخطيط والهندسة. بُنيت الأهرامات لتكون مقابر ملكية، وكان بناؤها مشروعًا ضخمًا شارك فيه عمال وحرفيون ومهندسون. ويظل الهرم الأكبر واحدًا من أشهر آثار العالم ورمزًا للحضارة المصرية.`},
+{title:'أبو الهول: حارس الهضبة',cat:'آثار',img:img('Great Sphinx of Giza May 2015.JPG'),text:`يقع تمثال أبو الهول بالقرب من أهرامات الجيزة. يجمع التمثال بين جسد الأسد ورأس الإنسان، ويرمز في الفن المصري القديم إلى القوة والحكمة. ظل أبو الهول عبر القرون واحدًا من أشهر رموز مصر.`},
+{title:'حتشبسوت ورحلة بلاد بونت',cat:'ملكات ورحلات',img:img('Hatshepsut temple Deir el-Bahari.jpg'),text:`كانت حتشبسوت من أشهر ملكات مصر القديمة. ومن الأحداث المهمة في عصرها الرحلة التجارية إلى بلاد بونت، التي سجلت مشاهدها على جدران معبدها بالدير البحري. وتُظهر النقوش السفن والمنتجات والأشجار والحيوانات، وتقدم لنا نافذة على العلاقات التجارية والاتصال بين الشعوب.`},
+{title:'حجر رشيد وفك رموز الهيروغليفية',cat:'اكتشافات',img:img('Rosetta Stone.JPG'),text:`عُثر على حجر رشيد عام 1799 بالقرب من مدينة رشيد. كُتبت عليه نصوص بثلاثة أنظمة كتابة: الهيروغليفية والديموطيقية واليونانية القديمة. ساعدت المقارنة بين النصوص العالم جان فرانسوا شامبليون على فك رموز الكتابة المصرية القديمة، ففتح ذلك بابًا واسعًا لفهم تاريخ المصريين القدماء.`},
+{title:'الكرنك: مدينة المعابد',cat:'معابد',img:img('Karnak Temple Complex.jpg'),text:`يُعد معبد الكرنك من أكبر المجمعات الدينية في العالم القديم. شارك ملوك كثيرون في بنائه وتوسعته عبر عصور مختلفة. وتتميز قاعة الأعمدة الكبرى بأعمدتها الضخمة ونقوشها التي تسجل مشاهد دينية وانتصارات وأحداثًا تاريخية.`},
+{title:'أبو سمبل: معجزة الإنقاذ',cat:'آثار',img:img('Abu Simbel temple front.jpg'),text:`يضم موقع أبو سمبل معبدين كبيرين شُيدا في عهد الملك رمسيس الثاني. وفي القرن العشرين نُفذت حملة دولية كبرى لإنقاذ المعابد ونقلها إلى مكان أعلى لحمايتها من مياه بحيرة ناصر بعد بناء السد العالي. وأصبحت عملية الإنقاذ مثالًا عالميًا للتعاون من أجل حماية التراث.`},
+{title:'الحياة اليومية في مصر القديمة',cat:'حياة يومية',img:img('Ancient Egyptian painting.jpg'),text:`لم تكن الحضارة المصرية قصورًا ومعابد فقط؛ فقد عاش الناس في بيوت ومارسوا الزراعة والتجارة وصناعة الملابس والفخار وصيد الأسماك. وتساعدنا النقوش والبرديات والقطع الأثرية على معرفة تفاصيل الطعام والعمل والاحتفالات والأسرة.`},
+{title:'الفخار: حرفة من قلب الحياة',cat:'حرف',img:img('Ancient Egyptian pottery.jpg'),text:`استخدم المصريون الطين لصناعة الأواني والجرار وأدوات التخزين والطهي. وتنوعت أشكال الفخار وزخارفه بحسب العصر والاستخدام. وتكشف القطع الفخارية المكتشفة عن مهارة الحرفيين وعن تفاصيل الحياة اليومية والتجارة والتخزين.`},
+{title:'البردي والكتابة',cat:'علوم ومعرفة',img:img('Papyrus plant Egypt.jpg'),text:`استخدم المصريون القدماء نبات البردي في صناعة مادة للكتابة. ودوّن الكتبة النصوص الدينية والإدارية والطبية والأدبية. ساعدت الكتابة على حفظ المعرفة وتنظيم شؤون الدولة ونقل الخبرات من جيل إلى جيل.`},
+{title:'المتحف المصري الكبير',cat:'متاحف',img:img('Grand Egyptian Museum.jpg'),text:`يقدم المتحف المصري الكبير تجربة واسعة للتعرف على الحضارة المصرية القديمة من خلال مجموعات أثرية وقاعات عرض حديثة. كما يولي المشروع اهتمامًا بالاستدامة وكفاءة استخدام الطاقة والمياه، ليجمع بين التراث والتقنيات الحديثة.`}
 ];
-
-const stories = [
-{
-id:"pyramids",category:"الأهرامات",
-title:"الأهرامات... سر العظمة المصرية",
-image:img("The_Great_Pyramid_of_Giza.jpg"),
-caption:"أهرامات الجيزة.",
-intro:"تقف أهرامات الجيزة شاهدة على قدرة المصري القديم على التخطيط والتنظيم والهندسة والعمل الجماعي.",
-body:[
-["حكاية الأهرامات","تقع أهرامات الجيزة على هضبة الجيزة، وأشهرها هرم الملك خوفو وهرم خفرع وهرم منقرع."],
-["كيف بنيت؟","تكشف الآثار والنقوش والدراسات عن معرفة المصريين القدماء بتنظيم العمل ونقل الأحجار والتخطيط الهندسي. وما زالت تفاصيل بعض مراحل البناء موضع دراسة."],
-["لماذا نعتز بها؟","لأنها تذكرنا بأن الإبداع والعلم والعمل المنظم قادرون على صنع إنجازات عظيمة."],
-["رسالتنا","لا نكتب على الأحجار ولا نلقي المخلفات، ونحترم المواقع الأثرية ونحافظ عليها."]
-],
-extraImages:[["The_Great_Sphinx_of_Giza.jpg","تمثال أبو الهول"]]
-},
-{
-id:"hatshepsut",category:"ملكات مصر",
-title:"حتشبسوت ورحلة بلاد بونت",
-image:img("Totentempel Hatschepsut Pfeilergang Punt 012.jpg"),
-caption:"نقوش معبد حتشبسوت التي تصور رحلة بلاد بونت.",
-intro:"كانت حتشبسوت من أشهر ملكات مصر القديمة، وارتبط عهدها بمشروعات معمارية ورحلات تجارية مهمة.",
-body:[
-["ملكة ومشروعات","حكمت حتشبسوت مصر خلال الأسرة الثامنة عشرة، ومن أشهر آثار عهدها معبدها الجنائزي بالدير البحري في الأقصر."],
-["رحلة بلاد بونت","تسجل نقوش معبدها رحلة تجارية إلى بلاد بونت، وهي منطقة قديمة لم يحسم موقعها الجغرافي بدقة."],
-["ماذا نرى في النقوش؟","تعرض النقوش مشاهد للسفن والسلع والأشجار والحيوانات، وتوضح أهمية التجارة والاتصال بين المجتمعات القديمة."],
-["رسالة الحكاية","النقوش مصادر تاريخية ثمينة، ويجب حمايتها وعدم لمسها أو خدشها."]
-],
-extraImages:[["Egyptian hieroglyphs.jpg","الكتابة الهيروغليفية"]]
-},
-{
-id:"rosetta",category:"تاريخ مصر",
-title:"حجر رشيد... مفتاح فهم الهيروغليفية",
-image:img("Rosetta Stone at the British Museum.jpg"),
-caption:"حجر رشيد.",
-intro:"من مدينة رشيد ارتبطت واحدة من أشهر القطع الأثرية التي ساعدت العالم على قراءة اللغة المصرية القديمة.",
-body:[
-["اكتشاف الحجر","عثر على حجر رشيد سنة 1799 بالقرب من مدينة رشيد."],
-["ثلاثة أنظمة للكتابة","يحمل الحجر نصًا بثلاثة أنظمة كتابة: الهيروغليفية والديموطيقية واليونانية القديمة."],
-["فك الرموز","كان للعالم جان فرانسوا شامبليون دور بارز في فك رموز الهيروغليفية عام 1822."],
-["لماذا هو مهم؟","فتح فهم الهيروغليفية أبوابًا واسعة لدراسة تاريخ مصر القديمة ونصوصها ومعابدها."]
-]
-},
-{
-id:"karnak",category:"المعابد المصرية",
-title:"معبد الكرنك... مدينة من الأسرار",
-image:img("Karnak Temple Complex.jpg"),
-caption:"مجمع معابد الكرنك في الأقصر.",
-intro:"الكرنك ليس مبنى واحدًا، بل مجمع ضخم من المعابد والمنشآت التي شارك ملوك كثيرون في بنائها وتوسعتها.",
-body:[
-["مركز ديني كبير","يقع مجمع الكرنك في الأقصر، وكان من أهم المراكز الدينية في مصر القديمة."],
-["أجيال من البنائين","شارك ملوك من عصور مختلفة في إضافة الصروح والقاعات والمسلات والنقوش."],
-["قاعة الأعمدة","تعد قاعة الأعمدة من أشهر أجزاء المجمع، وتلفت الأنظار بأعمدتها الضخمة ونقوشها."],
-["رسالة للأجيال","كل حجر يحمل معلومة تاريخية، وحمايته مسؤولية مشتركة."]
-]
-},
-{
-id:"abu-simbel",category:"التراث المصري",
-title:"أبو سمبل... إنقاذ أثر عظيم",
-image:img("Abu Simbel Temples.jpg"),
-caption:"معبدا أبو سمبل في جنوب مصر.",
-intro:"يحكي أبو سمبل قصة بناء عظيم، ثم قصة تعاون دولي لحماية الآثار من خطر ارتفاع مياه بحيرة ناصر.",
-body:[
-["بناء المعبدين","شيد الملك رمسيس الثاني معبدي أبو سمبل في جنوب مصر."],
-["خطر المياه","مع بناء السد العالي وارتفاع مياه بحيرة ناصر، تعرضت آثار النوبة لخطر الغمر."],
-["عملية الإنقاذ","تعاونت مصر مع جهات دولية لنقل المعبدين إلى موقع أعلى."],
-["الدرس المستفاد","حماية التراث تحتاج إلى العلم والتخطيط والتعاون."]
-]
-},
-{
-id:"museums",category:"المتاحف",
-title:"المتحف المصري الكبير",
-image:img("Grand Egyptian Museum.jpg"),
-caption:"المتحف المصري الكبير بمنطقة الجيزة.",
-intro:"المتحف المصري الكبير مؤسسة ثقافية وأثرية حديثة تعرض جانبًا مهمًا من تراث مصر القديم.",
-body:[
-["متحف يروي التاريخ","يقع بالقرب من أهرامات الجيزة، ويضم قاعات عرض ومرافق للحفظ والترميم والبحث."],
-["أهمية المتاحف","المتحف مكان لعرض القطع ودراستها وصيانتها وإتاحتها للجمهور والباحثين."],
-["مسؤوليتنا","نحترم تعليمات الزيارة ولا نلمس المعروضات."]
-]
-}
+const beginnings=[
+{title:'كيف اكتشف الإنسان النار؟',cat:'بدايات الإنسان',img:img('Prehistoric campfire.jpg'),text:`لم يكن اكتشاف النار حدثًا نعرف له يومًا محددًا أو شخصًا واحدًا. تعلّم الإنسان استخدام النار والسيطرة عليها تدريجيًا عبر زمن طويل. غيّرت النار حياة البشر؛ فقد ساعدتهم على الدفء والإضاءة وطهي الطعام، وأصبحت مكانًا للتجمع وتبادل الخبرات. ومع مرور الزمن تطورت معرفة الإنسان بالمواد والحرارة، وأسهم ذلك في صناعة أدوات وحرف جديدة. الصورة هنا إعادة تصور توضيحية للمشهد وليست صورة تاريخية أصلية.`},
+{title:'الزراعة وبداية الاستقرار',cat:'الزراعة',img:img('Ancient Egyptian agriculture.jpg'),text:`ساعد تعلم الزراعة وتدجين بعض الحيوانات مجموعات بشرية على الاستقرار في أماكن محددة. وفي وادي النيل ساعدت مياه النهر والتربة الخصبة على نمو مجتمعات زراعية، ثم تطورت القرى والمدن وظهرت نظم للري والتخزين والتبادل.`},
+{title:'اختراع العجلة',cat:'اختراعات',img:img('Ancient wooden wheel.jpg'),text:`أصبحت العجلة من الابتكارات المهمة في تاريخ النقل والعمل. ساعدت في تطوير العربات وبعض أدوات الإنتاج، وأسهمت في تسهيل نقل البضائع والمواد. وهي مثال على كيف يمكن لفكرة بسيطة أن تغير حياة المجتمعات.`},
+{title:'الكتابة وحفظ المعرفة',cat:'معرفة',img:img('Egyptian hieroglyphs.jpg'),text:`مع ظهور أنظمة الكتابة أصبح الإنسان قادرًا على تسجيل المعلومات والقصص والمعاملات. وفي مصر القديمة ظهرت الكتابة الهيروغليفية إلى جانب أنظمة أخرى، وساعدت الكتابة على حفظ المعرفة والإدارة والتواصل عبر الزمن.`},
+{title:'الطب في مصر القديمة',cat:'علوم',img:img('Ancient Egyptian medical papyrus.jpg'),text:`ترك المصريون القدماء نصوصًا طبية تصف ملاحظات عن جسم الإنسان وبعض طرق العلاج. وتكشف هذه النصوص عن اهتمام مبكر بالملاحظة والتدوين، وهي مصادر مهمة لدراسة تاريخ الطب والعلوم.`},
+{title:'صناعة الأدوات والفنون',cat:'حرف',img:img('Ancient Egyptian crafts artisans tomb painting.jpg'),text:`استخدم الإنسان الحجر والخشب والمعادن والطين لصناعة أدواته. ومع تطور المهارات ظهرت حرف متنوعة مثل النحت وصناعة الحلي والنسيج والفخار. وتُظهر آثار مصر القديمة دقة الحرفيين وتنوع أعمالهم.`}
 ];
-
-const achievements = [
-{
-id:"education",category:"التعليم",
-title:"التعليم وبناء المستقبل",
-image:img("Egyptian school classroom.jpg"),
-intro:"التعليم أساس تقدم المجتمعات، ومن خلاله يكتسب الطلاب المعرفة والمهارات.",
-body:[
-["التعلم الرقمي","تساعد المنصات التعليمية والمحتوى الرقمي على الوصول إلى مصادر تعلم متنوعة."],
-["المعرفة للجميع","من المهم إتاحة فرص التعلم للطلاب في المدن والقرى ومراعاة احتياجات أصحاب الإعاقة."],
-["دور الطالب","الطالب يستطيع أن يبحث ويجرب ويبتكر ويشارك في حل المشكلات."]
-]
-},
-{
-id:"health",category:"الصحة",
-title:"تطوير الخدمات الصحية",
-image:img("Hospital building Egypt.jpg"),
-intro:"الصحة الجيدة تساعد الإنسان على التعلم والعمل والحياة بصورة أفضل.",
-body:[
-["الخدمات الصحية","تطوير المستشفيات والوحدات الصحية وتحسين إتاحة الرعاية الطبية."],
-["التوعية والوقاية","النظافة والتغذية السليمة والمتابعة الطبية والتطعيمات من وسائل حماية المجتمع."],
-["التأمين الصحي الشامل","يهدف إلى توسيع نطاق التغطية الصحية وتقديم الخدمات وفق مراحل التطبيق."]
-]
-},
-{
-id:"energy",category:"الطاقة",
-title:"الطاقة الشمسية ومجمع بنبان",
-image:img("Benban Solar Park Egypt.jpg"),
-intro:"تتمتع مصر بموارد شمسية كبيرة، ويمكن للطاقة الشمسية أن تسهم في تنويع مصادر الكهرباء.",
-body:[
-["مجمع بنبان","يقع مجمع بنبان للطاقة الشمسية في محافظة أسوان."],
-["لماذا الطاقة المتجددة؟","تساعد مصادر الطاقة المتجددة على تنويع مزيج الطاقة وتقليل الاعتماد على الوقود التقليدي."],
-["دورنا","ترشيد استهلاك الكهرباء والمحافظة على الموارد سلوك يومي مهم."]
-]
-},
-{
-id:"transport",category:"النقل",
-title:"شبكات النقل الحديثة",
-image:img("Cairo Metro train.jpg"),
-intro:"تساعد شبكات النقل على ربط المدن والمناطق وتسهيل انتقال المواطنين والبضائع.",
-body:[
-["وسائل متنوعة","تشمل منظومة النقل المترو والقطارات والطرق والموانئ ووسائل النقل الجماعي."],
-["أهمية التخطيط","يحتاج تطوير النقل إلى دراسة احتياجات السكان والسلامة والآثار البيئية."],
-["المستقبل","يساعد النقل المنظم على تحسين الوصول إلى المدارس والجامعات والعمل."]
-]
-},
-{
-id:"agriculture",category:"الزراعة والمياه",
-title:"الزراعة والأمن الغذائي",
-image:img("Nile Delta Egypt farms.jpg"),
-intro:"الأرض والمياه من أهم موارد مصر، وحمايتهما ضرورية للأجيال الحالية والقادمة.",
-body:[
-["مشروعات زراعية","تعمل مشروعات استصلاح الأراضي وتطوير نظم الري على دعم الإنتاج الزراعي."],
-["المياه مسؤولية","ترشيد المياه وصيانة شبكات الري واستخدام أساليب حديثة يساعد على تقليل الفاقد."],
-["الأمن الغذائي","يعني توفير غذاء آمن ومناسب وتقليل الهدر."]
-]
-},
-{
-id:"suez",category:"المشروعات الوطنية",
-title:"قناة السويس... طريق العالم",
-image:img("Suez Canal satellite.jpg"),
-intro:"قناة السويس ممر مائي مهم يربط البحر المتوسط بالبحر الأحمر.",
-body:[
-["افتتاح القناة","افتتحت قناة السويس للملاحة عام 1869."],
-["قناة السويس الجديدة","افتتحت توسعات القناة الجديدة عام 2015."],
-["أهمية الموقع","يعكس موقع مصر الجغرافي أهمية استراتيجية وتجارية كبيرة."]
-]
-},
-{
-id:"hayah",category:"تنمية المجتمع",
-title:"حياة كريمة",
-image:img("Egyptian village houses.jpg"),
-intro:"تستهدف مبادرة حياة كريمة تحسين جودة الحياة في القرى والمناطق الأكثر احتياجًا.",
-body:[
-["الخدمات الأساسية","تشمل مجالات العمل تحسين خدمات المياه والصرف الصحي والصحة والتعليم والطرق."],
-["تنمية الإنسان","لا تقتصر التنمية على المباني، بل تشمل فرص التعليم والصحة والعمل."],
-["المشاركة المجتمعية","تنجح المشروعات عندما تستجيب لاحتياجات السكان وتستمر صيانتها."]
-]
-}
+const achievements=[
+{title:'حياة كريمة: تطوير القرى',cat:'community',img:'https://www.dar.com/sites/default/files/styles/project_hero/public/2023-03/Haya%20Karima.jpg',text:`تهدف مبادرة حياة كريمة إلى تحسين جودة الحياة في القرى من خلال تطوير الخدمات الأساسية والبنية التحتية. وتشمل مجالات العمل مياه الشرب والصرف الصحي والطرق والمدارس والوحدات الصحية ومراكز الشباب والخدمات الحكومية. ووفق تقرير وزارة التخطيط المنشور في يناير 2026، شملت الأعمال المنفذة حتى نهاية يونيو 2025 تطوير خدمات ومرافق في قرى متعددة، منها فصول دراسية ووحدات صحية ومراكز شباب.`},
+{title:'المدارس والفصول التعليمية',cat:'education',img:'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1000',text:`يمثل تطوير المدارس والفصول جزءًا مهمًا من تحسين فرص التعلم. وتشمل الجهود إنشاء فصول وصيانة مدارس وتوفير بيئة تعليمية أفضل للطلاب. وأشار تقرير حكومي عن المرحلة الأولى من حياة كريمة إلى إنشاء وإحلال أكثر من 15 ألف فصل دراسي وتأهيل مدارس في القرى المستهدفة.`},
+{title:'بنك المعرفة المصري',cat:'education',img:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000',text:`بنك المعرفة المصري منصة وطنية رقمية أُطلقت عام 2016، وتوفر مصادر تعليمية وبحثية متنوعة للطلاب والمعلمين والباحثين. يتيح الوصول إلى كتب ومراجع ومحتوى علمي ومصادر باللغة العربية والإنجليزية. وتوضح اليونسكو أن البنك أصبح ركيزة مهمة في منظومة التعلم الرقمي في مصر.`},
+{title:'التابلت والتحول الرقمي في التعليم',cat:'education',img:'https://images.unsplash.com/photo-1584697964358-3e14ca57658b?w=1000',text:`يساعد استخدام الأجهزة الرقمية في تنويع مصادر التعلم والتدريب على البحث والوصول إلى المحتوى الإلكتروني. وارتبطت مشروعات التحول الرقمي في التعليم بتطوير أساليب التقييم وإتاحة مصادر تعلم رقمية. وتظل التكنولوجيا وسيلة مساعدة للمعلم والطالب وليست بديلًا عن دور المعلم.`},
+{title:'منصة حصص مصر',cat:'education',img:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000',text:`تُعد المنصات التعليمية الرقمية من وسائل دعم التعلم ومراجعة الدروس والتدريب. وتساعد الموارد الرقمية الطالب على الوصول إلى الشرح والمحتوى التعليمي في أوقات مختلفة، إلى جانب الكتاب المدرسي ودور المعلم داخل الفصل.`},
+{title:'المعامل والأنشطة المدرسية',cat:'education',img:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1000',text:`تساعد المعامل والأنشطة العملية الطلاب على التعلم بالملاحظة والتجربة المنظمة تحت إشراف المعلمين. كما تسهم المكتبات والأنشطة الفنية والرياضية في بناء مهارات البحث والتعاون والإبداع.`},
+{title:'بنبان للطاقة الشمسية',cat:'energy',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Benban_Solar_Park.jpg',text:`يقع مجمع بنبان للطاقة الشمسية في محافظة أسوان، ويضم محطات لتوليد الكهرباء من الطاقة الشمسية. ويُعد من المشروعات الكبرى للطاقة المتجددة في المنطقة، ويسهم في تنويع مصادر الطاقة ودعم التوجه نحو الطاقة النظيفة.`},
+{title:'المتحف المصري الكبير',cat:'culture',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Egyptian_Museum.jpg',text:`المتحف المصري الكبير مشروع ثقافي وحضاري ضخم يعرض جانبًا مهمًا من التراث المصري. ويتميز أيضًا باهتمامه بالاستدامة وكفاءة استخدام الطاقة والمياه، وفق المعلومات المنشورة على موقع المتحف ووزارة السياحة والآثار.`},
+{title:'العاصمة الإدارية والمدن الذكية',cat:'cities',img:'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1000',text:`تتضمن مشروعات المدن الجديدة تطوير مناطق عمرانية وخدمات ومرافق وشبكات نقل واتصالات. وتقدم العاصمة الإدارية نموذجًا لمشروعات التخطيط العمراني والخدمات الرقمية والبنية الأساسية الحديثة.`},
+{title:'تطوير الطرق والنقل',cat:'cities',img:'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1000',text:`تسهم شبكات الطرق ووسائل النقل في ربط المدن والمناطق وتسهيل حركة المواطنين والبضائع. وتشمل مشروعات النقل تطوير الطرق والسكك الحديدية ومترو الأنفاق والقطار الكهربائي وفق خطط ومراحل تنفيذ متعددة.`},
+{title:'تطوير الخدمات الصحية',cat:'health',img:'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1000',text:`تشمل جهود تطوير الصحة رفع كفاءة الوحدات الصحية والمستشفيات وتوسيع الخدمات الطبية. وتُعد مبادرات الرعاية الصحية والتأمين الصحي الشامل من الملفات المهمة لتحسين الوصول إلى الخدمات الصحية.`},
+{title:'قناة السويس',cat:'cities',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Suez_Canal_satellite.jpg',text:`قناة السويس ممر مائي عالمي يربط البحر المتوسط بالبحر الأحمر، ويختصر طريق التجارة البحرية بين مناطق واسعة من العالم. وتُعد من أهم الممرات الملاحية في حركة التجارة الدولية.`},
+{title:'حياة كريمة ومراكز الشباب',cat:'community',img:'https://images.unsplash.com/photo-1529390079861-591de354faf5?w=1000',text:`تتضمن مشروعات التنمية المحلية تطوير مراكز الشباب والمساحات المجتمعية والخدمات العامة، بما يساعد على توفير أماكن للأنشطة الرياضية والثقافية والاجتماعية.`}
 ];
-
-const behira = [
-{
-id:"rashid",category:"مدينة تاريخية",
-title:"رشيد... مدينة الحجر والذاكرة",
-image:img("Rosetta Egypt old houses.jpg"),
-intro:"رشيد مدينة مصرية عريقة تقع بمحافظة البحيرة بالقرب من مصب فرع رشيد لنهر النيل.",
-body:[
-["مدينة لها طابعها","تشتهر رشيد ببيوتها التاريخية ذات الطابع المعماري المميز."],
-["حجر رشيد","ارتبط اسم المدينة بالحجر الذي عثر عليه بالقرب منها سنة 1799."],
-["تراث يستحق الحماية","الحفاظ على البيوت التاريخية والآثار والشوارع القديمة يحمي ذاكرة المدينة."]
-]
-},
-{
-id:"beheira-nature",category:"الطبيعة",
-title:"البحيرة... أرض النيل والبحر",
-image:img("Nile Delta Egypt farms.jpg"),
-intro:"تتميز محافظة البحيرة بموقعها في غرب دلتا النيل، وتضم مناطق زراعية وساحلية ومراكز وقرى متعددة.",
-body:[
-["الموقع والطبيعة","تقع البحيرة في شمال مصر، وتجاور مناطق من الدلتا والساحل."],
-["الزراعة","تعد الزراعة من الأنشطة المهمة بالمحافظة."],
-["مسؤولية السكان","الحفاظ على النيل والترع والأراضي الزراعية وتقليل المخلفات يحمي البيئة المحلية."]
-]
-},
-{
-id:"wadi",category:"التراث",
-title:"وادي النطرون... تاريخ وروحانية",
-image:img("Wadi El Natrun monastery.jpg"),
-intro:"يضم وادي النطرون عددًا من الأديرة التاريخية التي تمثل جانبًا مهمًا من التراث الديني والمعماري في مصر.",
-body:[
-["مكان تاريخي","ارتبط وادي النطرون بتاريخ الرهبنة المسيحية."],
-["التراث المعماري","تحتوي الأديرة على مبانٍ وكنائس ومجموعات فنية وتاريخية."],
-["التنوع الثقافي","يمثل التراث المصري تنوعًا من الحضارات والثقافات والتقاليد."]
-]
-}
+const beheira=[
+{title:'رشيد وحجر رشيد',img:img('Rosetta Stone.JPG'),text:`ارتبط اسم مدينة رشيد بحجر رشيد الذي عُثر عليه بالقرب منها عام 1799. وتتميز المدينة بتراث معماري وتاريخي مهم، وتضم منازل أثرية ومساجد ومواقع تعكس تاريخها التجاري والحضاري.`},
+{title:'منازل رشيد الأثرية',img:img('Rashid Rosetta Egypt old houses.jpg'),text:`تتميز رشيد بمنازل تاريخية ذات طابع معماري مميز، استخدمت فيها مواد محلية وتفاصيل زخرفية جميلة. وتمثل هذه المباني جزءًا من ذاكرة المدينة وتراثها.`},
+{title:'وادي النطرون',img:img('Wadi El Natrun Egypt monastery.jpg'),text:`يشتهر وادي النطرون بمواقعه الطبيعية والتاريخية وبالأديرة القديمة التي تمثل جزءًا من التراث الديني والمعماري المصري. كما ارتبطت المنطقة ببحيرات ملحية وبيئة طبيعية مميزة.`},
+{title:'دلتا النيل والزراعة',img:img('Nile Delta farmland Egypt.jpg'),text:`تقع أجزاء واسعة من محافظة البحيرة في دلتا النيل، وهي منطقة ارتبطت بالزراعة والقرى والترع والأراضي الخصبة. وتُعد الزراعة من الأنشطة المهمة في المحافظة.`},
+{title:'طبيعة البحيرة',img:img('Lake Burullus Egypt.jpg'),text:`تضم المنطقة بيئات طبيعية متنوعة، منها الأراضي الزراعية والمسطحات المائية والمناطق الساحلية. وتحتاج هذه البيئات إلى الحفاظ على المياه والتنوع الحيوي والحد من التلوث.`}
 ];
-
-const digital = [
-{
-id:"phishing",category:"الروابط المزيفة",
-title:"قبل ما تضغط... افحص الرابط",
-image:img("Phishing email example.png"),
-intro:"قد تصلك رسالة تطلب منك الضغط على رابط للحصول على جائزة أو تحديث حسابك.",
-body:[
-["علامات الخطر","رسالة مستعجلة أو رابط غريب أو طلب كلمة المرور أو رمز التحقق."],
-["ماذا تفعل؟","لا تضغط على الرابط. افتح التطبيق أو الموقع الرسمي بنفسك."],
-["تذكر","لا توجد جائزة تستحق المخاطرة ببياناتك الشخصية."]
-]
-},
-{
-id:"passwords",category:"حماية الحسابات",
-title:"كلمة المرور سرّك",
-image:img("Password security keyboard.jpg"),
-intro:"كلمة المرور أحد مفاتيح حماية حساباتك، ويجب ألا تشاركها مع الآخرين.",
-body:[
-["كلمة مرور قوية","استخدم كلمة مرور طويلة يصعب تخمينها، ولا تستخدم نفس الكلمة في كل حساباتك."],
-["رمز التحقق","رمز التحقق خاص بك. لا تشاركه مع أي شخص."],
-["إذا شككت في خطر","اطلب المساعدة من شخص بالغ تثق به."]
-]
-},
-{
-id:"cyberbullying",category:"التنمر الإلكتروني",
-title:"الكلمة الطيبة تحمي",
-image:img("Students using computers school.jpg"),
-intro:"التنمر الإلكتروني سلوك مؤذٍ قد يحدث عبر الرسائل أو الألعاب أو منصات التواصل.",
-body:[
-["احترام الآخرين","لا تنشر صورًا أو تعليقات تسخر من شخص."],
-["إذا تعرضت للإساءة","استخدم أدوات الحظر والإبلاغ واطلب مساعدة شخص بالغ تثق به."],
-["كن جزءًا من الحل","شجع الاحترام ولا تعد نشر الإساءات."]
-]
-},
-{
-id:"privacy",category:"الخصوصية",
-title:"بياناتك ليست للنشر",
-image:img("Cyber security lock.jpg"),
-intro:"قد تكشف الصور والمنشورات تفاصيل أكثر مما تتوقع عن حياتك ومكانك.",
-body:[
-["فكر قبل النشر","لا تنشر عنوان المنزل أو أرقام الهاتف أو صور المستندات."],
-["إعدادات الخصوصية","راجع من يستطيع رؤية منشوراتك."],
-["استأذن أولًا","لا تنشر صورة تخص شخصًا آخر دون موافقته."]
-]
-},
-{
-id:"rumors",category:"الشائعات",
-title:"تحقق قبل أن تشارك",
-image:img("News newspaper.jpg"),
-intro:"قد تنتشر معلومات غير صحيحة بسرعة على الإنترنت، لذلك يحتاج المستخدم إلى التفكير والتحقق.",
-body:[
-["اسأل عن المصدر","من نشر الخبر؟ هل توجد جهة موثوقة تؤكده؟"],
-["قارن المعلومات","ابحث عن الخبر في أكثر من مصدر موثوق."],
-["مسؤولية المشاركة","إذا لم تستطع التأكد من المعلومة، فلا تنشرها."]
-]
-}
+const digital=[
+{title:'التنمر الإلكتروني',img:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900',text:`التنمر الإلكتروني هو استخدام الرسائل أو الصور أو المنشورات لإيذاء شخص أو السخرية منه. لا تدخل في مشاجرة رقمية، واحتفظ بما يثبت الإساءة، واستخدم أدوات الحظر والإبلاغ، واطلب مساعدة شخص بالغ تثق به.`},
+{title:'الروابط المزيفة',img:'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=900',text:`قد تصلك رسالة تخبرك أنك ربحت جائزة أو تطلب منك تسجيل الدخول بسرعة. لا تضغط على رابط مجهول، ولا تدخل بياناتك في صفحة غير موثوقة. تحقق من الموقع الرسمي واسأل شخصًا بالغًا عند الشك.`},
+{title:'حماية كلمة المرور',img:'https://images.unsplash.com/photo-1614064641938-3bbee52942c8?w=900',text:`استخدم كلمة مرور قوية ومختلفة للحسابات المهمة، ولا تشاركها مع الأصدقاء أو أي شخص عبر الرسائل. فعّل التحقق بخطوتين عندما يكون متاحًا.`},
+{title:'الشائعات والأخبار الكاذبة',img:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900',text:`قبل نشر خبر، تحقق من مصدره وتاريخه، وابحث عن تأكيد من مصادر موثوقة. لا تساهم في نشر صور أو أخبار مجهولة قد تضر الآخرين.`},
+{title:'الخصوصية الرقمية',img:'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900',text:`لا تنشر عنوانك أو رقم هاتفك أو تفاصيل تحركاتك ومعلوماتك الخاصة. راجع إعدادات الخصوصية، وفكر قبل نشر الصور أو البيانات.`},
+{title:'تنظيم وقت الإنترنت',img:'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=900',text:`اجعل للتعلم والراحة والنوم والأنشطة وقتًا متوازنًا. خذ فترات راحة من الشاشة، ولا تجعل الألعاب أو التصفح يعطلان واجباتك أو علاقاتك.`}
 ];
-
-function allStories(){
- return [...journey,...stories,...achievements,...behira,...digital];
-}
-
-function toggleMenu(){
- document.getElementById("nav").classList.toggle("open");
-}
-
-function showPage(id,button){
- stopReading();
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const target=document.getElementById(id);
- if(target)target.classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- document.getElementById("nav").classList.remove("open");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-let previousPage="home";
-let currentStory=null;
-
-function cardHTML(s){
- return `<article class="card">
- <img src="${s.image}" alt="${s.title}" loading="lazy"
- onerror="this.onerror=null;this.src='https://placehold.co/800x500/e9dcc4/614729?text=Hakaya';">
- <div class="card-body">
- <span class="tag">${s.category}</span>
- <h3>${s.title}</h3>
- <p>${s.intro}</p>
- <button class="btn" onclick="openStory('${s.id}')">اقرأ الحكاية ←</button>
- </div></article>`;
-}
-
-function renderCards(){
- document.getElementById("journeyCards").innerHTML=journey.map(cardHTML).join("");
- document.getElementById("historyCards").innerHTML=stories.map(cardHTML).join("");
- document.getElementById("achievementCards").innerHTML=achievements.map(cardHTML).join("");
- document.getElementById("beheiraCards").innerHTML=behira.map(cardHTML).join("");
- document.getElementById("digitalCards").innerHTML=digital.map(cardHTML).join("");
- document.getElementById("homeCards").innerHTML=[
- journey[0],journey[1],stories[1],stories[0],achievements[2],behira[0]
- ].map(cardHTML).join("");
-}
-
-function openStory(id){
- const s=allStories().find(x=>x.id===id);
- if(!s)return;
- previousPage=document.querySelector(".page.active")?.id||"home";
- currentStory=s;
- let html=`
- <span class="tag">${s.category}</span>
- <h1>${s.title}</h1>
- <p>${s.intro}</p>
- <div class="tools">
- <button onclick="readStory()">🔊 اقرأ الحكاية</button>
- <button onclick="pauseReading()">⏸ إيقاف مؤقت</button>
- <button onclick="resumeReading()">▶ متابعة القراءة</button>
- <button onclick="stopReading()">⏹ إيقاف</button>
- </div>
- <div class="progress" id="readStatus">اضغط على اقرأ الحكاية للاستماع إلى النص.</div>
- <figure>
- <img src="${s.image}" alt="${s.title}" onclick="openImage(this.src)"
- onerror="this.onerror=null;this.src='https://placehold.co/900x500/e9dcc4/614729?text=Hakaya';">
- <figcaption>${s.caption||s.title}</figcaption>
- </figure>
- <div id="storyText">`;
- s.body.forEach((part,i)=>{
-  html+=`<h2>${part[0]}</h2><p>${part[1]}</p>`;
-  if(s.extraImages&&s.extraImages[i]){
-   html+=`<figure><img loading="lazy" src="${img(s.extraImages[i][0])}" alt="${s.extraImages[i][1]}" onclick="openImage(this.src)"><figcaption>${s.extraImages[i][1]}</figcaption></figure>`;
-  }
- });
- html+=`</div>
- <div class="notice">رسالة حكاية: المعرفة مسؤولية، والحفاظ على التراث واجب على كل فرد.</div>
- <div class="tools"><button onclick="readStory()">🔊 استمع مرة أخرى</button><button onclick="stopReading()">إيقاف القراءة</button></div>`;
- document.getElementById("articleContent").innerHTML=html;
- showPage("story");
-}
-
-let speech=null;
-function readStory(){
- if(!currentStory)return;
- if(!("speechSynthesis" in window)){
-  document.getElementById("readStatus").textContent="متصفحك لا يدعم القراءة الصوتية.";
-  return;
- }
- stopReading();
- const textToRead=currentStory.title+". "+currentStory.intro+". "+
- currentStory.body.map(x=>x[0]+". "+x[1]).join(". ");
- speech=new SpeechSynthesisUtterance(textToRead);
- speech.lang="ar-EG";
- speech.rate=.9;
- speech.onstart=()=>{
-  const e=document.getElementById("readStatus");
-  if(e)e.textContent="🔊 القراءة تعمل الآن...";
- };
- speech.onend=()=>{
-  const e=document.getElementById("readStatus");
-  if(e)e.textContent="انتهت القراءة. يمكنك الاستماع مرة أخرى.";
- };
- speech.onerror=()=>{
-  const e=document.getElementById("readStatus");
-  if(e)e.textContent="تعذرت القراءة. جربي متصفح Chrome.";
- };
- speechSynthesis.speak(speech);
-}
-function pauseReading(){
- if("speechSynthesis" in window)speechSynthesis.pause();
-}
-function resumeReading(){
- if("speechSynthesis" in window)speechSynthesis.resume();
-}
-function stopReading(){
- if("speechSynthesis" in window)speechSynthesis.cancel();
-}
-
-function openImage(src){
- document.getElementById("largeImage").src=src;
- document.getElementById("lightbox").style.display="flex";
-}
-function closeImage(){
- document.getElementById("lightbox").style.display="none";
- document.getElementById("largeImage").src="";
-}
-
-const galleryImages=[
- ["The_Great_Pyramid_of_Giza.jpg","أهرامات الجيزة"],
- ["The_Great_Sphinx_of_Giza.jpg","أبو الهول"],
- ["Totentempel_Hatschepsut_Pfeilergang_Punt_012.jpg","نقوش رحلة بلاد بونت"],
- ["Rosetta_Stone_at_the_British_Museum.jpg","حجر رشيد"],
- ["Karnak_Temple_Complex.jpg","معبد الكرنك"],
- ["Abu_Simbel_Temples.jpg","أبو سمبل"],
- ["Grand_Egyptian_Museum.jpg","المتحف المصري الكبير"],
- ["Egyptian_Museum_Cairo.jpg","المتحف المصري بالقاهرة"],
- ["Karnak_Temple_Hypostyle_Hall.jpg","قاعة الأعمدة"],
- ["Egypt.Papyrus.01.jpg","بردية مصرية"],
- ["Dendera_zodiac.jpg","مناظر فلكية"],
- ["Edwin_Smith_Papyrus.jpg","بردية طبية"]
+const films=[
+{title:'مصر... حكاية حضارة',desc:'رحلة للتعرف على تاريخ مصر وآثارها.',url:'https://raw.githubusercontent.com/Basira-Education11/Hekaya-Egypt/main/untitled-file.mp4'},
+{title:'مصر تتعلم بالمستقبل',desc:'التعليم والمعرفة والتكنولوجيا.',url:'https://raw.githubusercontent.com/Basira-Education11/Hekaya-Egypt/52900f08874697a32340a405f9f4e124e30ed352/egypt-education.mp4'},
+{title:'قبل ما تضغط... فكّر!',desc:'رسالة توعوية عن الاستخدام الآمن للإنترنت.',url:'https://raw.githubusercontent.com/Basira-Education11/Hekaya-Egypt/4d9bdfb1b7185b364b97340361787b364a12d396/video.mp4'}
 ];
-
+const galleryItems=[
+...stories.map(x=>({...x,kind:'ancient'})),
+...achievements.map(x=>({...x,kind:'modern'})),
+{title:'الفخار والحرف',img:img('Ancient Egyptian pottery.jpg'),kind:'craft',text:'الفخار والحرف في مصر القديمة.'},
+{title:'النقوش المصرية',img:img('Egyptian hieroglyphs.jpg'),kind:'craft',text:'نقوش وكتابات مصرية قديمة.'},
+{title:'طبيعة النيل',img:img('Nile River Egypt.jpg'),kind:'nature',text:'نهر النيل شريان الحياة.'},
+...beheira.map(x=>({...x,kind:'nature'}))
+];
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function imgError(el){el.style.display='none';let d=document.createElement('div');d.className='image-fallback';d.textContent='صورة توضيحية غير متاحة حاليًا';el.parentNode.insertBefore(d,el);}
+function cardHTML(x,fn='openStory'){
+return `<article class="card"><img loading="lazy" src="${escapeHTML(x.img)}" alt="${escapeHTML(x.title)}" onclick="zoom(this)" onerror="imgError(this)"><div class="card-body"><span class="tag">${escapeHTML(x.cat||'من حكاية مصر')}</span><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text).slice(0,125)}...</p><button class="story-btn" onclick="${fn}('${escapeHTML(x.title).replace(/'/g,"\\'")}')">اقرأ الحكاية</button></div></article>`;
+}
+function fillGrid(id,data){document.getElementById(id).innerHTML=data.map(x=>cardHTML(x)).join('');}
+fillGrid('historyGrid',stories);
+fillGrid('beginGrid',beginnings);
+fillGrid('beheiraGrid',beheira);
+fillGrid('digitalGrid',digital);
+function renderAchievements(){
+let q=(document.getElementById('achievementSearch')?.value||'').trim().toLowerCase();
+let filtered=achievements.filter(x=>(achievementFilter==='all'||x.cat===achievementFilter)&&(!q||(x.title+x.text).toLowerCase().includes(q)));
+document.getElementById('achievementGrid').innerHTML=filtered.map(x=>cardHTML(x)).join('');
+}
+let achievementFilter='all';
+function filterAchievements(cat,btn){achievementFilter=cat;document.querySelectorAll('#achievementFilters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderAchievements();}
+renderAchievements();
+document.getElementById('filmsGrid').innerHTML=films.map((f,i)=>`<article class="card"><div class="card-body"><span class="tag">فيلم ${i+1}</span><h3>${escapeHTML(f.title)}</h3><p>${escapeHTML(f.desc)}</p><video controls preload="none" style="width:100%;border-radius:10px;background:#21180f"><source src="${f.url}" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video></div></article>`).join('');
+let galleryFilter='all';
 function renderGallery(){
- document.getElementById("galleryGrid").innerHTML=galleryImages.map(x=>
- `<figure>
- <img loading="lazy" src="${img(x[0])}" alt="${x[1]}"
- onclick="openImage(this.src)"
- onerror="this.parentElement.style.display='none'">
- <figcaption>${x[1]}</figcaption>
- </figure>`
- ).join("");
+let list=galleryItems.filter(x=>galleryFilter==='all'||x.kind===galleryFilter);
+document.getElementById('galleryGrid').innerHTML=list.map(x=>`<article class="card"><img loading="lazy" src="${escapeHTML(x.img)}" alt="${escapeHTML(x.title)}" onclick="zoom(this)" onerror="imgError(this)"><div class="card-body"><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text||'')}</p></div></article>`).join('');
 }
+function filterGallery(cat,btn){galleryFilter=cat;document.querySelectorAll('#galleryFilters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderGallery();}
+renderGallery();
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+let page=document.getElementById(id);if(page)page.classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+document.getElementById('nav').classList.remove('open');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMenu(){document.getElementById('nav').classList.toggle('open');}
+function openStory(title){
+let x=[...stories,...beginnings,...achievements,...beheira,...digital].find(a=>a.title===title);
+if(!x)return;
+document.getElementById('storyContent').innerHTML=`<span class="tag">${escapeHTML(x.cat||'حكاية مصر')}</span><h2>${escapeHTML(x.title)}</h2><img src="${escapeHTML(x.img)}" alt="${escapeHTML(x.title)}" onclick="zoom(this)" onerror="imgError(this)"><p>${escapeHTML(x.text)}</p><div class="note">المعرفة مسؤولية؛ حافظ على التراث وانقل المعلومة الصحيحة.</div>`;
+showPage('story');
+}
+function zoom(el){if(!el.src)return;document.getElementById('lightboxImage').src=el.src;document.getElementById('lightbox').classList.add('open');}
+function closeZoom(){document.getElementById('lightbox').classList.remove('open');}
+function speakStory(){let text=document.getElementById('storyContent').innerText;if(!('speechSynthesis'in window)){alert('ميزة القراءة الصوتية غير متاحة في هذا المتصفح');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';u.rate=.9;speechSynthesis.speak(u);}
+function stopSpeech(){if('speechSynthesis'in window)speechSynthesis.cancel();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeZoom();});
 
 const questions=[
- {q:"ما إحدى فوائد النار للإنسان القديم؟",a:["الطهي والتدفئة","الإنترنت","الطباعة"],c:0},
- {q:"هل نعرف شخصًا بعينه اكتشف النار؟",a:["نعم","لا","كان ملكًا مصريًا"],c:1},
- {q:"ما الذي ساعد الإنسان على الاستقرار في القرى؟",a:["الزراعة","الطيران","الإنترنت"],c:0},
- {q:"ما نظام الكتابة الشهير في مصر القديمة؟",a:["الهيروغليفية","اللاتينية","الحديثة"],c:0},
- {q:"ما المادة الأساسية لصناعة الفخار؟",a:["الزجاج","الطين","الحديد"],c:1},
- {q:"في أي محافظة تقع أهرامات الجيزة؟",a:["الجيزة","البحيرة","أسوان"],c:0},
- {q:"من الملكة التي ارتبطت برحلة بلاد بونت؟",a:["نفرتيتي","حتشبسوت","كليوباترا"],c:1},
- {q:"ما أهمية حجر رشيد؟",a:["بناء الأهرامات","فهم الهيروغليفية","اختراع الورق"],c:1},
- {q:"في أي عام افتتحت قناة السويس؟",a:["1869","1952","2015"],c:0},
- {q:"أين يقع مجمع بنبان للطاقة الشمسية؟",a:["الإسكندرية","أسوان","رشيد"],c:1},
- {q:"ماذا تفعل إذا وصلتك رسالة تطلب رمز التحقق؟",a:["أرسله فورًا","أنشره","لا أشاركه وأتحقق"],c:2},
- {q:"كيف تتعامل مع خبر غير مؤكد؟",a:["أشاركه بسرعة","أتحقق من مصدر موثوق","أضيف إليه معلومات"],c:1},
- {q:"ما السلوك الصحيح عند زيارة موقع أثري؟",a:["الكتابة على الجدران","لمس النقوش","الحفاظ على المكان"],c:2}
+{q:'أين تقع أهرامات الجيزة؟',a:['الإسكندرية','الجيزة','أسوان'],c:1},
+{q:'ما اسم الملكة التي ارتبط عصرها برحلة بلاد بونت؟',a:['حتشبسوت','نفرتيتي','كليوباترا'],c:0},
+{q:'في أي مدينة عُثر على حجر رشيد بالقرب منها؟',a:['رشيد','الأقصر','أسوان'],c:0},
+{q:'ما المبادرة التي تهدف إلى تطوير القرى المصرية؟',a:['حياة كريمة','بنك المعرفة','قناة السويس'],c:0},
+{q:'أين يقع مجمع بنبان للطاقة الشمسية؟',a:['البحيرة','أسوان','مطروح'],c:1},
+{q:'متى أُطلق بنك المعرفة المصري؟',a:['2010','2016','2022'],c:1},
+{q:'ما فائدة الكتابة في الحضارات القديمة؟',a:['حفظ المعرفة','إيقاف التجارة','منع الزراعة'],c:0},
+{q:'ما التصرف الصحيح عند وصول رابط مجهول؟',a:['فتحه فورًا','إدخال كلمة المرور','عدم فتحه والتحقق منه'],c:2},
+{q:'ما اسم الممر المائي الذي يربط البحر المتوسط بالبحر الأحمر؟',a:['قناة السويس','نهر النيل','بحيرة ناصر'],c:0},
+{q:'ما الحرفة التي تستخدم الطين لصناعة الأواني؟',a:['النسيج','الفخار','النجارة'],c:1}
 ];
-
-let qi=0,score=0;
-
-function renderQuestion(){
- const box=document.getElementById("quizContent");
- if(qi>=questions.length){
-  box.innerHTML=`<h2>انتهت المسابقة! 🎉</h2>
-  <p>درجتك: ${score} من ${questions.length}</p>
-  <p>${score>=10?"ممتاز! أنت تعرف الكثير عن مصر.":"أحسنت المحاولة! اقرأ الحكايات وجرب مرة أخرى."}</p>
-  <button class="btn" onclick="qi=0;score=0;renderQuestion()">إعادة المسابقة</button>`;
-  return;
- }
- const q=questions[qi];
- box.innerHTML=`<p class="progress">السؤال ${qi+1} من ${questions.length} | الدرجة ${score}</p>
- <h3>${q.q}</h3>
- ${q.a.map((a,i)=>`<button class="answer" onclick="answerQuestion(${i})">${a}</button>`).join("")}
- <div id="feedback"></div>`;
+let qi=0,score=0,answered=false;
+function startQuiz(){qi=0;score=0;loadQuiz();}
+function loadQuiz(){
+answered=false;
+let q=questions[qi];
+document.getElementById('quizProgress').textContent=`السؤال ${qi+1} من ${questions.length} | الدرجة ${score}`;
+document.getElementById('question').textContent=q.q;
+document.getElementById('feedback').textContent='';
+document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="chooseAnswer(${i},this)">${escapeHTML(a)}</button>`).join('');
+document.getElementById('nextQuestion').textContent='السؤال التالي';
 }
-
-function answerQuestion(n){
- const q=questions[qi];
- const buttons=document.querySelectorAll(".answer");
- buttons.forEach((b,i)=>{
-  b.disabled=true;
-  if(i===q.c)b.classList.add("correct");
-  else if(i===n)b.classList.add("wrong");
- });
- if(n===q.c)score++;
- document.getElementById("feedback").innerHTML=
- `<p>${n===q.c?"إجابة صحيحة! أحسنت.":"ليست الإجابة الصحيحة. تعلّم من المحاولة!"}</p>
- <button class="btn" onclick="qi++;renderQuestion()">السؤال التالي ←</button>`;
+function chooseAnswer(i,btn){
+if(answered)return;answered=true;
+let q=questions[qi];
+document.querySelectorAll('.answer').forEach((b,j)=>{if(j===q.c)b.classList.add('correct');});
+if(i===q.c){score++;document.getElementById('feedback').textContent='إجابة صحيحة! أحسنت 👏';}
+else{btn.classList.add('wrong');document.getElementById('feedback').textContent='حاول مرة أخرى في السؤال القادم. الإجابة الصحيحة موضحة بالأخضر.';}
 }
-
-renderCards();
-renderGallery();
-renderQuestion();
+function nextQuiz(){
+if(qi===0&&!answered&&document.getElementById('nextQuestion').textContent==='ابدأ المسابقة'){loadQuiz();return;}
+if(!answered)return;
+qi++;
+if(qi>=questions.length){
+document.getElementById('question').textContent=`انتهت المسابقة! نتيجتك ${score} من ${questions.length}`;
+document.getElementById('answers').innerHTML='';
+document.getElementById('feedback').textContent=score>=8?'ممتاز! أنت موسوعة حكاية 🇪🇬':score>=5?'أداء جميل، واصل التعلم!':'رحلة المعرفة مستمرة، جرب مرة أخرى!';
+document.getElementById('nextQuestion').textContent='إعادة المسابقة';
+document.getElementById('nextQuestion').onclick=()=>{document.getElementById('nextQuestion').onclick=nextQuiz;startQuiz();};
+return;
+}
+loadQuiz();
+}
 </script>
 </body>
 </html>
