@@ -207,6 +207,21 @@ width:45px;height:45px;
 from{opacity:0;transform:translateY(30px)}
 to{opacity:1;transform:translateY(0)}
 }
+
+.music-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;background:#242e28;border:1px solid #b58b4e55;padding:clamp(18px,4vw,36px);color:#f5eddd}
+.music-panel h3{color:var(--gold);font-size:25px}
+.music-panel p{line-height:2;color:#d8cebd}
+.music-panel select{display:block;width:100%;max-width:520px;padding:13px;border:1px solid #c8a76c;border-radius:5px;background:#fffaf1;color:#29291f;margin:16px 0}
+.music-panel audio{width:100%;max-width:520px}
+.music-art img{width:100%;height:260px;object-fit:cover}
+.music-credit,.music-credit a{font-size:12px;color:#d6bd8f}
+.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.source-list p{background:#ffffff10;padding:14px;border-right:3px solid var(--gold);line-height:2}
+.source-list a{color:#e7c98e;text-decoration:underline}
+#safetyFeedback{font-weight:800;line-height:2}
+.safety-note{color:#6b604d;font-size:13px;line-height:2}
+@media(max-width:760px){.music-panel{grid-template-columns:1fr}.source-list{grid-template-columns:1fr}.music-art img{height:210px}}
+
 @media(max-width:900px){
 .grid{grid-template-columns:repeat(2,1fr)}
 nav{display:none;position:absolute;top:65px;right:10px;left:10px;
@@ -246,6 +261,10 @@ section{padding:60px 0}
 <button onclick="go('beheira')">البحيرة</button>
 <button onclick="go('films')">الأفلام</button>
 <button onclick="go('quiz')">المسابقة</button>
+<button onclick="go('rulers')">الملوك والرؤساء</button>
+<button onclick="go('digitalSafety')">الأمان الرقمي</button>
+<button onclick="go('music')">أغاني بلادي</button>
+<button onclick="go('protect')">حماية الآثار</button>
 </nav>
 </div>
 </header>
@@ -315,7 +334,7 @@ section{padding:60px 0}
 وسجلت جدران معبدها بالدير البحري مشاهد السفن والمنتجات والأشجار
 والتبادل التجاري. وتعد النقوش مصدرًا تاريخيًا مهمًا لفهم العلاقات
 بين مصر والمناطق المجاورة.</p>
-<button class="btn" onclick="openStory('pount')">اقرأ الحكاية كاملة</button>
+<button class="btn" onclick="openStory('رحلة بلاد بونت')">اقرأ الحكاية كاملة</button>
 </div>
 </div>
 <div class="grid" id="journeyGrid" style="margin-top:30px"></div>
@@ -411,6 +430,94 @@ section{padding:60px 0}
 </div>
 </section>
 
+
+<section id="rulers" class="dark-section">
+<div class="section-top">
+<small>PEOPLE WHO SHAPED EGYPT</small>
+<h2>ملوك ورؤساء... صفحات من تاريخ مصر</h2>
+<p>نتعرف على شخصيات من عصور مختلفة، مع التمييز بين التاريخ القديم والتاريخ الحديث، وقراءة المعلومات في سياقها التاريخي.</p>
+</div>
+<div class="grid" id="rulersGrid"></div>
+</section>
+
+<section id="digitalSafety">
+<div class="section-top">
+<small>SMART & SAFE ONLINE</small>
+<h2>الأمان الرقمي... وعي يحميك</h2>
+<p>الإنترنت مساحة للتعلم والإبداع، واستخدامه بأمان يبدأ بالتفكير قبل المشاركة أو الضغط على أي رابط.</p>
+</div>
+<div class="grid" id="safetyGrid"></div>
+<div class="quiz" style="margin-top:28px">
+<h3>موقف سريع: وصلك رابط جائزة من حساب مجهول يطلب كلمة المرور. ماذا تفعل؟</h3>
+<div class="filters">
+<button onclick="safetyAnswer(0,this)">أدخل كلمة المرور بسرعة</button>
+<button onclick="safetyAnswer(1,this)">لا أفتح الرابط، وأتحقق وأخبر شخصًا بالغًا موثوقًا</button>
+<button onclick="safetyAnswer(2,this)">أرسل الرابط لأصدقائي</button>
+</div>
+<p id="safetyFeedback" aria-live="polite">اختاري التصرف الأكثر أمانًا.</p>
+</div>
+</section>
+
+<section id="music" class="dark-section">
+<div class="section-top">
+<small>EGYPTIAN SOUND & MEMORY</small>
+<h2>أغاني بلادي 🎶</h2>
+<p>مساحة للاستماع إلى نماذج موسيقية مصرية تراثية متاحة بترخيص يسمح بإعادة الاستخدام. قد يمنع المتصفح التشغيل التلقائي؛ استخدمي زر التشغيل إذا لم يبدأ الصوت.</p>
+</div>
+<div class="music-panel">
+<div>
+<h3>من ذاكرة الموسيقى المصرية</h3>
+<p id="musicHint">اختاري مقطوعة ثم اضغطي تشغيل. يمكنك إيقاف الصوت أو تغيير المقطوعة في أي وقت.</p>
+<select id="musicSelect" aria-label="اختيار المقطوعة">
+<option value="https://commons.wikimedia.org/wiki/Special:FilePath/Art-song_Maqam_Sika_(1931).ogg">مقطوعة تراثية على مقام السيكا (1931)</option>
+<option value="https://commons.wikimedia.org/wiki/Special:FilePath/Baschrav_Kuzum_Maqam_Hijaz_part_1_(1931).ogg">بشرف كوزوم – مقام الحجاز (1931)</option>
+<option value="https://commons.wikimedia.org/wiki/Special:FilePath/Eslami_Ya_Misr.oga">اسلمي يا مصر – النشيد الوطني السابق (1923–1936)</option>
+</select>
+<audio id="egyptAudio" controls preload="none" autoplay>
+<source src="https://commons.wikimedia.org/wiki/Special:FilePath/Art-song_Maqam_Sika_(1931).ogg" type="audio/ogg">
+متصفحك لا يدعم تشغيل الصوت.
+</audio>
+<p class="music-credit">المصادر والتراخيص: <a href="https://commons.wikimedia.org/wiki/File:Art-song_Maqam_Sika_(1931).ogg" target="_blank" rel="noopener">مقام السيكا – ملكية عامة</a> · <a href="https://commons.wikimedia.org/wiki/File:Baschrav_Kuzum_Maqam_Hijaz_part_1_(1931).ogg" target="_blank" rel="noopener">بشرف الحجاز – ملكية عامة</a> · <a href="https://commons.wikimedia.org/wiki/File:Eslami_Ya_Misr.oga" target="_blank" rel="noopener">اسلمي يا مصر – CC0</a>.</p>
+</div>
+<div class="music-art">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Egyptian_Musical_Artifacts.jpg" alt="آلات ومقتنيات موسيقية مصرية" loading="lazy">
+<p>الموسيقى جزء من ذاكرة المجتمع؛ من المقامات والآلات إلى الأغاني الشعبية والاحتفالات.</p>
+</div>
+</div>
+</section>
+
+<section id="protect">
+<div class="section-top">
+<small>PROTECT OUR HERITAGE</small>
+<h2>كيف نحافظ على آثارنا؟</h2>
+<p>الأثر ليس حجرًا قديمًا فقط؛ إنه مصدر معرفة وشاهد على حياة أناس عاشوا قبلنا.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="card-image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hieroglyphics_in_Karnak_Temples.jpg" alt="نقوش معبد الكرنك" loading="lazy"></div><div class="card-content"><h3>لا نلمس ولا نخدش</h3><p>نبتعد عن لمس النقوش والتماثيل أو الكتابة عليها، لأن الزيوت والخدوش قد تسبب تلفًا يصعب إصلاحه.</p></div></article>
+<article class="card"><div class="card-image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/An_obelisk_in_Karnak_Temples.jpg" alt="مسلة في معبد الكرنك" loading="lazy"></div><div class="card-content"><h3>نلتزم بتعليمات الزيارة</h3><p>نتبع مسارات الزيارة، ولا نتجاوز الحواجز، ولا نستخدم الفلاش إذا كانت تعليمات المكان تمنعه.</p></div></article>
+<article class="card"><div class="card-image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hall_Grand_Egyptian_museum.jpg" alt="قاعة بالمتحف المصري الكبير" loading="lazy"></div><div class="card-content"><h3>نحترم المتاحف</h3><p>لا نأكل أو نشرب قرب المعروضات، ونحافظ على الهدوء، ولا نصور الزوار دون إذنهم.</p></div></article>
+</div>
+<div class="feature" style="margin-top:35px">
+<div><h2>حماية التراث مسؤولية الجميع</h2><p>نحافظ على نظافة المواقع الأثرية، ونبلغ العاملين عند ملاحظة تلف أو سلوك يضر بالمكان، ونتعلم من المصادر الرسمية بدل نشر معلومات غير مؤكدة.</p></div>
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Entrance_Grand_Egyptian_museum.jpg" alt="مدخل المتحف المصري الكبير" loading="lazy">
+</div>
+</section>
+
+<section id="imageSources" class="dark-section">
+<div class="section-top">
+<small>IMAGE CREDITS & RESEARCH</small>
+<h2>مصادر الصور والمعلومات</h2>
+<p>نستخدم صورًا من مصادر تتيح إعادة الاستخدام مع مراعاة شروط كل ملف، ونضيف بيانات المصور والترخيص في صفحات المصدر. المعلومات التاريخية الأساسية تستند إلى مصادر متحفية ورسمية.</p>
+</div>
+<div class="source-list">
+<p><a href="https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/" target="_blank" rel="noopener">وزارة السياحة والآثار – معبد حتشبسوت</a></p>
+<p><a href="https://egymonuments.gov.eg/en/museums/egyptian-museum/" target="_blank" rel="noopener">وزارة السياحة والآثار – المتحف المصري</a></p>
+<p><a href="https://commons.wikimedia.org/wiki/Category:Egyptian_hieroglyphs_in_Egypt" target="_blank" rel="noopener">ويكيميديا كومنز – نقوش هيروغليفية في مصر</a></p>
+<p><a href="https://commons.wikimedia.org/wiki/Category:Presidents_of_Egypt" target="_blank" rel="noopener">ويكيميديا كومنز – صور رؤساء مصر</a></p>
+<p><a href="https://commons.wikimedia.org/wiki/Category:Music_of_Egypt" target="_blank" rel="noopener">ويكيميديا كومنز – موسيقى مصرية</a></p>
+</div>
+</section>
+
 </main>
 
 <footer>
@@ -484,7 +591,24 @@ const films=[
 {title:'فيلم التوعية الرقمية',desc:'فكر قبل أن تضغط، واحمِ بياناتك.',url:'https://raw.githubusercontent.com/Basira-Education11/Hekaya-Egypt/main/video.mp4'}
 ];
 
-const allStories=[...civilization,...journeys,...achievements,...heritage,...beheira];
+
+const rulers=[
+{title:'الملكة حتشبسوت',img:image('Hatshepsut temple Deir el-Bahari.jpg'),date:'الأسرة الثامنة عشرة؛ نحو 1473–1458 ق.م',text:'حكمت مصر في عصر الدولة الحديثة، وارتبط عهدها بمشروعات معمارية كبرى وبعثة بلاد بونت التي سجلت مشاهدها على جدران معبدها بالدير البحري.',where:'الدير البحري – الأقصر',impact:'تقدم نقوش معبدها سجلًا مهمًا للعمارة والطقوس والاتصال التجاري.',source:'https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/'},
+{title:'رمسيس الثاني',img:image('Statues in Karnak Temple , Luxor.JPG'),date:'الأسرة التاسعة عشرة؛ نحو 1279–1213 ق.م',text:'من أشهر ملوك الدولة الحديثة، ارتبط اسمه بمشروعات بناء واسعة ومعابد ونقوش ملكية، ومن أبرزها معبدا أبو سمبل.',where:'أبو سمبل – أسوان، ومواقع أخرى',impact:'تُعد آثاره ونقوشه مصادر مهمة لدراسة الفن والسياسة والعمارة في عصره.',source:'https://egymonuments.gov.eg/'},
+{title:'توت عنخ آمون',img:image('Tutankhamun golden mask.jpg'),date:'الأسرة الثامنة عشرة؛ نحو 1332–1323 ق.م',text:'ملك من ملوك الدولة الحديثة، اشتهرت مقبرته التي اكتُشفت عام 1922 بما احتوته من أثاث جنائزي ومقتنيات محفوظة بدرجة استثنائية.',where:'وادي الملوك – الأقصر',impact:'ساعدت مقتنيات المقبرة على توسيع معرفة العالم بالحياة الملكية والفنون الجنائزية.',source:'https://egymonuments.gov.eg/'},
+{title:'جمال عبد الناصر',img:image('Official Portrait - Gamal Abdel Nasser.jpg'),date:'رئيس مصر 1956–1970',text:'رئيس جمهورية مصر العربية في مرحلة مهمة من تاريخها الحديث، شهدت تحولات سياسية واجتماعية واقتصادية كبرى.',where:'مصر',impact:'تُدرس فترة حكمه ضمن تاريخ مصر الحديث مع عرض الأحداث ووجهات النظر التاريخية بمصادر موثوقة.',source:'https://commons.wikimedia.org/wiki/File:Official_Portrait_-_Gamal_Abdel_Nasser.jpg'},
+{title:'محمد أنور السادات',img:image('Anwar El Sadat.jpg'),date:'رئيس مصر 1970–1981',text:'تولى رئاسة الجمهورية بعد جمال عبد الناصر، وشهدت فترة حكمه حرب أكتوبر 1973 وتحولات سياسية واقتصادية واتفاقية السلام مع إسرائيل.',where:'مصر',impact:'مرحلة مؤثرة في التاريخ السياسي الحديث لمصر والمنطقة.',source:'https://commons.wikimedia.org/wiki/File:Anwar_El_Sadat.jpg'},
+{title:'عبد الفتاح السيسي',img:image('AbdelFattah Elsisi.jpg'),date:'رئيس مصر منذ 2014',text:'رئيس جمهورية مصر العربية منذ عام 2014. تُعرض المشروعات الوطنية في الموقع مع ذكر الجهة المنفذة وتاريخ البدء والافتتاح ومصدر كل معلومة، دون نسبة إشراف أو إنجاز لشخص إلا بدليل رسمي.',where:'مصر',impact:'يمكن الرجوع إلى المصادر الحكومية لكل مشروع لمعرفة نطاقه وبياناته الموثقة.',source:'https://commons.wikimedia.org/wiki/File:AbdelFattah_Elsisi.jpg'}
+];
+const safetyStories=[
+{title:'احمِ بياناتك الشخصية',img:image('Internet privacy.jpg'),text:'لا تنشر عنوان المنزل أو رقم الهاتف أو كلمات المرور أو صور المستندات. استخدم كلمة مرور قوية ومختلفة، ولا تشارك رمز التحقق مع أي شخص.',date:'خصوصيتك أولًا'},
+{title:'فكّر قبل الضغط على رابط',img:image('Phishing.jpg'),text:'قد تستخدم الرسائل المزيفة اسم جهة معروفة لتطلب بياناتك. لا تفتح الروابط المشبوهة، وادخل إلى الموقع الرسمي بنفسك، واستشر شخصًا بالغًا موثوقًا عند الشك.',date:'التصيد الإلكتروني'},
+{title:'التعامل مع التنمر الإلكتروني',img:image('Cyberbullying.jpg'),text:'لا ترد بالإساءة ولا تعِد نشر المحتوى المؤذي. احتفظ بما يلزم لإبلاغ المنصة، واحظر الحساب، وتحدث مع ولي أمر أو معلم تثق به.',date:'احترام الآخرين'},
+{title:'تحقق من الأخبار والصور',img:image('Fact checking.jpg'),text:'ابحث عن المصدر الأصلي والتاريخ، وقارن الخبر بمصدر موثوق آخر. قد تكون الصور قديمة أو خارج سياقها، فلا تنشر قبل التحقق.',date:'مواجهة الشائعات'},
+{title:'لو تعرضت لتهديد أو ابتزاز',img:image('Online safety.jpg'),text:'لا ترسل أموالًا أو معلومات أو صورًا إضافية، ولا تواجه الموقف وحدك. توقف عن التواصل، واطلب مساعدة ولي أمر أو شخص بالغ موثوق فورًا، واستخدم أدوات الإبلاغ الرسمية.',date:'اطلب المساعدة'}
+];
+
+const allStories=[...civilization,...journeys,...achievements,...heritage,...beheira,...rulers,...safetyStories];
 
 function safe(s){
 return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -506,6 +630,10 @@ render('civilGrid',civilization);
 render('journeyGrid',journeys);
 render('heritageGrid',heritage);
 render('beheiraGrid',beheira);
+
+render('rulersGrid',rulers);
+render('safetyGrid',safetyStories);
+
 
 let currentFilter='all';
 function renderAchievements(){
@@ -575,9 +703,11 @@ document.getElementById('modalContent').innerHTML=`
 <h2>${safe(x.title)}</h2>
 <img src="${safe(x.img)}" alt="${safe(x.title)}" onerror="this.style.opacity='.2'">
 <p>${safe(x.text)}</p>
-${x.who?`<p><b>صاحب الإنجاز:</b> ${safe(x.who)}</p>`:''}
-${x.impact?`<p><b>الأثر والنتائج:</b> ${safe(x.impact)}</p>`:''}
-<div style="background:#e9dfca;padding:15px;border-right:4px solid #bd914d">
+${x.who?`<p><b>الشخص أو الجهة المرتبطة:</b> ${safe(x.who)}</p>`:''}
+${x.where?`<p><b>المكان:</b> ${safe(x.where)}</p>`:''}
+${x.impact?`<p><b>الأثر والأهمية:</b> ${safe(x.impact)}</p>`:''}
+${x.source?`<p><b>مصدر للمزيد:</b> <a href="${safe(x.source)}" target="_blank" rel="noopener">افتح المصدر</a></p>`:''}
+<div style="background:#e9dfca;padding:15px;border-right:4px solid #bd914d;margin-top:18px">
 <b>رسالة حكاية:</b> معرفة تاريخنا وتراثنا هي أول خطوة لحمايته.
 </div>`;
 document.getElementById('modal').classList.add('open');
@@ -586,6 +716,35 @@ function closeStory(){document.getElementById('modal').classList.remove('open')}
 function zoom(el){
 document.getElementById('zoomImage').src=el.src;
 document.getElementById('lightbox').classList.add('open');
+}
+
+
+function safetyAnswer(choice,btn){
+const out=document.getElementById('safetyFeedback');
+if(choice===1){
+out.textContent='إجابة صحيحة. لا تشارك كلمة المرور أو رمز التحقق، واستعن بشخص بالغ موثوق عند الشك.';
+out.style.color='#2e7040';
+}else{
+out.textContent='ليس آمنًا. لا تدخل بياناتك ولا تنشر الرابط. تحقق من المصدر واطلب مساعدة شخص بالغ موثوق.';
+out.style.color='#9b3f32';
+}
+}
+const musicSelect=document.getElementById('musicSelect');
+const egyptAudio=document.getElementById('egyptAudio');
+if(musicSelect&&egyptAudio){
+musicSelect.addEventListener('change',()=>{
+egyptAudio.src=musicSelect.value;
+egyptAudio.load();
+document.getElementById('musicHint').textContent='تم اختيار المقطوعة. اضغطي تشغيل للاستماع.';
+});
+egyptAudio.addEventListener('error',()=>{
+document.getElementById('musicHint').textContent='تعذر تحميل المقطوعة الآن. افتحي رابط المصدر أو اختاري مقطوعة أخرى.';
+});
+egyptAudio.play().then(()=>{
+document.getElementById('musicHint').textContent='بدأ التشغيل. يمكنك الإيقاف أو تغيير المقطوعة من هنا.';
+}).catch(()=>{
+document.getElementById('musicHint').textContent='المتصفح منع التشغيل التلقائي. اضغطي زر التشغيل لبدء الاستماع.';
+});
 }
 
 const questions=[
