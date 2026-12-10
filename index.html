@@ -236,7 +236,7 @@ section{padding:60px 0}
 <div class="nav">
 <a class="logo" href="#home">𓂀 حكاية
 <small>متحف مصر المفتوح</small></a>
-<button class="menu" onclick="toggleMenu()">☰ القائمة</button>
+<button class="menu" id="menuToggle" type="button" aria-label="فتح قائمة التنقل" aria-controls="nav" aria-expanded="false" onclick="toggleMenu()">☰ القائمة</button>
 <nav id="nav">
 <button onclick="go('home')">الرئيسية</button>
 <button onclick="go('civilization')">الحضارة</button>
@@ -565,7 +565,7 @@ function go(id){
 document.getElementById(id).scrollIntoView({behavior:'smooth'});
 document.getElementById('nav').classList.remove('open');
 }
-function toggleMenu(){document.getElementById('nav').classList.toggle('open')}
+function toggleMenu(){const nav=document.getElementById('nav');const isOpen=nav.classList.toggle('open');document.getElementById('menuToggle').setAttribute('aria-expanded',String(isOpen));document.getElementById('menuToggle').setAttribute('aria-label',isOpen?'إغلاق قائمة التنقل':'فتح قائمة التنقل')}
 
 function openStory(title){
 let x=allStories.find(a=>a.title===title);
