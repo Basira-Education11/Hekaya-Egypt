@@ -286,6 +286,10 @@ gap:6px
 .museum-note{padding:18px;background:#eee2c9;border-right:4px solid #bd914d;line-height:2;margin-top:20px}
 @media(max-width:760px){.museum-intro{grid-template-columns:1fr}.museum-intro img{height:230px}}
 
+.pyramid-photo{display:inline-block;width:31%;vertical-align:top;margin:1%;background:#e9dfca;padding:7px}
+.pyramid-photo img{width:100%;height:160px;object-fit:cover;cursor:zoom-in}
+.pyramid-photo figcaption{font-size:12px;text-align:center;padding:7px;color:#514938}
+@media(max-width:600px){.pyramid-photo{width:100%;margin:8px 0}.pyramid-photo img{height:220px}}
 </style>
 </head>
 <body>
@@ -698,7 +702,7 @@ gap:6px
 const image=(name)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(name);
 
 const civilization=[
-{title:'الأهرامات وأسرار بنائها',img:image('Giza pyramid complex.jpg'),text:'تعد أهرامات الجيزة من أبرز الشواهد على التقدم الهندسي والتنظيمي في مصر القديمة. ارتبط بناؤها بالمؤسسة الملكية والطقوس الجنائزية، وشارك في إنشائها عمال وحرفيون ومهندسون.',date:'الدولة القديمة',who:'ملوك الأسرة الرابعة',impact:'أصبحت رمزًا عالميًا للهندسة والعمارة المصرية القديمة.'},
+{title:'الأهرامات وأسرار بنائها',img:'IMG-20261210-WA0081.jpg',photos:[{src:'IMG-20261210-WA0081.jpg',caption:'الهرم ومدخله الحجري'},{src:'IMG-20261210-WA0082.jpg',caption:'الأهرامات الثلاثة في هضبة الجيزة'},{src:'IMG-20261210-WA0083.jpg',caption:'أبو الهول والأهرامات'}],text:'تعد أهرامات الجيزة من أبرز الشواهد على التقدم الهندسي والتنظيمي في مصر القديمة. ارتبط بناؤها بالمؤسسة الملكية والطقوس الجنائزية، وشارك في إنشائها عمال وحرفيون ومهندسون. وتعرض هذه الصور مشاهد من هضبة الجيزة: الهرم ومدخله الحجري، والأهرامات الثلاثة، وأبو الهول.',date:'الدولة القديمة',who:'ملوك الأسرة الرابعة والعمال والحرفيون والمهندسون المصريون',impact:'أصبحت رمزًا عالميًا للهندسة والعمارة المصرية القديمة.'},
 {title:'أبو الهول',img:image('Great Sphinx of Giza May 2015.JPG'),text:'تمثال ضخم يجمع جسد الأسد ورأس الإنسان، ويرتبط بالرمزية الملكية والقوة والحكمة. يقع في هضبة الجيزة بالقرب من الأهرامات.',date:'الدولة القديمة',who:'يرتبط غالبًا بالملك خفرع',impact:'أحد أشهر الرموز الأثرية المصرية في العالم.'},
 {title:'معبد الكرنك',img:image('Karnak Temple Complex.jpg'),text:'مجمع معابد ضخم في الأقصر، شارك ملوك كثيرون في بنائه وتوسعته. وتضم قاعة الأعمدة الكبرى نقوشًا وأعمدة مذهلة.',date:'عصور مصرية متعددة',who:'ملوك من أسر مختلفة',impact:'مصدر مهم لفهم الدين والسياسة والفن في مصر القديمة.'},
 {title:'معبد أبو سمبل',img:image('Abu Simbel temple front.jpg'),text:'معبدان صخريان شُيدا في عهد رمسيس الثاني. ويشتهر الموقع بمشروع إنقاذه ونقله في القرن العشرين لحمايته من مياه بحيرة ناصر.',date:'عهد رمسيس الثاني',who:'الملك رمسيس الثاني',impact:'أصبح رمزًا للتعاون الدولي في حماية التراث.'},
@@ -874,6 +878,7 @@ document.getElementById('modalContent').innerHTML=`
 <small style="color:#a47c40;font-weight:900">${safe(x.date||'حكاية مصر')}</small>
 <h2>${safe(x.title)}</h2>
 <img src="${safe(x.img)}" alt="${safe(x.title)}" onerror="this.style.opacity='.2'">
+${x.photos?x.photos.map(photo=>`<figure class="pyramid-photo"><img src="${safe(photo.src)}" alt="${safe(photo.caption)}" onclick="zoom(this)"><figcaption>${safe(photo.caption)}</figcaption></figure>`).join(""):""}
 <p>${safe(x.text)}</p>
 ${x.who?`<p><b>الشخص أو الجهة المرتبطة:</b> ${safe(x.who)}</p>`:''}
 ${x.where?`<p><b>المكان:</b> ${safe(x.where)}</p>`:''}
