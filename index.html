@@ -244,6 +244,34 @@ section{padding:60px 0}
 .dark-section{padding:60px 15px}
 .feature img{height:270px}
 }
+
+/* Separate page views: every section has its own ?page= address. */
+.page-mode main>section{display:none}
+.page-mode main>section.current-page{display:block}
+.page-mode #home{display:none}
+.page-mode[data-page="home"] #home{display:flex}
+.page-mode[data-page="home"] main>section#exploreHome{display:block}
+.page-mode footer{display:block}
+.global-music{
+position:fixed;z-index:120;left:12px;bottom:12px;width:min(360px,calc(100vw - 24px));
+background:#17211bF2;color:#fff7e8;border:1px solid #d6ad68;border-radius:14px;
+padding:10px 12px;box-shadow:0 10px 35px #0005;display:grid;grid-template-columns:1fr;
+gap:6px
+}
+.global-music-title{font-weight:900;color:#e8c98f;font-size:13px}
+.global-music select{width:100%;padding:7px;border-radius:7px;border:1px solid #b99760;background:#fffaf1;color:#29291f;font:inherit;font-size:12px}
+.global-music audio{width:100%;height:34px}
+#musicHint{font-size:10px;line-height:1.6;color:#e3d6c0}
+.song-feature{margin-top:24px;padding:20px;background:#fffaf1;color:#29291f;border-right:4px solid #c39b5d;border-radius:8px}
+.song-feature h3{margin-top:0;color:#72542b}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;max-width:760px;background:#111;margin:14px 0}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.song-link{display:inline-block;color:#79572c;text-decoration:underline;font-weight:800;margin-top:6px}
+@media(max-width:760px){
+.global-music{left:8px;bottom:8px;width:min(310px,calc(100vw - 16px));padding:8px 10px}
+.page-mode main{padding-bottom:190px}
+}
+
 </style>
 </head>
 <body>
@@ -270,6 +298,20 @@ section{padding:60px 0}
 </div>
 </header>
 
+<div class="global-music" role="region" aria-label="مشغل أغاني بلادي">
+<div class="global-music-title">🎶 أغاني بلادي</div>
+<select id="musicSelect" aria-label="اختيار مقطوعة مصرية">
+<option value="https://commons.wikimedia.org/wiki/Special:FilePath/Art-song_Maqam_Sika_(1931).ogg">مقام السيكا – تسجيل تراثي (1931)</option>
+<option value="https://commons.wikimedia.org/wiki/Special:FilePath/Baschrav_Kuzum_Maqam_Hijaz_part_1_(1931).ogg">بشرف كوزوم – مقام الحجاز (1931)</option>
+<option value="https://commons.wikimedia.org/wiki/Special:FilePath/Eslami_Ya_Misr.oga">اسلمي يا مصر – النشيد الوطني السابق</option>
+</select>
+<audio id="egyptAudio" controls autoplay preload="auto" aria-label="مشغل الموسيقى المصرية">
+<source src="https://commons.wikimedia.org/wiki/Special:FilePath/Art-song_Maqam_Sika_(1931).ogg" type="audio/ogg">
+متصفحك لا يدعم تشغيل الصوت.
+</audio>
+<span id="musicHint" aria-live="polite">نحاول بدء موسيقى مصر تلقائيًا؛ إذا منع المتصفح ذلك اضغطي تشغيل.</span>
+</div>
+
 <div id="home" class="hero">
 <div class="hero-content reveal">
 <div class="eyebrow">EGYPT • HERITAGE • FUTURE</div>
@@ -289,7 +331,7 @@ section{padding:60px 0}
 
 <main>
 
-<section>
+<section id="exploreHome">
 <div class="section-top">
 <small>DISCOVER EGYPT</small>
 <h2>افتح أبواب الحكاية</h2>
@@ -469,15 +511,12 @@ section{padding:60px 0}
 <div>
 <h3>من ذاكرة الموسيقى المصرية</h3>
 <p id="musicHint">اختاري مقطوعة ثم اضغطي تشغيل. يمكنك إيقاف الصوت أو تغيير المقطوعة في أي وقت.</p>
-<select id="musicSelect" aria-label="اختيار المقطوعة">
-<option value="https://commons.wikimedia.org/wiki/Special:FilePath/Art-song_Maqam_Sika_(1931).ogg">مقطوعة تراثية على مقام السيكا (1931)</option>
-<option value="https://commons.wikimedia.org/wiki/Special:FilePath/Baschrav_Kuzum_Maqam_Hijaz_part_1_(1931).ogg">بشرف كوزوم – مقام الحجاز (1931)</option>
-<option value="https://commons.wikimedia.org/wiki/Special:FilePath/Eslami_Ya_Misr.oga">اسلمي يا مصر – النشيد الوطني السابق (1923–1936)</option>
-</select>
-<audio id="egyptAudio" controls preload="none" autoplay>
-<source src="https://commons.wikimedia.org/wiki/Special:FilePath/Art-song_Maqam_Sika_(1931).ogg" type="audio/ogg">
-متصفحك لا يدعم تشغيل الصوت.
-</audio>
+<div class="song-feature">
+<h3>أم الدنيا – محمد حماقي 🇪🇬</h3>
+<p>الأغنية التي تقول: «ده أنا مصر حبيبتي في كفة...» متاحة هنا من خلال مشغل يوتيوب الرسمي للعرض، احترامًا لحقوق التسجيلات الموسيقية.</p>
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/ERhmZyQSweE?rel=0" title="أم الدنيا – محمد حماقي، أداء منشور على قناة TeN TV" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<a class="song-link" href="https://www.youtube.com/watch?v=ERhmZyQSweE" target="_blank" rel="noopener">فتح الأغنية على يوتيوب</a>
+</div>
 <p class="music-credit">المصادر والتراخيص: <a href="https://commons.wikimedia.org/wiki/File:Art-song_Maqam_Sika_(1931).ogg" target="_blank" rel="noopener">مقام السيكا – ملكية عامة</a> · <a href="https://commons.wikimedia.org/wiki/File:Baschrav_Kuzum_Maqam_Hijaz_part_1_(1931).ogg" target="_blank" rel="noopener">بشرف الحجاز – ملكية عامة</a> · <a href="https://commons.wikimedia.org/wiki/File:Eslami_Ya_Misr.oga" target="_blank" rel="noopener">اسلمي يا مصر – CC0</a>.</p>
 </div>
 <div class="music-art">
@@ -695,9 +734,24 @@ document.getElementById('galleryGrid').innerHTML=data.map(x=>`
 galleryFilter('all',document.querySelector('#gallery .filters button'));
 
 function go(id){
-document.getElementById(id).scrollIntoView({behavior:'smooth'});
-document.getElementById('nav').classList.remove('open');
+const page=id||'home';
+window.location.href = page==='home' ? './' : '?page='+encodeURIComponent(page);
 }
+(function(){
+const allowed=['home','civilization','journeys','achievements','heritage','beheira','films','gallery','quiz','rulers','digitalSafety','music','protect','imageSources'];
+const requested=new URLSearchParams(window.location.search).get('page')||'home';
+const page=allowed.includes(requested)?requested:'home';
+document.body.classList.add('page-mode');
+document.body.dataset.page=page;
+document.querySelectorAll('main > section').forEach((section,index)=>{
+section.classList.toggle('current-page',page!=='home'&&section.id===page);
+if(page==='home'&&index===0)section.classList.add('current-page');
+});
+const hero=document.getElementById('home');
+if(hero)hero.style.display=page==='home'?'flex':'none';
+const heading=document.querySelector('#exploreHome .section-top h2');
+if(heading&&page!=='home')heading.textContent='استكشف أقسام حكاية';
+})();
 function toggleMenu(){const nav=document.getElementById('nav');const isOpen=nav.classList.toggle('open');document.getElementById('menuToggle').setAttribute('aria-expanded',String(isOpen));document.getElementById('menuToggle').setAttribute('aria-label',isOpen?'إغلاق قائمة التنقل':'فتح قائمة التنقل')}
 
 function openStory(title){
@@ -736,19 +790,21 @@ out.style.color='#9b3f32';
 }
 const musicSelect=document.getElementById('musicSelect');
 const egyptAudio=document.getElementById('egyptAudio');
+const musicHint=document.getElementById('musicHint');
 if(musicSelect&&egyptAudio){
 musicSelect.addEventListener('change',()=>{
 egyptAudio.src=musicSelect.value;
 egyptAudio.load();
-document.getElementById('musicHint').textContent='تم اختيار المقطوعة. اضغطي تشغيل للاستماع.';
+musicHint.textContent='تم اختيار المقطوعة. اضغطي تشغيل للاستماع.';
+egyptAudio.play().catch(()=>{musicHint.textContent='اضغطي تشغيل لبدء المقطوعة؛ قد يمنع المتصفح التشغيل التلقائي.';});
 });
 egyptAudio.addEventListener('error',()=>{
-document.getElementById('musicHint').textContent='تعذر تحميل المقطوعة الآن. افتحي رابط المصدر أو اختاري مقطوعة أخرى.';
+musicHint.textContent='تعذر تحميل المقطوعة الآن. جرّبي اختيار مقطوعة أخرى.';
 });
 egyptAudio.play().then(()=>{
-document.getElementById('musicHint').textContent='بدأ التشغيل. يمكنك الإيقاف أو تغيير المقطوعة من هنا.';
+musicHint.textContent='الموسيقى تعمل الآن. استخدمي زر الإيقاف أو التشغيل للتحكم في الصوت.';
 }).catch(()=>{
-document.getElementById('musicHint').textContent='المتصفح منع التشغيل التلقائي. اضغطي زر التشغيل لبدء الاستماع.';
+musicHint.textContent='المتصفح منع التشغيل التلقائي. اضغطي تشغيل لبدء الموسيقى.';
 });
 }
 
