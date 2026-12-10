@@ -229,6 +229,342 @@ main{padding:13px 11px 40px}
 </footer>
 
 <script>
+  
+/* ===== إضافات حكاية: استعادة الملوك والحكايات والصور ===== */
+
+const oldHekayaStories = [
+{
+id:"old-fire",category:"حكايات من البداية",title:"كيف عرف الإنسان النار؟",
+image:img("Prehistoric_fire_making.jpg"),
+intro:"رحلة الإنسان الأول مع اكتشاف غيّر شكل الحياة.",
+body:[
+["البداية","لم يخترع شخص واحد النار، بل تعلم البشر عبر أزمنة طويلة الاستفادة من النيران الطبيعية."],
+["أهميتها","ساعدت النار على التدفئة والإضاءة وطهي الطعام، وأصبحت جزءًا مهمًا من حياة الإنسان."],
+["الدرس","الحضارة بدأت بالفضول والتجربة والتعلم."]
+]
+},
+{
+id:"old-pottery",category:"الحياة اليومية",title:"حكاية الفخار: من الطين إلى الإناء",
+image:img("Ancient_Egyptian_pottery.jpg"),
+intro:"كيف حول المصري القديم الطين إلى أوانٍ مفيدة وجميلة؟",
+body:[
+["الطين","استخدم الإنسان الطين المتاح على ضفاف النيل، وشكّله بيديه لصناعة الأواني."],
+["الصناعة","كان الطين يُشكّل ويُترك ليجف ثم يُحرق في أفران خاصة ليصبح أكثر صلابة."],
+["الاستخدام","استُخدمت الأواني لحفظ الماء والحبوب والزيوت وإعداد الطعام."]
+]
+},
+{
+id:"old-daily",category:"الحياة اليومية",title:"يوم في حياة المصري القديم",
+image:img("Ancient_Egyptian_daily_life_painting.jpg"),
+intro:"كيف كان يعيش المزارع والحرفي والكاتب والتاجر؟",
+body:[
+["الصباح","كان المزارع يهتم بأرضه، والحرفي يعمل في ورشته، والتاجر ينقل بضاعته."],
+["البيت والطعام","اختلفت البيوت والأطعمة حسب المكان والطبقة والعمل."],
+["المعرفة","تساعدنا البرديات والنقوش والأدوات على فهم تفاصيل الحياة اليومية."]
+]
+},
+{
+id:"old-bread",category:"الحياة اليومية",title:"رغيف الخبز في مصر القديمة",
+image:img("Ancient_Egyptian_bread.jpg"),
+intro:"رحلة الحبوب من الحقل إلى المائدة.",
+body:[
+["الزراعة","كان القمح والشعير من المحاصيل المهمة في مصر القديمة."],
+["الطحن والعجن","طُحنت الحبوب وصُنعت منها عجائن مختلفة."],
+["الخبز","كان الخبز من الأطعمة الأساسية، وتنوعت أشكاله وطرق إعداده."]
+]
+},
+{
+id:"old-nile",category:"النيل والزراعة",title:"النيل والزراعة ومواسم الحصاد",
+image:img("Nile_River_Egypt.jpg"),
+intro:"النهر الذي ساعد على نشأة الحضارة المصرية.",
+body:[
+["النيل","كان النيل مصدرًا أساسيًا للماء ووسيلة مهمة للنقل."],
+["الزراعة","ساعدت مياه النهر والتربة الخصبة على زراعة المحاصيل."],
+["المواسم","ارتبطت حياة المصريين بمواسم الفيضان والزراعة والحصاد."]
+]
+},
+{
+id:"old-writing",category:"العلوم والمعرفة",title:"كيف كتب المصريون الهيروغليفية؟",
+image:img("Egyptian_hieroglyphs.jpg"),
+intro:"العلامات التي حفظت أسماء الملوك وأحداث التاريخ.",
+body:[
+["الكتابة","استخدم المصريون القدماء نظامًا من العلامات والصور للتعبير عن الأصوات والكلمات والأفكار."],
+["الكتبة","كان الكاتب صاحب دور مهم في تسجيل الحسابات والرسائل والنصوص."],
+["البردي","ساعدت أوراق البردي على حفظ نصوص كثيرة وصلت إلينا عبر الزمن."]
+]
+},
+{
+id:"old-trade",category:"التجارة والرحلات",title:"السفن والرحلات التجارية",
+image:img("Ancient_Egyptian_ship.jpg"),
+intro:"كيف سافر المصريون عبر النيل والبحار؟",
+body:[
+["النيل","استخدم المصريون القوارب والسفن في التنقل ونقل البضائع."],
+["التجارة","ارتبطت مصر بمناطق أخرى عبر طرق برية وبحرية."],
+["بلاد بونت","تسجل نقوش معبد حتشبسوت رحلة تجارية شهيرة إلى بلاد بونت."]
+]
+},
+{
+id:"old-jewelry",category:"الفنون والحرف",title:"أسرار الحلي والزينة",
+image:img("Ancient_Egyptian_jewelry.jpg"),
+intro:"كيف صنع الحرفيون المصريون قطعًا فنية دقيقة؟",
+body:[
+["الخامات","استخدم الحرفيون الذهب والأحجار والمعادن ومواد أخرى."],
+["الحرفية","تطلبت صناعة الحلي مهارة في التشكيل والتركيب والزخرفة."],
+["التراث","تكشف الحلي الأثرية عن الذوق الفني والمهارات القديمة."]
+]
+},
+{
+id:"old-clothes",category:"الحياة اليومية",title:"الملابس والعطور والزينة",
+image:img("Ancient_Egyptian_clothing.jpg"),
+intro:"كيف اهتم المصريون القدماء بالملابس والزينة؟",
+body:[
+["الملابس","كان الكتان من الخامات المهمة في صناعة الملابس."],
+["الزينة","استخدم المصريون الحلي ومستحضرات الزينة في مناسبات مختلفة."],
+["التنوع","اختلفت الملابس والزينة حسب العصر والمناسبة والمكانة الاجتماعية."]
+]
+},
+{
+id:"old-music",category:"الفنون",title:"الموسيقى والاحتفالات",
+image:img("Ancient_Egyptian_musicians.jpg"),
+intro:"الأغاني والآلات والاحتفالات في مصر القديمة.",
+body:[
+["الآلات","عرف المصريون آلات موسيقية متنوعة مثل الصلاصل والطبول والقيثارات."],
+["المناسبات","ارتبطت الموسيقى بالاحتفالات والطقوس والحياة اليومية."],
+["الفن","تساعدنا الرسوم والنقوش على التعرف إلى الموسيقى القديمة."]
+]
+},
+{
+id:"old-builders",category:"العمارة",title:"من هم بناة الأهرامات؟",
+image:img("Giza_pyramid_workers.jpg"),
+intro:"العمال والمهندسون والتنظيم وراء المشروعات العظيمة.",
+body:[
+["العمل الجماعي","احتاج بناء الأهرامات إلى أعداد كبيرة من العمال والحرفيين والمنظمين."],
+["التخطيط","كان توفير الطعام والأدوات ونقل الأحجار جزءًا من المشروع."],
+["الأثر","تكشف مواقع العمال والآثار عن مجتمع منظم شارك في البناء."]
+]
+},
+{
+id:"old-home",category:"الحياة اليومية",title:"الأسرة والبيت في مصر القديمة",
+image:img("Ancient_Egyptian_house_model.jpg"),
+intro:"كيف كانت البيوت والحياة الأسرية في مصر القديمة؟",
+body:[
+["البيوت","اختلفت البيوت حسب البيئة والقدرة المادية واحتياجات الأسرة."],
+["الأثاث","استخدم الناس الأسرة والمقاعد والصناديق والأواني المنزلية."],
+["المصادر","تساعدنا نماذج البيوت والأثاث والرسوم على تخيل الحياة اليومية."]
+]
+}
+];
+
+const hekayaKings = [
+{
+id:"king-khufu",category:"ملوك مصر",title:"الملك خوفو",
+image:img("Khufu_statue.jpg"),
+intro:"صاحب الهرم الأكبر وأحد أشهر ملوك الأسرة الرابعة.",
+body:[
+["عصره","حكم خوفو خلال الأسرة الرابعة من الدولة القديمة."],
+["الهرم الأكبر","ارتبط اسمه ببناء الهرم الأكبر بالجيزة، أحد أعظم المشروعات المعمارية في العالم القديم."],
+["إرثه","يظل الهرم شاهدًا على التخطيط الهندسي والتنظيم والعمل الجماعي."]
+]
+},
+{
+id:"king-snefru",category:"ملوك مصر",title:"الملك سنفرو",
+image:img("Bent_Pyramid_of_Sneferu.jpg"),
+intro:"ملك ارتبط بتطور بناء الأهرامات في منطقة دهشور.",
+body:[
+["عصره","كان من ملوك الأسرة الرابعة، ووالد الملك خوفو."],
+["آثاره","ارتبط اسمه بالهرم المنحني والهرم الأحمر في دهشور."],
+["أهميته","توضح أهرامه مراحل تطور الخبرة الهندسية المصرية."]
+]
+},
+{
+id:"king-hatshepsut",category:"ملكات مصر",title:"الملكة حتشبسوت ورحلة بلاد بونت",
+image:img("Totentempel_Hatschepsut_Pfeilergang_Punt_012.jpg"),
+intro:"ملكة اهتمت بالعمارة والبعثات التجارية.",
+body:[
+["الحكم","حكمت حتشبسوت خلال الأسرة الثامنة عشرة."],
+["المعبد","من أشهر آثارها معبدها الجنائزي بالدير البحري في الأقصر."],
+["بلاد بونت","سجلت نقوش المعبد رحلة تجارية إلى بلاد بونت، ومشاهد السفن والمنتجات. ولم يُحسم الموقع الدقيق لبلاد بونت حتى اليوم."]
+]
+},
+{
+id:"king-thutmose",category:"ملوك مصر",title:"تحتمس الثالث",
+image:img("Thutmose_III_statue.jpg"),
+intro:"أحد أشهر ملوك الأسرة الثامنة عشرة.",
+body:[
+["عصره","حكم خلال الدولة الحديثة، وارتبط اسمه بفترة توسع ونشاط سياسي."],
+["العمارة","ترك إضافات ونقوشًا في مجمع معابد الكرنك."],
+["التاريخ","تساعدنا النقوش على دراسة أحداث عهده وعلاقات مصر بالمناطق المجاورة."]
+]
+},
+{
+id:"king-amenhotep",category:"ملوك مصر",title:"أمنحتب الثالث",
+image:img("Colosos_de_Memnon_Luxor_Egipto.jpg"),
+intro:"ملك ارتبط بعصر ازدهار فني ومعماري.",
+body:[
+["عصره","حكم خلال الأسرة الثامنة عشرة."],
+["العمارة","ارتبط اسمه بمشروعات معمارية وتماثيل ضخمة، ومنها تمثالا ممنون."],
+["الفنون","شهد عصره نشاطًا فنيًا ودبلوماسيًا مهمًا."]
+]
+},
+{
+id:"king-akhenaten",category:"ملوك مصر",title:"الملك إخناتون",
+image:img("Akhenaten_statue.jpg"),
+intro:"ملك ارتبط بتحولات دينية وفنية في عصر العمارنة.",
+body:[
+["عصر العمارنة","ارتبط عهده بتغيرات دينية وفنية بارزة."],
+["أخيتاتون","أنشأ عاصمة جديدة عُرفت باسم أخيتاتون، في منطقة تل العمارنة."],
+["الفن","تميز فن عصره بأسلوب مختلف عن كثير من الفترات السابقة."]
+]
+},
+{
+id:"king-nefertiti",category:"ملكات مصر",title:"الملكة نفرتيتي",
+image:img("Nefertiti_bust.jpg"),
+intro:"ملكة شهيرة ارتبط اسمها بعصر العمارنة.",
+body:[
+["مكانتها","كانت نفرتيتي زوجة الملك إخناتون ومن الشخصيات البارزة في عصر العمارنة."],
+["التمثال","اشتهر تمثالها النصفي الذي أصبح من أشهر الأعمال الفنية المصرية القديمة."],
+["الذاكرة","ما زالت شخصيتها موضع اهتمام الباحثين والزوار."]
+]
+},
+{
+id:"king-tut",category:"ملوك مصر",title:"الملك توت عنخ آمون",
+image:img("Tutankhamun_mask.jpg"),
+intro:"الملك الشاب الذي كشفت مقبرته عن كنوز أثرية مذهلة.",
+body:[
+["الحكم","حكم توت عنخ آمون خلال الأسرة الثامنة عشرة."],
+["المقبرة","اكتُشفت مقبرته في وادي الملوك عام 1922."],
+["الكنوز","ساعدت محتويات المقبرة على معرفة الكثير عن الفن والحياة الملكية في مصر القديمة."]
+]
+},
+{
+id:"king-ramesses",category:"ملوك مصر",title:"رمسيس الثاني",
+image:img("Ramesses_II_statue.jpg"),
+intro:"ملك ترك معابد وتماثيل ضخمة في أنحاء مصر.",
+body:[
+["عصره","حكم رمسيس الثاني خلال الأسرة التاسعة عشرة."],
+["أبو سمبل","ارتبط اسمه بمعبدي أبو سمبل وتماثيله الضخمة."],
+["التراث","تُظهر آثاره اهتمامًا كبيرًا بالعمارة والنقوش وتسجيل الأحداث."]
+]
+},
+{
+id:"king-ramesses3",category:"ملوك مصر",title:"رمسيس الثالث",
+image:img("Medinet_Habu_temple_Ramesses_III.jpg"),
+intro:"ملك ارتبط بمعبد مدينة هابو ونقوشه التاريخية.",
+body:[
+["عصره","حكم خلال الأسرة العشرين في الدولة الحديثة."],
+["مدينة هابو","يضم معبده نقوشًا تسجل جوانب من عهده."],
+["أهميته","تساعد آثاره على فهم تاريخ مصر في أواخر الدولة الحديثة."]
+]
+},
+{
+id:"king-cleopatra",category:"ملكات مصر",title:"كليوباترا السابعة",
+image:img("Cleopatra_VII_bust.jpg"),
+intro:"آخر حكام الأسرة البطلمية في مصر.",
+body:[
+["العصر البطلمي","حكمت مصر في القرن الأول قبل الميلاد."],
+["السياسة","كانت شخصية سياسية بارزة في تاريخ البحر المتوسط القديم."],
+["النهاية","انتهى حكم الأسرة البطلمية بعد وفاتها، وأصبحت مصر ولاية رومانية."]
+]
+}
+];
+
+/* إضافة قسم مستقل للملوك والملكات */
+if(!document.getElementById("kings")){
+ const section=document.createElement("section");
+ section.className="page";
+ section.id="kings";
+ section.innerHTML='<div class="heading"><span>ملوك وملكات صنعوا التاريخ</span><h2>حكايات حكام مصر</h2><p>افتح بطاقة كل ملك أو ملكة لقراءة حكايته ومشاهدة صوره.</p></div><div class="grid" id="kingsCards"></div>';
+ document.getElementById("achievements").before(section);
+}
+if(!document.querySelector('#nav button[data-kings]')){
+ const b=document.createElement("button");
+ b.textContent="الملوك والملكات";
+ b.dataset.kings="1";
+ b.onclick=function(){showPage("kings",this)};
+ document.querySelector('#nav button[onclick*="history"]').after(b);
+}
+
+/* نضم الحكايات القديمة والملوك إلى محرك فتح الحكايات */
+allStories=function(){
+ return [...stories,...oldHekayaStories,...hekayaKings,...achievements,...beheira,...digital];
+};
+
+/* إعادة رسم البطاقات مع الاحتفاظ بكل الأقسام الموجودة */
+renderCards=function(){
+ document.getElementById("historyCards").innerHTML=[...stories,...oldHekayaStories].map(cardHTML).join("");
+ document.getElementById("kingsCards").innerHTML=hekayaKings.map(cardHTML).join("");
+ document.getElementById("achievementCards").innerHTML=achievements.map(cardHTML).join("");
+ document.getElementById("beheiraCards").innerHTML=beheira.map(cardHTML).join("");
+ document.getElementById("digitalCards").innerHTML=digital.map(cardHTML).join("");
+ document.getElementById("homeCards").innerHTML=[hekayaKings[2],stories[0],achievements[0]].map(cardHTML).join("");
+};
+
+/* إظهار فيديو التوعية داخل قسم الأمان الرقمي أيضًا */
+if(!document.getElementById("digitalAwarenessVideo")){
+ const video=document.createElement("div");
+ video.id="digitalAwarenessVideo";
+ video.className="card";
+ video.style.margin="20px 0";
+ video.innerHTML='<div class="card-body"><span class="tag">فيلم التوعية الرقمية</span><h3>قبل ما تضغط... فكّر!</h3><p>شاهد الفيلم ثم افتح الحكايات لتتعلم كيف تحمي بياناتك.</p></div><div class="video-box"><video controls playsinline preload="metadata"><source src="https://raw.githubusercontent.com/Basira-Education11/Hekaya-Egypt/4d9bdfb1b7185b364b97340361787b364a12d396/video.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video></div>';
+ document.getElementById("digitalCards").before(video);
+}
+
+/* استعادة صور المعرض القديم وإضافة صور أخرى دون حذف الصور الحالية */
+const oldGalleryImages=[
+["All_Gizah_Pyramids.jpg","أهرامات الجيزة"],
+["Templo_de_Karnak_Luxor_Egipto_2022-04-03_DD_144.jpg","مجمع معابد الكرنك"],
+["Templo_de_Ramsés_II_Abu_Simbel_Egipto_2022-04-02_DD_03.jpg","أبو سمبل"],
+["Templo_de_Nefertari_Abu_Simbel_Egipto_2022-04-02_DD_128-130_HDR.jpg","معبد نفرتاري"],
+["Templo_funerario_de_Hatshepsut_Luxor_Egipto_2022-04-03_DD_13.jpg","معبد حتشبسوت"],
+["Reliefs_at_Deir_el-Bahri_(XXVI)_(8030675854).jpg","نقوش رحلة بلاد بونت"],
+["Totentempel_Hatschepsut_Pfeilergang_Punt_012.jpg","مشاهد رحلة بلاد بونت"],
+["Egypt.Papyrus.01.jpg","بردية مصرية"],
+["Rosetta_Stone_at_the_British_Museum.jpg","حجر رشيد"],
+["Colosos_de_Memnon_Luxor_Egipto_2022-04-03_DD_132.jpg","تمثالا ممنون"],
+["Abydos_Tempel_Ramses_II_30.JPG","آثار أبيدوس"],
+["Aswan_Elephantine_Island_R03.jpg","جزيرة الفنتين بأسوان"],
+["Tumba_de_Ramsés_V_y_de_Ramsés_VI_Valle_de_las_Reyes_Luxor_Egipto_2022-04-03_DD_48.jpg","مقابر وادي الملوك"],
+["Agilkia_Trajankiosk_02.JPG","معبد فيلة"]
+];
+oldGalleryImages.forEach(x=>{
+ if(!galleryImages.some(g=>g[1]===x[1]))galleryImages.push(x);
+});
+
+/* إصلاح عرض الحكاية: إظهار رسالة واضحة عند عدم وجودها */
+const originalOpenStory=openStory;
+openStory=function(id){
+ const item=allStories().find(x=>x.id===id);
+ if(!item){
+  alert("الحكاية غير متاحة حاليًا. جربي تحديث الصفحة.");
+  return;
+ }
+ originalOpenStory(id);
+};
+
+/* تحسين أزرار الصوت ورسائلها */
+readStory=function(){
+ if(!currentStory)return;
+ const status=document.getElementById("readStatus");
+ if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
+  if(status)status.textContent="المتصفح لا يدعم القراءة الصوتية. افتحي الموقع في Chrome.";
+  return;
+ }
+ speechSynthesis.cancel();
+ const textToRead=currentStory.title+". "+currentStory.intro+". "+currentStory.body.map(x=>x[0]+". "+x[1]).join(". ");
+ const utterance=new SpeechSynthesisUtterance(textToRead);
+ utterance.lang="ar-EG";
+ utterance.rate=0.88;
+ utterance.onstart=()=>{if(status)status.textContent="جاري قراءة الحكاية باللغة العربية...";};
+ utterance.onend=()=>{if(status)status.textContent="انتهت القراءة. يمكنك الاستماع مرة أخرى.";};
+ utterance.onerror=()=>{if(status)status.textContent="تعذرت القراءة. تأكدي من تفعيل الصوت العربي على الهاتف.";};
+ speech=utterance;
+ speechSynthesis.speak(utterance);
+};
+
+/* إعادة تحميل الأقسام بعد الإضافات */
+renderCards();
+renderGallery();
+
 const img = name => "https://commons.wikimedia.org/wiki/Special:FilePath/" + name;
 
 const stories = [
