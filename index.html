@@ -302,6 +302,7 @@ gap:6px
 <nav id="nav">
 <button onclick="go('home')">الرئيسية</button>
 <button onclick="go('civilization')">الحضارة</button>
+<button onclick="go('deepStories')">حكايات مصوّرة</button>
 <button onclick="go('museumTour')">جولة المتحف</button>
 <button onclick="go('digitalEducation')">مصر تتعلم وتتفاعل</button>
 <button onclick="go('journeys')">الرحلات</button>
@@ -679,6 +680,29 @@ gap:6px
 </div>
 </section>
 
+
+<section id="deepStories" class="dark-section">
+<div class="section-top">
+<small>ILLUSTRATED STORIES OF EGYPT</small>
+<h2>حكايات مصر المصوّرة 🏺</h2>
+<p>رحلات قصيرة موثقة بالصور إلى الأهرامات والمتاحف والملوك والرحلات التجارية والحياة اليومية والعلوم في مصر القديمة. افتحي أي حكاية لقراءة التفاصيل ومراجعة مصدرها.</p>
+</div>
+<div class="grid" id="deepStoriesGrid"></div>
+<div class="museum-facts" style="margin-top:35px">
+<h3>خط زمني سريع لحكاية مصر</h3>
+<div class="timeline">
+<div class="timeline-item"><h3>ما قبل الأسرات</h3><p>تكوّنت مجتمعات زراعية مستقرة في وادي النيل، وتطورت الحرف والتبادل بين المناطق.</p></div>
+<div class="timeline-item"><h3>نحو 3100 ق.م</h3><p>تبلورت وحدة سياسية لمصر وبداية عصر الأسرات وفق التأريخ الشائع.</p></div>
+<div class="timeline-item"><h3>الدولة القديمة</h3><p>ازدهرت العمارة الملكية، وشُيّدت أهرامات الجيزة في عصر الأسرة الرابعة.</p></div>
+<div class="timeline-item"><h3>الدولة الوسطى</h3><p>شهدت البلاد نشاطًا إداريًا وأدبيًا وعمرانيًا وتجاريًا.</p></div>
+<div class="timeline-item"><h3>الدولة الحديثة</h3><p>اتسعت علاقات مصر الخارجية، وازدهرت المعابد والفنون والبعثات التجارية.</p></div>
+<div class="timeline-item"><h3>العصور اليونانية والرومانية والقبطية والإسلامية</h3><p>تفاعلت مصر مع ثقافات ولغات وفنون متعددة، وظهرت شواهد معمارية وفكرية متنوعة.</p></div>
+<div class="timeline-item"><h3>مصر الحديثة والمعاصرة</h3><p>تواصلت التحولات السياسية والاجتماعية والعلمية والثقافية حتى اليوم.</p></div>
+</div>
+<p class="safety-note">التواريخ القديمة تقريبية وقد تختلف بين المراجع؛ لذلك نعرضها بصيغة «نحو» عند الحاجة.</p>
+</div>
+</section>
+
 </main>
 
 <footer>
@@ -769,7 +793,18 @@ const safetyStories=[
 {title:'لو تعرضت لتهديد أو ابتزاز',img:image('Cyberbullied.jpg'),text:'لا ترسل أموالًا أو معلومات أو صورًا إضافية، ولا تواجه الموقف وحدك. توقف عن التواصل، واطلب مساعدة ولي أمر أو شخص بالغ موثوق فورًا، واستخدم أدوات الإبلاغ الرسمية.',date:'اطلب المساعدة'}
 ];
 
-const allStories=[...civilization,...journeys,...achievements,...heritage,...beheira,...rulers,...safetyStories];
+
+const deepStories = [
+{title:'الأهرامات.. عندما تحدّى المصريون الزمن',img:image('Pyramids of Giza.jpg'),date:'الدولة القديمة – الأسرة الرابعة',text:'تقف أهرامات خوفو وخفرع ومنكاورع على هضبة الجيزة شاهدة على معرفة المصريين بالهندسة والتنظيم وإدارة المشروعات الكبرى. ارتبط بناؤها بالمؤسسة الملكية والطقوس الجنائزية، وشارك في إنشائها عمال وحرفيون ومهندسون. الهرم الأكبر هو هرم الملك خوفو، وكان ارتفاعه الأصلي نحو 146.6 مترًا. وتُظهر الدراسات الأثرية تطور أساليب البناء والنقل والعمل عبر الزمن.',who:'الملوك والمهندسون والعمال والحرفيون في عصر الأسرة الرابعة',where:'هضبة الجيزة – محافظة الجيزة',impact:'واحدة من أشهر الشواهد العالمية على العمارة المصرية القديمة.',source:'https://egymonuments.gov.eg/'},
+{title:'المتحف المصري الكبير.. بيت جديد للآثار',img:image('Grand Egyptian Museum.jpg'),date:'العصر الحديث',text:'يقع المتحف المصري الكبير بالقرب من هضبة الأهرامات، ويقدم تجربة متحفية حديثة لعرض جوانب من الحضارة المصرية القديمة. يجمع بين قاعات العرض والمساحات التعليمية والخدمات الثقافية، ويساعد الزائر على فهم القطع الأثرية في سياقها التاريخي.',who:'وزارة السياحة والآثار وفِرق العمل المتحفية والأثرية',where:'الجيزة – بالقرب من أهرامات الجيزة',impact:'تعزيز حفظ التراث وإتاحته للجمهور والباحثين.',source:'https://gem.eg/'},
+{title:'حتشبسوت ورحلة بلاد بونت',img:image('Hatshepsut temple Deir el-Bahari.jpg'),date:'الدولة الحديثة – الأسرة الثامنة عشرة',text:'ارتبط عهد الملكة حتشبسوت ببعثة تجارية إلى بلاد بونت، وصُوّرت مشاهد الرحلة على جدران معبدها بالدير البحري. وتعرض النقوش السفن والمنتجات والأشجار والتبادل بين المصريين وسكان تلك البلاد. تعد هذه المشاهد سجلًا أثريًا مهمًا لفهم التجارة والعلاقات الخارجية في ذلك العصر.',who:'الملكة حتشبسوت والبعثة المصرية',where:'معبد حتشبسوت – الدير البحري، الأقصر',impact:'توثيق بصري لرحلة تجارية واتصال مصر بمناطق البحر الأحمر.',source:'https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/'},
+{title:'رمسيس الثاني ومعركة قادش',img:image('Abu Simbel temple front.jpg'),date:'الدولة الحديثة – الأسرة التاسعة عشرة',text:'تُعد معركة قادش من أشهر الأحداث المرتبطة بعهد رمسيس الثاني. حفظت المعابد والنقوش الملكية رواية مصرية عن المعركة، بينما تتيح المقارنة بالمصادر الحيثية للباحثين دراسة الحدث من أكثر من منظور. وبعد الصراع، ارتبطت العلاقات المصرية الحيثية بمعاهدة سلام تُعد من أقدم معاهدات السلام المعروفة.',who:'رمسيس الثاني ومملكة الحيثيين',where:'قادش في بلاد الشام القديمة',impact:'تساعد دراسة المصادر المختلفة على فهم السياسة والدبلوماسية في العالم القديم.',source:'https://www.britishmuseum.org/collection'},
+{title:'كيف عاش المصريون في بيوتهم؟',img:image('Ancient Egyptian daily life.jpg'),date:'عصور مصر القديمة',text:'تكشف الرسوم والنقوش واللقى الأثرية جوانب من الحياة اليومية: الزراعة وصناعة الخبز والنسيج والفخار وصيد الأسماك والتجارة. اختلفت البيوت والأطعمة والملابس بحسب البيئة والموارد والمكانة الاجتماعية، ولذلك لا تمثل صورة واحدة حياة جميع المصريين.',who:'الأسر والمزارعون والحرفيون والتجار',where:'قرى ومدن وادي النيل',impact:'تساعدنا المشاهد اليومية على رؤية التاريخ من منظور الناس العاديين، لا الملوك وحدهم.',source:'https://www.metmuseum.org/toah/'},
+{title:'الطب والمعرفة عند المصريين القدماء',img:image('Edwin Smith Papyrus.jpg'),date:'عصور مصر القديمة',text:'تُظهر البرديات الطبية أن المصريين القدماء دوّنوا ملاحظات عن الإصابات والأمراض وطرق العناية بها. ومن أشهر النصوص بردية إدوين سميث التي تتناول حالات إصابات بأسلوب منظم، وبردية إيبرس التي تضم وصفات وملاحظات طبية. يدرس الباحثون هذه النصوص لفهم تاريخ المعرفة الطبية، لا باعتبارها بديلًا عن الطب الحديث.',who:'الأطباء والكتبة في مصر القديمة',where:'برديات محفوظة في مجموعات متحفية',impact:'مصدر مهم لتاريخ الطب والكتابة العلمية في العالم القديم.',source:'https://www.metmuseum.org/toah/'},
+{title:'حجر رشيد.. مفتاح قراءة الهيروغليفية',img:image('Rosetta Stone.JPG'),date:'العصر البطلمي – اكتُشف عام 1799',text:'يحمل حجر رشيد نصًا واحدًا مكتوبًا بثلاثة أنظمة: الهيروغليفية والديموطيقية واليونانية القديمة. ساعدت المقارنة بين النصوص الباحثين، وكان لعمل جان فرانسوا شامبليون دور حاسم في تقدم فك رموز الكتابة المصرية القديمة في القرن التاسع عشر.',who:'كتبة العصر البطلمي، ثم باحثون من بينهم شامبليون',where:'رشيد؛ ويحفظ الحجر اليوم في المتحف البريطاني',impact:'فتح الطريق أمام قراءة كم كبير من النصوص المصرية القديمة.',source:'https://www.britishmuseum.org/collection/object/Y_EA24'}
+];
+
+const allStories=[...deepStories,...civilization,...journeys,...achievements,...heritage,...beheira,...rulers,...safetyStories];
 
 function safe(s){
 return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -788,6 +823,7 @@ function render(id,data){
 document.getElementById(id).innerHTML=data.map(card).join('');
 }
 render('civilGrid',civilization);
+render('deepStoriesGrid',deepStories);
 render('journeyGrid',journeys);
 render('heritageGrid',heritage);
 render('beheiraGrid',beheira);
@@ -855,7 +891,7 @@ const page=id||'home';
 window.location.href = page==='home' ? './' : '?page='+encodeURIComponent(page);
 }
 (function(){
-const allowed=['home','civilization','museumTour','digitalEducation','journeys','achievements','heritage','beheira','films','gallery','quiz','rulers','digitalSafety','music','protect','imageSources'];
+const allowed=['home','civilization','museumTour','digitalEducation','journeys','achievements','heritage','beheira','films','gallery','quiz','rulers','digitalSafety','music','protect','imageSources','deepStories'];
 const requested=new URLSearchParams(window.location.search).get('page')||'home';
 const page=allowed.includes(requested)?requested:'home';
 document.body.classList.add('page-mode');
