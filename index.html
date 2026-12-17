@@ -690,6 +690,11 @@ gap:6px
 <label for="deepStorySearch" class="section-top" style="display:block;margin-bottom:12px">ابحثي داخل الحكايات المصوّرة</label>
 <input class="search" id="deepStorySearch" type="search" placeholder="مثال: الأهرامات، الملوك، الطب، الكتابة..." oninput="renderDeepStories()" aria-label="البحث في الحكايات المصورة">
 <div class="grid" id="deepStoriesGrid" aria-live="polite"></div>
+<div class="museum-facts" style="margin-top:34px">
+<h3>شاشة فيديوهات حكاية 🎬</h3>
+<p>هنا سنعرض أفلامك عن مصر وحضارتها وإنجازاتها. بعد نشر الفيديو على YouTube سنضيف رابطه ليظهر داخل مكتبة حكاية.</p>
+<div id="egyptVideosGrid" class="grid" aria-live="polite"><p class="safety-note">قريبًا: أولى حلقات حكاية المصوّرة عن مصر وإنجازاتها.</p></div>
+</div>
 <div class="museum-facts" style="margin-top:35px">
 <h3>خط زمني سريع لحكاية مصر</h3>
 <div class="timeline">
@@ -805,6 +810,14 @@ const deepStories = [
 {title:'الطب والمعرفة عند المصريين القدماء',img:image('Egyptian hieroglyphs.jpg'),date:'عصور مصر القديمة',text:'تُظهر البرديات الطبية أن المصريين القدماء دوّنوا ملاحظات عن الإصابات والأمراض وطرق العناية بها. ومن أشهر النصوص بردية إدوين سميث التي تتناول حالات إصابات بأسلوب منظم، وبردية إيبرس التي تضم وصفات وملاحظات طبية. يدرس الباحثون هذه النصوص لفهم تاريخ المعرفة الطبية، لا باعتبارها بديلًا عن الطب الحديث.',who:'الأطباء والكتبة في مصر القديمة',where:'برديات محفوظة في مجموعات متحفية',impact:'مصدر مهم لتاريخ الطب والكتابة العلمية في العالم القديم.',source:'https://www.metmuseum.org/toah/'},
 {title:'حجر رشيد.. مفتاح قراءة الهيروغليفية',img:image('Rosetta Stone.JPG'),date:'العصر البطلمي – اكتُشف عام 1799',text:'يحمل حجر رشيد نصًا واحدًا مكتوبًا بثلاثة أنظمة: الهيروغليفية والديموطيقية واليونانية القديمة. ساعدت المقارنة بين النصوص الباحثين، وكان لعمل جان فرانسوا شامبليون دور حاسم في تقدم فك رموز الكتابة المصرية القديمة في القرن التاسع عشر.',who:'كتبة العصر البطلمي، ثم باحثون من بينهم شامبليون',where:'رشيد؛ ويحفظ الحجر اليوم في المتحف البريطاني',impact:'فتح الطريق أمام قراءة كم كبير من النصوص المصرية القديمة.',source:'https://www.britishmuseum.org/collection/object/Y_EA24'}
 ];
+
+
+deepStories.push(
+{title:'أبو سمبل.. إنقاذ معبد من مياه النيل',img:image('Abu Simbel temple front.jpg'),date:'القرن العشرون – حملة الإنقاذ الدولية',text:'على ضفاف بحيرة ناصر يقف معبد أبو سمبل، الذي شيده رمسيس الثاني في القرن الثالث عشر قبل الميلاد. ومع إنشاء السد العالي وارتفاع منسوب المياه، أصبح الموقع مهددًا بالغمر. نُفذت حملة دولية لنقل المعبدين إلى موقع أعلى، في واحدة من أشهر عمليات إنقاذ الآثار. تروي الحكاية كيف اجتمع العلم والهندسة والتعاون الدولي لحماية أثر يمثل جزءًا من التراث الإنساني.',who:'خبراء ومهندسون ومؤسسات مصرية ودولية',where:'أبو سمبل – محافظة أسوان',impact:'نموذج عالمي للتعاون في صون التراث الثقافي.',source:'https://whc.unesco.org/en/list/88/'},
+{title:'برديات مصر.. ذاكرة مكتوبة عبر آلاف السنين',img:image('Egyptian hieroglyphs.jpg'),date:'من مصر القديمة إلى العصور اللاحقة',text:'لم تكن الكتابة في مصر القديمة مجرد رموز على جدران المعابد؛ فقد استخدم الكتبة أوراق البردي لتسجيل نصوص إدارية وطبية وأدبية ودينية. ساعدت البيئة النيلية على نمو نبات البردي، وصنع المصريون منه مادة للكتابة انتقلت عبر التجارة إلى مناطق أخرى. وتكشف البرديات اليوم تفاصيل عن المعرفة والحياة اليومية واللغة.',who:'الكتبة والناسخون والأطباء والإداريون',where:'مراكز الكتابة في وادي النيل',impact:'حفظت نصوصًا أصلية تتيح للباحثين دراسة المجتمع والمعرفة.',source:'https://www.metmuseum.org/toah/'},
+{title:'الفخار المصري.. حكايات من الحياة اليومية',img:image('Ancient Egyptian pottery.jpg'),date:'عصور مصر القديمة',text:'تُعد الأواني الفخارية من الشواهد الأثرية المهمة في دراسة الحياة اليومية. استخدمها الناس في حفظ الطعام والماء والطهي والتخزين، وتنوعت أشكالها وطرق صناعتها وزخرفتها باختلاف العصر والمنطقة والغرض. ومن خلال دراسة الطين وتقنيات الحرق والزخارف، يستطيع الباحثون تتبع مهارات الحرفيين وأنماط التجارة والاستخدام اليومي.',who:'الحرفيون وصناع الفخار والأسر المصرية',where:'مواقع أثرية متعددة في مصر',impact:'تقدم القطع اليومية أدلة مهمة عن الاقتصاد والحياة.',source:'https://www.metmuseum.org/toah/'},
+{title:'حتشبسوت.. ملكة تركت أثرًا معماريًا',img:image('Hatshepsut temple Deir el-Bahari.jpg'),date:'الدولة الحديثة – الأسرة الثامنة عشرة',text:'حكمت حتشبسوت مصر خلال الأسرة الثامنة عشرة، ويعد معبدها الجنائزي بالدير البحري من أبرز آثار عصرها. يتدرج المعبد في مستويات متصلة بالمنحدر الصخري، وتزين جدرانه مشاهد ونقوش تسجل طقوسًا وأحداثًا من حكمها، ومنها رحلة بلاد بونت. تتيح دراسة المعبد فهم العمارة الملكية وكيف استخدمت النقوش لتسجيل السلطة والإنجاز.',who:'الملكة حتشبسوت والمهندسون والحرفيون',where:'الدير البحري – الأقصر',impact:'أثر معماري وتاريخي بارز يوثق حكم واحدة من أشهر ملكات مصر.',source:'https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/'}
+);
 
 const allStories=[...deepStories,...civilization,...journeys,...achievements,...heritage,...beheira,...rulers,...safetyStories];
 
@@ -927,6 +940,13 @@ if(!x)return;
 document.getElementById('modalContent').innerHTML=`
 <small style="color:#a47c40;font-weight:900">${safe(x.date||'حكاية مصر')}</small>
 <h2>${safe(x.title)}</h2>
+<div class="story-reader-controls" role="group" aria-label="أدوات قراءة الحكاية" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+<button type="button" class="more" onclick="readStory()">🔊 استمع للحكاية</button>
+<button type="button" class="more" onclick="pauseStory()">⏸ إيقاف مؤقت</button>
+<button type="button" class="more" onclick="resumeStory()">▶ استكمال</button>
+<button type="button" class="more" onclick="stopStory()">■ إيقاف القراءة</button>
+</div>
+<p id="storyReaderStatus" aria-live="polite" style="color:#755a32;font-size:.9rem">يمكنك الاستماع إلى الحكاية بصوت الجهاز إذا كانت خاصية القراءة متاحة.</p>
 <img src="${safe(x.img)}" alt="${safe(x.title)}" onerror="this.style.opacity='.2'">
 ${x.photos?x.photos.map(photo=>`<figure class="pyramid-photo"><img src="${safe(photo.src)}" alt="${safe(photo.caption)}" onclick="zoom(this)"><figcaption>${safe(photo.caption)}</figcaption></figure>`).join(""):""}
 <p>${safe(x.text)}</p>
@@ -939,7 +959,26 @@ ${x.source?`<p><b>مصدر للمزيد:</b> <a href="${safe(x.source)}" target=
 </div>`;
 document.getElementById('modal').classList.add('open');
 }
-function closeStory(){document.getElementById('modal').classList.remove('open')}
+let currentStoryUtterance=null;
+function storySpeechText(){
+const x=allStories.find(a=>a.title===document.querySelector('#modalContent h2')?.textContent);
+if(!x)return '';
+return [x.title,x.date,x.text,x.who?'الشخص أو الجهة المرتبطة: '+x.who:'',x.where?'المكان: '+x.where:'',x.impact?'الأهمية: '+x.impact:''].filter(Boolean).join('. ');
+}
+function readStory(){
+if(!('speechSynthesis' in window)){document.getElementById('storyReaderStatus').textContent='ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.';return;}
+window.speechSynthesis.cancel();
+currentStoryUtterance=new SpeechSynthesisUtterance(storySpeechText());
+currentStoryUtterance.lang='ar-EG';currentStoryUtterance.rate=0.9;
+currentStoryUtterance.onstart=()=>{const el=document.getElementById('storyReaderStatus');if(el)el.textContent='الحكاية تُقرأ الآن…';};
+currentStoryUtterance.onend=()=>{const el=document.getElementById('storyReaderStatus');if(el)el.textContent='انتهت قراءة الحكاية.';};
+currentStoryUtterance.onerror=()=>{const el=document.getElementById('storyReaderStatus');if(el)el.textContent='تعذرت القراءة الصوتية. يمكنك قراءة النص المعروض.';};
+window.speechSynthesis.speak(currentStoryUtterance);
+}
+function pauseStory(){if('speechSynthesis' in window&&window.speechSynthesis.speaking){window.speechSynthesis.pause();document.getElementById('storyReaderStatus').textContent='تم إيقاف القراءة مؤقتًا.';}}
+function resumeStory(){if('speechSynthesis' in window&&window.speechSynthesis.paused){window.speechSynthesis.resume();document.getElementById('storyReaderStatus').textContent='استكملت قراءة الحكاية.';}}
+function stopStory(){if('speechSynthesis' in window)window.speechSynthesis.cancel();const el=document.getElementById('storyReaderStatus');if(el)el.textContent='تم إيقاف القراءة.';}
+function closeStory(){stopStory();document.getElementById('modal').classList.remove('open')}
 function zoom(el){
 document.getElementById('zoomImage').src=el.src;
 document.getElementById('lightbox').classList.add('open');
