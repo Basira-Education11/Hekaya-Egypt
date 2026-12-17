@@ -687,7 +687,9 @@ gap:6px
 <h2>حكايات مصر المصوّرة 🏺</h2>
 <p>رحلات قصيرة موثقة بالصور إلى الأهرامات والمتاحف والملوك والرحلات التجارية والحياة اليومية والعلوم في مصر القديمة. افتحي أي حكاية لقراءة التفاصيل ومراجعة مصدرها.</p>
 </div>
-<div class="grid" id="deepStoriesGrid"></div>
+<label for="deepStorySearch" class="section-top" style="display:block;margin-bottom:12px">ابحثي داخل الحكايات المصوّرة</label>
+<input class="search" id="deepStorySearch" type="search" placeholder="مثال: الأهرامات، الملوك، الطب، الكتابة..." oninput="renderDeepStories()" aria-label="البحث في الحكايات المصورة">
+<div class="grid" id="deepStoriesGrid" aria-live="polite"></div>
 <div class="museum-facts" style="margin-top:35px">
 <h3>خط زمني سريع لحكاية مصر</h3>
 <div class="timeline">
@@ -823,7 +825,19 @@ function render(id,data){
 document.getElementById(id).innerHTML=data.map(card).join('');
 }
 render('civilGrid',civilization);
-render('deepStoriesGrid',deepStories);
+function renderDeepStories(){
+const input=document.getElementById('deepStorySearch');
+const query=(input?.value||'').trim().toLocaleLowerCase('ar');
+const results=deepStories.filter(story=>
+[story.title,story.text,story.date,story.who,story.where,story.impact]
+.filter(Boolean).join(' ').toLocaleLowerCase('ar').includes(query)
+);
+const target=document.getElementById('deepStoriesGrid');
+target.innerHTML=results.length
+?results.map(card).join('')
+:'<p class="safety-note">لم نعثر على حكاية بهذا الاسم. جرّبي كلمة بحث أخرى.</p>';
+}
+renderDeepStories();
 render('journeyGrid',journeys);
 render('heritageGrid',heritage);
 render('beheiraGrid',beheira);
