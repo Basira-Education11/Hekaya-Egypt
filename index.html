@@ -732,6 +732,29 @@ gap:6px
 <script>
 const image=(name)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(name);
 
+const imageFallbacks=[
+'/IMG-20261210-WA0081.jpg',
+'/IMG-20261210-WA0082.jpg',
+'/IMG-20261210-WA0083.jpg'
+];
+let imageFallbackIndex=0;
+function handleHekayaImageError(img){
+if(!img||img.dataset.hekayaFallback==='done')return;
+img.dataset.hekayaFallback='done';
+img.src=imageFallbacks[imageFallbackIndex++%imageFallbacks.length];
+img.style.opacity='1';
+img.style.objectFit='cover';
+img.title='صورة بديلة من أرشيف حكاية';
+}
+document.addEventListener('error',function(event){
+const el=event.target;
+if(el&&el.tagName==='IMG'&&el.dataset.hekayaFallback!=='done'){
+event.stopImmediatePropagation();
+handleHekayaImageError(el);
+}
+},true);
+
+
 const civilization=[
 {title:'الأهرامات وأسرار بنائها',img:'IMG-20261210-WA0081.jpg',photos:[{src:'IMG-20261210-WA0081.jpg',caption:'الهرم ومدخله الحجري'},{src:'IMG-20261210-WA0082.jpg',caption:'الأهرامات الثلاثة في هضبة الجيزة'},{src:'IMG-20261210-WA0083.jpg',caption:'أبو الهول والأهرامات'}],text:'تعد أهرامات الجيزة من أبرز الشواهد على التقدم الهندسي والتنظيمي في مصر القديمة. ارتبط بناؤها بالمؤسسة الملكية والطقوس الجنائزية، وشارك في إنشائها عمال وحرفيون ومهندسون. وتعرض هذه الصور مشاهد من هضبة الجيزة: الهرم ومدخله الحجري، والأهرامات الثلاثة، وأبو الهول.',date:'الدولة القديمة',who:'ملوك الأسرة الرابعة والعمال والحرفيون والمهندسون المصريون',impact:'أصبحت رمزًا عالميًا للهندسة والعمارة المصرية القديمة.'},
 {title:'أبو الهول',img:image('Great Sphinx of Giza May 2015.JPG'),text:'تمثال ضخم يجمع جسد الأسد ورأس الإنسان، ويرتبط بالرمزية الملكية والقوة والحكمة. يقع في هضبة الجيزة بالقرب من الأهرامات.',date:'الدولة القديمة',who:'يرتبط غالبًا بالملك خفرع',impact:'أحد أشهر الرموز الأثرية المصرية في العالم.'},
