@@ -291,6 +291,15 @@ gap:6px
 .pyramid-photo figcaption{font-size:12px;text-align:center;padding:7px;color:#514938}
 @media(max-width:600px){.pyramid-photo{width:100%;margin:8px 0}.pyramid-photo img{height:220px}}
 </style>
+<style>
+/* Accessible contrast across light cards and dark sections */
+.card,.modal-inner{color:#29291f}
+.card-content p,.card-content small,.card-content h3,.modal-inner p,.modal-inner h2{color:#40382b}
+.dark-section .section-top h2,.dark-section .section-top small{color:#f3dfb5}
+.dark-section .section-top p{color:#e0d7c7}
+.modal-inner a,.card a{color:#704814;text-decoration:underline}
+.modal-inner{overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 
@@ -311,7 +320,7 @@ gap:6px
 <button onclick="go('beheira')">البحيرة</button>
 <button onclick="go('films')">الأفلام</button>
 <button onclick="go('quiz')">المسابقة</button>
-<button onclick="go('rulers')">الملوك والرؤساء</button>
+<button onclick="go('rulers')">الملوك والرؤساء</button><button onclick="go('customs')">العادات والمبادئ</button>
 <button onclick="go('digitalSafety')">الأمان الرقمي</button>
 <button onclick="go('music')">أغاني بلادي</button>
 <button onclick="go('protect')">حماية الآثار</button>
@@ -504,6 +513,7 @@ gap:6px
 <div class="grid" id="rulersGrid"></div>
 </section>
 
+<section id="customs" class="dark-section"><div class="section-top"><small>EGYPTIAN LIFE</small><h2>عادات مصر ومبادئها: قديمًا وحديثًا</h2><p>حكايات عن الحياة اليومية والتقاليد والقيم مع التمييز بين العصور.</p></div><div id="customsGrid" class="grid"></div></section>
 <section id="digitalSafety">
 <div class="section-top">
 <small>SMART & SAFE ONLINE</small>
@@ -842,7 +852,28 @@ deepStories.push(
 {title:'حتشبسوت.. ملكة تركت أثرًا معماريًا',img:image('Hatshepsut temple Deir el-Bahari.jpg'),date:'الدولة الحديثة – الأسرة الثامنة عشرة',text:'حكمت حتشبسوت مصر خلال الأسرة الثامنة عشرة، ويعد معبدها الجنائزي بالدير البحري من أبرز آثار عصرها. يتدرج المعبد في مستويات متصلة بالمنحدر الصخري، وتزين جدرانه مشاهد ونقوش تسجل طقوسًا وأحداثًا من حكمها، ومنها رحلة بلاد بونت. تتيح دراسة المعبد فهم العمارة الملكية وكيف استخدمت النقوش لتسجيل السلطة والإنجاز.',who:'الملكة حتشبسوت والمهندسون والحرفيون',where:'الدير البحري – الأقصر',impact:'أثر معماري وتاريخي بارز يوثق حكم واحدة من أشهر ملكات مصر.',source:'https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/'}
 );
 
-const allStories=[...deepStories,...civilization,...journeys,...achievements,...heritage,...beheira,...rulers,...safetyStories];
+
+const rulerWorks={
+'الملكة حتشبسوت':['معبدها المدرج في الدير البحري','بعثة بلاد بونت المسجلة على جدران المعبد'],
+'رمسيس الثاني':['معبدا أبو سمبل في النوبة','أعمال البناء والإضافات في الكرنك'],
+'توت عنخ آمون':['ترميم معابد وإعادة عبادة آمون بعد عصر أخناتون','مقتنيات مقبرته شاهد على فنون عصره، وليست كلها من صنعه'],
+'جمال عبد الناصر':['بناء السد العالي بالتعاون مع الاتحاد السوفيتي','تأميم قناة السويس عام 1956','توسيع التعليم العام والجامعي'],
+'محمد أنور السادات':['قيادة الدولة خلال حرب أكتوبر 1973','اتفاقية السلام المصرية الإسرائيلية 1979','سياسة الانفتاح الاقتصادي'],
+'عبد الفتاح السيسي':['افتتاح قناة السويس الجديدة 2015','افتتاح العاصمة الإدارية تدريجيًا وانتقال وزارات إليها','استكمال وافتتاح المتحف المصري الكبير رسميًا في 2025؛ بدأ المشروع قبل رئاسته','مشروعات تطوير الطرق والإسكان ضمن مؤسسات الدولة']
+};
+rulers.forEach(x=>{if(rulerWorks[x.title]){x.works=rulerWorks[x.title];x.text+=' أبرز الأعمال والأحداث: '+x.works.join('؛ ')+'.';}});
+const customs=[
+{title:'الزراعة ومواسم النيل قديمًا',date:'مصر القديمة',text:'نظّم المصريون الزراعة وفق مواسم الفيضان والبذر والحصاد. توضح مناظر المقابر أعمال الحرث والحصاد وتخزين الغلال.',source:'https://www.metmuseum.org/art/collection'},
+{title:'الخبز والطعام قديمًا',date:'مصر القديمة',text:'صنع المصريون الخبز من الحبوب، وتنوع غذاؤهم بحسب الموسم والموارد. تظهر صناعة الخبز في نماذج ومشاهد أثرية.',source:'https://www.metmuseum.org/art/collection'},
+{title:'شم النسيم',date:'تقليد مصري معاصر ذو جذور قديمة',text:'تخرج أسر مصرية إلى الحدائق وتتناول أطعمة تقليدية مثل الفسيخ والبيض الملون. تختلف الممارسات بين الأسر والمناطق، ولا يمكن افتراض تطابقها مع العصور القديمة.',source:'https://www.sis.gov.eg/'},
+{title:'رمضان والفوانيس',date:'مصر الحديثة وتراث العصور الإسلامية',text:'تظهر الزينة والفوانيس وتكثر موائد الإفطار والتجمعات العائلية في رمضان. تختلف العادات بين المدن والقرى.',source:'https://ich.unesco.org/'},
+{title:'الأفراح والزفة',date:'مصر الحديثة',text:'تتنوع مراسم الزواج بين الزفة والموسيقى والزيارات العائلية، وتختلف التفاصيل باختلاف المنطقة والأسرة.',source:'https://ich.unesco.org/'},
+{title:'الحرف في الحياة المصرية',date:'قديمًا وحديثًا',text:'استمرت حرف مثل الفخار والنسيج مع تغير الأدوات والأسواق. تختلف طرق الإنتاج بين الورش والمصانع.',source:'https://ich.unesco.org/'},
+{title:'العدل والماعت',date:'مصر القديمة',text:'ارتبط مفهوم ماعت بالنظام والحق والعدل في الفكر المصري القديم. لا يطابق المفهوم القوانين الحديثة، لكنه يساعد على فهم تصور المصريين للنظام الاجتماعي والكوني.',source:'https://www.metmuseum.org/toah/'},
+{title:'المسؤولية وحماية التراث',date:'مبادئ معاصرة',text:'احترام الممتلكات العامة وعدم إتلاف الآثار والتحقق من المعلومات واحترام اختلاف العادات ممارسات تساعد على حفظ التراث المشترك.',source:'https://whc.unesco.org/'}
+];
+
+const allStories=[...deepStories,...civilization,...journeys,...achievements,...heritage,...beheira,...rulers,...customs,...safetyStories];
 
 function safe(s){
 return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -879,6 +910,7 @@ render('heritageGrid',heritage);
 render('beheiraGrid',beheira);
 
 render('rulersGrid',rulers);
+document.getElementById('customsGrid').innerHTML=customs.map(x=>`<article class="card"><div class="card-content"><small>${safe(x.date)}</small><h3>${safe(x.title)}</h3><p>${safe(x.text)}</p><a href="${safe(x.source)}" target="_blank" rel="noopener">مرجع عام للمزيد</a></div></article>`).join('');
 render('safetyGrid',safetyStories);
 
 
@@ -941,7 +973,7 @@ const page=id||'home';
 window.location.href = page==='home' ? './' : '?page='+encodeURIComponent(page);
 }
 (function(){
-const allowed=['home','civilization','museumTour','digitalEducation','journeys','achievements','heritage','beheira','films','gallery','quiz','rulers','digitalSafety','music','protect','imageSources','deepStories'];
+const allowed=['home','civilization','museumTour','digitalEducation','journeys','achievements','heritage','beheira','films','gallery','quiz','rulers','digitalSafety','music','protect','imageSources','deepStories','customs'];
 const requested=new URLSearchParams(window.location.search).get('page')||'home';
 const page=allowed.includes(requested)?requested:'home';
 document.body.classList.add('page-mode');
