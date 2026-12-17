@@ -742,28 +742,18 @@ gap:6px
 <script>
 const image=(name)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(name);
 
-const imageFallbacks=[
-'/IMG-20261210-WA0081.jpg',
-'/IMG-20261210-WA0082.jpg',
-'/IMG-20261210-WA0083.jpg'
-];
-let imageFallbackIndex=0;
-function handleHekayaImageError(img){
-if(!img||img.dataset.hekayaFallback==='done')return;
-img.dataset.hekayaFallback='done';
-img.src=imageFallbacks[imageFallbackIndex++%imageFallbacks.length];
-img.style.opacity='1';
-img.style.objectFit='cover';
-img.title='صورة بديلة من أرشيف حكاية';
-}
+// Never substitute an unrelated monument for a missing photograph.
 document.addEventListener('error',function(event){
-const el=event.target;
-if(el&&el.tagName==='IMG'&&el.dataset.hekayaFallback!=='done'){
-event.stopImmediatePropagation();
-handleHekayaImageError(el);
-}
+const img=event.target;
+if(!img||img.tagName!=='IMG'||img.dataset.missingPhoto==='1')return;
+img.dataset.missingPhoto='1';
+img.style.display='none';
+const note=document.createElement('span');
+note.className='missing-photo';
+note.textContent='الصورة غير متاحة حاليًا';
+note.style.cssText='display:flex;align-items:center;justify-content:center;min-height:140px;padding:16px;background:#e8ddc9;color:#40382a;text-align:center';
+img.insertAdjacentElement('afterend',note);
 },true);
-
 
 const civilization=[
 {title:'الأهرامات وأسرار بنائها',img:'IMG-20261210-WA0081.jpg',photos:[{src:'IMG-20261210-WA0081.jpg',caption:'الهرم ومدخله الحجري'},{src:'IMG-20261210-WA0082.jpg',caption:'الأهرامات الثلاثة في هضبة الجيزة'},{src:'IMG-20261210-WA0083.jpg',caption:'أبو الهول والأهرامات'}],text:'تعد أهرامات الجيزة من أبرز الشواهد على التقدم الهندسي والتنظيمي في مصر القديمة. ارتبط بناؤها بالمؤسسة الملكية والطقوس الجنائزية، وشارك في إنشائها عمال وحرفيون ومهندسون. وتعرض هذه الصور مشاهد من هضبة الجيزة: الهرم ومدخله الحجري، والأهرامات الثلاثة، وأبو الهول.',date:'الدولة القديمة',who:'ملوك الأسرة الرابعة والعمال والحرفيون والمهندسون المصريون',impact:'أصبحت رمزًا عالميًا للهندسة والعمارة المصرية القديمة.'},
