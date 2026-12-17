@@ -1126,5 +1126,44 @@ return;
 loadQuiz();
 }
 </script>
+
+<style>
+.card,.card-content,.modal-inner,.modal-inner p,.modal-inner h2{color:#30291e!important}
+.card-content p{color:#514737!important}
+.ruler-detail{background:#fff8e9;color:#30291e;padding:18px;line-height:2}
+.ruler-detail img{width:100%;max-height:320px;object-fit:contain;background:#eee1c9}
+.ruler-detail h3{color:#704814}
+.ruler-detail button{color:#704814}
+#customs .card img{object-fit:contain}
+</style>
+<script>
+(function(){
+const works={
+'الملكة حتشبسوت':['معبد الدير البحري','بعثة بونت: تظهر نقوش المعبد رحلات جلب البخور والسلع من بلاد بونت.'],
+'رمسيس الثاني':['معبدا أبو سمبل في أسوان','توسعات معبد الكرنك ومعبد الرامسيوم في الأقصر.'],
+'توت عنخ آمون':['إعادة الاعتبار لعبادة آمون بعد عصر أخناتون','مقبرته ومقتنياتها تكشف فنون البلاط؛ اكتشفها فريق هوارد كارتر عام 1922 بعد وفاته بقرون.'],
+'جمال عبد الناصر':['تأميم قناة السويس عام 1956','بناء السد العالي بالتعاون مع الاتحاد السوفيتي','توسيع التعليم العام والجامعي'],
+'محمد أنور السادات':['قيادة مصر خلال حرب أكتوبر 1973','اتفاقية السلام المصرية الإسرائيلية عام 1979','سياسة الانفتاح الاقتصادي'],
+'عبد الفتاح السيسي':['افتتاح توسعة قناة السويس عام 2015','استكمال وافتتاح المتحف المصري الكبير رسميًا عام 2025؛ بدأ المشروع قبل رئاسته','مشروعات العاصمة الإدارية وتطوير شبكة الطرق']
+};
+const extra=[
+['خوفو','الأسرة الرابعة','الهرم الأكبر في الجيزة','Stele of Sneferu, ca. 2600 BCE, Dahshur, Dynasty 4; Grand Egyptian Museum, Cairo (2).jpg'],
+['سنفرو','الأسرة الرابعة','مشروعات أهرامات دهشور','Stele of Sneferu, ca. 2600 BCE, Dahshur, Dynasty 4; Grand Egyptian Museum, Cairo (2).jpg'],
+['أخناتون','الأسرة الثامنة عشرة','تأسيس أخيتاتون في تل العمارنة وتغيير المشهد الديني','Head of King Akhenaten, ca. 1353-1336 BCE; Grand Egyptian Museum, Grand Staircase.jpg'],
+['تحتمس الثالث','الأسرة الثامنة عشرة','توسعات معبد الكرنك وتسجيل حملاته في حولياته','Statue of Thutmose III.jpg'],
+['رمسيس الثالث','الأسرة العشرون','بناء معبد مدينة هابو في الأقصر','Collosal Statue of Ramses III as a Standard Bearer; Found in Karnak Temple (9797293755).jpg'],
+['محمد نجيب','1953–1954','أول رئيس للجمهورية بعد إعلانها عام 1953','Mohamed Naguib.jpg'],
+['عدلي منصور','2013–2014','تولى الرئاسة المؤقتة وأُقر دستور 2014 خلال فترته','Adly Mansour.jpg'],
+['محمد مرسي','2012–2013','أول رئيس مدني منتخب بعد ثورة يناير؛ تولى الرئاسة في مرحلة انتقالية مضطربة','Mohamed Morsi.jpg']
+];
+const grid=document.getElementById('rulersGrid');
+if(!grid)return;
+const records=rulers.map(x=>({title:x.title,date:x.date,text:x.text,img:x.img,works:works[x.title]||[]}));
+extra.forEach(([title,date,work,file])=>records.push({title,date,text:'تعرّف على سياق هذه الشخصية وأعمال عصرها في تاريخ مصر.',img:image(file),works:[work]}));
+records.forEach(x=>{if(!allStories.some(s=>s.title===x.title))allStories.push({...x,impact:x.works.join('؛ ')});});
+grid.innerHTML=records.map((x,i)=>'<article class="card"><div class="card-image"><img loading="lazy" src="'+safe(x.img)+'" alt="'+safe(x.title)+'" data-authentic="1"></div><div class="card-content"><small>'+safe(x.date)+'</small><h3>'+safe(x.title)+'</h3><p>'+safe(x.works.join('؛ '))+'</p><button class="more" data-ruler="'+i+'">اقرأ الحكاية داخل حكاية ←</button></div></article>').join('');
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-ruler]');if(!b)return;const x=records[Number(b.dataset.ruler)];openStory(x.title);const p=document.createElement('div');p.className='ruler-detail';p.innerHTML='<h3>أبرز الأعمال والأحداث</h3><ul>'+x.works.map(w=>'<li>'+safe(w)+'</li>').join('')+'</ul>';document.getElementById('modalContent').appendChild(p);});
+})();
+</script>
 </body>
 </html>
